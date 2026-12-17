@@ -1,0 +1,48 @@
+# Plano: Tutor adaptativo para o Enem (MVP)
+
+**Versão:** 0.1 · **Data:** 17/12/2026 · **Status:** Rascunho · **Aprovador:** Rodrigo
+
+> **Desvio do método (registrado):** com prazo de 21/12/2026, as fases 1 a 4 (descoberta, escopo, requisitos, desenho) ficam **consolidadas** neste plano e no [prompt inicial](../01-descoberta/referencias/prompt-inicial.md), que já contém problema, requisitos e desenho. Os IDs de requisito e os ADRs serão criados à medida que cada fatia for executada. Os portões continuam: nada é dado como pronto sem evidência.
+
+## Escopo: tudo, em ordem de prioridade
+Rodrigo decidiu tentar entregar o escopo completo do prompt, por partes. Se o tempo acabar, o corte acontece de baixo para cima.
+
+| Prioridade | Conteúdo | Observação |
+|---|---|---|
+| **P1: núcleo (a demo depende disto)** | Esquema do banco, validador de fonte, Matriz como habilidades, um ano de prova importado, motor Elo + BKT + SM-2 + política, simulador com comparação, sessão adaptativa offline, explicação com fonte, feedback níveis 1 e 2, teste de offline | Sem isto não há projeto |
+| **P2: produto completo** | Agenda dinâmica, caderno de erros, painel de evolução, DEMO_MODE, README, Dockerfile e docker-compose, FONTES.md e DECISOES.md | Torna a apresentação convincente |
+| **P3: diferenciais** | Provão (oficial e montado) com relatório, interface de provedores, geração na montagem com verificação e rótulos, catálogo de vídeos, relatório com números | |
+| **P4: se sobrar tempo** | Redação (contagem, cópia, autoavaliação, IA opcional), classificador de tags e busca (FTS5), ablation, demo hospedada, vídeo | Cada item é independente e pode ser cortado sem quebrar o resto |
+
+## Cronograma (cada dia termina com um ponto de verificação)
+| Dia | Meta | Evidência de pronto |
+|---|---|---|
+| Qui 17/12 (noite) | Fatia 1: esqueleto do repositório, esquema SQLite, validador de fonte, FONTES.md com a checagem de licença | `pytest` passa; validador bloqueia registro sem fonte |
+| Sex 18/12 | Fatia 2: Matriz importada como habilidades, um ano de prova importado, grafo de pré-requisitos (revisado por Rodrigo); Fatia 3: motor com testes primeiro e simulador | Validador em 100%; testes do motor passam; primeira comparação com a regra por nível |
+| Sáb 19/12 | Fatia 4: sessão adaptativa, explicações com fonte, feedback 1 e 2, agenda, interface web, teste de offline | Sessão completa com a rede desligada |
+| Dom 20/12 | Fatia 5: provão, provedores, geração na montagem, DEMO_MODE, Docker, README | Testes passam com e sem provedor; `docker compose up` sobe a demo |
+| Seg 21/12 (manhã) | Fatia 6: relatório com números, demo hospedada, vídeo, itens de P4 que couberem | Relatório final aprovado; links publicados |
+
+## Fatia 1 (próxima)
+- [x] T001 [H1] Esqueleto: `pyproject.toml`, `src/tutor/`, `tests/`, `config/`, `.gitignore` (inclui `data/raw`, `data/db`, chaves). Python 3.12 fixado, `requirements.lock` gerado.
+- [x] T002 [H1] Esquema SQLite (15 tabelas do prompt, seção 14) com `CREATE IF NOT EXISTS`, chaves estrangeiras ligadas
+- [x] T003 [H1] Validador de fonte e de metadados de geração, mais travas no banco (testes primeiro). Evidência: `pytest` com 46 testes passando em 17/12/2026
+- [~] T004 [H1] `FONTES.md` criado com links, citação da licença CC BY-ND 3.0 e pendências. **Parcial:** a frase da licença veio de leitura automatizada, o Leia-me dos microdados não foi lido e os links diretos dos PDFs de provas não foram confirmados. Rodrigo precisa conferir.
+- [x] T005 [H1] `DECISOES.md` com D1 a D5 (stack, Python 3.12, travas em duas camadas, metadados no repositório, idiomas)
+
+## Riscos principais
+| ID | Risco | Mitigação |
+|---|---|---|
+| R1 | Escopo completo em 4 dias | Prioridades P1 a P4; cortar de baixo para cima; fatias que entregam valor sozinhas |
+| R2 | Extração de PDF do Inep com erros (imagens, fórmulas, colunas) | Guardar a imagem de cada questão; revisão manual de uma amostra; um ano só |
+| R3 | Licença do Inep impede empacotar questões | Repositório guarda só metadados e script de download; demo usa o banco local |
+| R4 | Grafo de pré-requisitos depende de revisão manual do Rodrigo | Começar por uma área; Rodrigo revisa em uma sessão curta |
+| R5 | Python 3.14 pode não ter pacotes prontos (PyMuPDF, scikit-learn) | Checar na Fatia 1; se faltar, fixar Python 3.12 e registrar em DECISOES.md |
+
+## Commits
+Rodrigo faz commit e push manualmente. Ao fim de cada fatia entrego a mensagem de commit pronta.
+
+## Aprovação
+| Item | Aprovado por | Data |
+|---|---|---|
+| Plano 0.1 | | |

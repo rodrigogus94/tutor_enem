@@ -1,0 +1,29 @@
+# Ambiente e cache
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Dados locais: PDFs oficiais, microdados e bancos ficam fora do repositório
+# (licença do Inep a confirmar; ver FONTES.md). Os diretórios são mantidos por .gitkeep.
+data/raw/*
+data/db/*
+!data/raw/.gitkeep
+!data/db/.gitkeep
+
+# Segredos: chaves de API nunca entram no repositório
+.env
+.env.*
+*.key
+secrets/
+providers.local.yaml
+
+# Editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Plano de trabalho temporário (skill planning-files)
+.plano/
