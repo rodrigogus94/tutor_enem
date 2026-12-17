@@ -53,15 +53,16 @@ def test_wrong_answer_lowers_student_rating(tutor):
 
 
 def test_mastery_needs_both_bkt_and_elo_evidence(tutor):
-    """Poucos acertos fazem o BKT passar de 0,85 rápido, mas isso não basta: o Elo
+    """Poucos acertos fazem o BKT passar do limiar de domínio rápido, mas isso não basta: o Elo
     precisa confirmar que o aluno vence o item típico da habilidade. Sem isso, um
     seletor que mantém o aluno em ~65% de acerto geraria 'domínio' falso."""
+    dom = tutor.thr.politica.limiar_dominio
     assert "H2" not in tutor.available_skills()
     for _ in range(3):
         tutor.answer(tutor.next_item("H1"), correct=True)
         tutor.items_seen.clear()
-    assert tutor.p("H1") >= 0.85                      # só o BKT já "dominou"
-    assert tutor.mastery("H1") < 0.85                 # o Elo ainda não confirma
+    assert tutor.p("H1") >= dom                      # só o BKT já "dominou"
+    assert tutor.mastery("H1") < dom                 # o Elo ainda não confirma
     assert tutor.next_action("H1") != "avancar"
     assert "H2" not in tutor.available_skills()
 
@@ -69,9 +70,9 @@ def test_mastery_needs_both_bkt_and_elo_evidence(tutor):
         item = tutor.next_item("H1")
         tutor.answer(item, correct=True)
         tutor.items_seen.clear()
-        if tutor.mastery("H1") >= 0.85:
+        if tutor.mastery("H1") >= dom:
             break
-    assert tutor.mastery("H1") >= 0.85
+    assert tutor.mastery("H1") >= dom
     assert tutor.next_action("H1") == "avancar"
     assert "H2" in tutor.available_skills()
 

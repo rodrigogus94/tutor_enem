@@ -29,3 +29,11 @@
 - Camada de sessão pronta e testada, inclusive com a rede bloqueada. Rodei contra o banco real com um aluno simulado: encontrei que a escolha "menor domínio" prendia o aluno numa habilidade (8 de 30 cobertas). Corrigido (D13): 25 de 30.
 - Achado para a agenda: com acerto baixo, as revisões vencidas ocupam ~70% dos passos.
 - Pendência nova do Rodrigo: P12 (seus testes manuais).
+
+## 17/12/2026 (Fatia 4, parte 2)
+- Decisões do Rodrigo: limiar de domínio **0,80** (D14); pré-requisitos todos liberados por enquanto, análise do grafo na execução manual dele (P1 adiada).
+- Agenda dinâmica pronta (T017, D15): plano de 7 dias, cota diária de revisões, prática por lacuna x frequência, replanejamento ao fim do dia. A sessão aplica a mesma cota.
+- Verificação no banco real (cópia) com aluno simulado de ~40% de acerto durante 3 dias: 6 revisões e 14 questões novas por dia (antes, ~70% de revisão), 30 habilidades na semana, atraso zerado.
+- Reproducibilidade: a avaliação do simulador fica fixada em 0,85; reexecutada, gera JSON idêntico ao anterior.
+- Observação: num dia com várias habilidades novas (domínio 0,20 < 0,40) o plano põe uma explicação para cada; com 5 min cada pode pesar. Registrado em D15 e P13.
+- Pendências novas do Rodrigo: P13 (premissas da agenda) e o roteiro de conferência de P12.

@@ -50,5 +50,5 @@ Previsão da próxima resposta em **itens-sonda aleatórios** (sem viés de sele
 - A explicação e o vídeo (ações "explicar" e "vídeo") não são simulados; ambos os sistemas recebem o mesmo tratamento.
 
 ## 7. Decisões que dependem do Rodrigo
-1. **Adotar o limiar de domínio 0,80** em `config/limiares.yaml` (hoje está 0,85, como no prompt)? Recomendo adotar: melhora a revocação em ~30 pontos percentuais com precisão de ~90%.
+1. ~~Adotar o limiar de domínio 0,80~~ **Decidido pelo Rodrigo em 17/12/2026: adotado** (D14). Os números deste relatório usam a referência de 0,85 do prompt, com o 0,80 como variante.
 2. Testar depois (no ablation da Fatia 6) uma faixa-alvo mais difícil, já que no modelo `zpd` itens mais desafiadores levaram ao domínio real mais depressa.

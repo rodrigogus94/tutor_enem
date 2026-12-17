@@ -71,7 +71,7 @@ def thr():
 
 def test_config_loads_values_from_file(thr):
     assert thr.politica.limiar_explicacao == 0.40
-    assert thr.politica.limiar_dominio == 0.85
+    assert thr.politica.limiar_dominio == 0.80
     assert thr.elo.faixa_alvo == (0.60, 0.70)
     assert thr.bkt.p_guess == 0.20
 
@@ -90,8 +90,8 @@ def test_config_rejects_missing_or_invalid(tmp_path):
 
 @pytest.mark.parametrize(
     "p, expected",
-    [(0.0, "explicar"), (0.39, "explicar"), (0.40, "reforcar"), (0.84, "reforcar"),
-     (0.85, "avancar"), (1.0, "avancar")],
+    [(0.0, "explicar"), (0.39, "explicar"), (0.40, "reforcar"), (0.79, "reforcar"),
+     (0.80, "avancar"), (1.0, "avancar")],
 )
 def test_stage_boundaries(thr, p, expected):
     assert policy.stage(p, thr.politica) == expected

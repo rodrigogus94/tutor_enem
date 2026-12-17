@@ -5,6 +5,7 @@ na revisão aumenta o intervalo; um erro volta o item para amanhã.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import Protocol, runtime_checkable
@@ -55,3 +56,16 @@ class SM2:
             state, interval=interval, ease=ease, repetitions=repetitions,
             due=today + timedelta(days=interval),
         )
+
+
+def review_quota(total_due: int, per_day: int, fraction: float, fraction_max: float, days: int) -> int:
+    """Quantas revisões cabem em um dia.
+
+    Meta: `fraction` do dia. Se o atraso não couber nessa meta dentro do horizonte, a cota
+    sobe o suficiente para zerá-lo em `days` dias, mas nunca passa do teto `fraction_max`.
+    Sem este limite, quem erra muito passa o dia só revisando e nunca vê conteúdo novo.
+    """
+    target = math.ceil(fraction * per_day)
+    ceiling = math.floor(fraction_max * per_day)
+    needed = math.ceil(total_due / max(1, days))
+    return min(ceiling, max(target, needed))

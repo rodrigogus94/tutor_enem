@@ -46,7 +46,7 @@ Registro curto das decisões do projeto (contexto, decisão, consequência). Dec
 
 ## D10. Limiares calibrados no simulador; o do prompt (0,85) fica até decisão do Rodrigo
 - **Decisão:** calibração com semente 1, avaliação com semente 2026. `k_aluno = 32` e os parâmetros do BKT dados no prompt permanecem (a grade não achou ganho relevante). O limiar 0,80 tem melhor F1 e fica **recomendado**, não aplicado.
-- **Consequência:** `config/limiares.yaml` segue com 0,85. Trocar é mudar uma linha.
+- **Consequência:** `config/limiares.yaml` seguia com 0,85. **Substituída pela D14** (0,80 adotado em 17/12/2026).
 
 ## D11. Avaliação com itens-sonda
 - **Contexto:** o seletor iguala a P(acerto) dos itens servidos, então AUC medido só neles não discrimina.
@@ -62,3 +62,14 @@ Registro curto das decisões do projeto (contexto, decisão, consequência). Dec
 - **Decisão:** a habilidade é escolhida por `(1 - domínio) / (1 + questões novas já feitas na sessão)`; empate pela ordem da habilidade. Determinístico. Revisões vencidas continuam vindo antes de tudo.
 - **Consequência:** 25 de 30 habilidades cobertas, no máximo 16 questões por habilidade. Em contrapartida, com acerto baixo (~35%) as revisões vencidas dominam a sessão (106 de 150 passos); o limite de revisões por dia fica para a agenda (T017).
 - **Explicação:** o primeiro contato com uma habilidade de domínio baixo mostra o texto da Matriz (citado, com fonte). Textos gerados ficam para a Fatia 5.
+
+## D14. Limiar de domínio 0,80 adotado; pré-requisitos começam todos liberados
+- **Decisão do Rodrigo (17/12/2026):** `limiar_dominio = 0,80` (o prompt dizia 0,85). Motivo: no simulador, a revocação sobe de ~0,33 para ~0,62 com precisão de ~0,90 (ver `projeto/07-qualidade/avaliacao-motor.md`).
+- **Pré-requisitos:** por enquanto todas as habilidades ficam liberadas desde o início. O grafo continua sendo feito à mão pelo Rodrigo (nunca gerado por IA) e será analisado melhor na execução manual dele, depois que o MVP fechar (P1).
+- **Consequência:** a avaliação do simulador continua com a referência de 0,85 fixada em `eval/simulator.py` (resultados reproduzíveis, conferido byte a byte), e o 0,80 entra como variante. Os testes leem o limiar da configuração em vez de repetir o número.
+
+## D15. Agenda: cota diária de revisões, prática por lacuna x frequência, replanejar = recalcular
+- **Contexto:** com acerto baixo, as revisões vencidas ocupavam ~70% dos passos e a prática nova sumia (D13).
+- **Decisão:** a seção `agenda` do `limiares.yaml` define meta diária (20 questões), tempo por questão (3 min), fração de revisão (30%), teto duro (60%) e máximo por habilidade/dia (5). `review_quota` usa a meta; se o atraso não couber nela dentro do horizonte, sobe o necessário até o teto. O que passa do teto aparece em `adiadas` (nunca é escondido). A prática vai para `frequência da habilidade nas provas importadas x (1 - domínio) / (1 + já alocado)`, em blocos de 3 questões seguidas por habilidade (sem isso, um aluno novo recebia 1 questão de cada uma de 20 habilidades por dia, cada uma com explicação: 160 min). Habilidade com domínio baixo ganha uma entrada de explicação antes da prática. O plano é calculado do estado atual; ao fim do dia fecha-se o dia (marca `feito` pelas tentativas) e refaz-se de amanhã em diante.
+- **Consequência:** no banco real com aluno simulado (~40% de acerto), 6 revisões e 14 questões novas por dia (antes ~70% de revisão), as 30 habilidades aparecem na semana, atraso zerado. A sessão aplica a mesma cota (`StudySession.review_quota_left`) e só passa dela quando não há mais nada novo para oferecer.
+- **Premissas a calibrar (não vêm de dado):** 20 questões/dia, 3 min/questão, 5 min por explicação, 30%/60%. O peso por frequência é nas 265 questões importadas (varia pouco entre habilidades). A "explicação" hoje é só o texto da Matriz: num dia com várias habilidades novas, o tempo de explicação pode pesar.

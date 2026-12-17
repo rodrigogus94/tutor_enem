@@ -15,7 +15,7 @@ bkt:
 
 politica:
   limiar_explicacao: 0.40     # p < 0,40  -> explicação
-  limiar_dominio: 0.85        # p >= 0,85 -> sobe a dificuldade e libera dependentes
+  limiar_dominio: 0.80        # p >= 0,80 -> sobe a dificuldade e libera dependentes (o prompt dizia 0,85; ver D10 e D14)
   limiar_prerequisito: 0.70   # pré-requisito dominado para destravar (sugestão inicial)
   faixa_alvo_dominada: [0.45, 0.55]   # [PREMISSA] após o domínio, itens mais difíceis
 
@@ -24,3 +24,13 @@ revisao_espacada:
   facilidade_minima: 1.3
   qualidade_acerto: 4
   qualidade_erro: 1
+
+agenda:
+  dias: 7                      # horizonte do plano
+  questoes_por_dia: 20         # [PREMISSA] meta diária de questões (revisões + prática)
+  minutos_por_questao: 3       # [PREMISSA] ~3 min por questão (prova de MT: 45 questões)
+  minutos_explicacao: 5        # [PREMISSA] leitura da explicação de uma habilidade (hoje só o texto da Matriz)
+  fracao_revisao: 0.30         # revisões ocupam até 30% do dia, se houver tempo para zerar o atraso
+  fracao_max_revisao: 0.60     # teto duro: acima disto a revisão excedente vira "adiada" (e é avisada)
+  max_por_habilidade_dia: 5    # evita concentrar o dia numa habilidade só (ver D13)
+  bloco_por_habilidade: 3      # [PREMISSA] questões seguidas por habilidade; evita pular entre 20 assuntos por dia

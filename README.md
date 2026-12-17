@@ -2,7 +2,7 @@
 
 Tutor individual para o Enem que acompanha o aluno por habilidade, aumenta a dificuldade de forma gradual e só mostra conteúdo com **fonte oficial citada**. Funciona **offline**, sem GPU e sem IA generativa. Recursos de IA e internet são opcionais e ficam atrás de flags.
 
-> **Estado: em construção (Fatia 4 de 6).** Há 265 questões de Matemática (2020 a 2025) com habilidade oficial e uma sessão de estudo adaptativa, que roda offline e guarda o progresso no banco local. O motor adaptativo (Elo, BKT, SM-2, política) e o simulador de avaliação estão prontos e testados (ver `projeto/07-qualidade/avaliacao-motor.md`). Já existem o esquema do banco, o validador de fonte, as 30 habilidades de Matemática da Matriz e a importação de uma prova (Enem 2023, 44 questões de Matemática). A sessão de estudo, a agenda e o provão ainda não foram feitos.
+> **Estado: em construção (Fatia 4 de 6).** Há 265 questões de Matemática (2020 a 2025) com habilidade oficial e uma sessão de estudo adaptativa, que roda offline e guarda o progresso no banco local. O motor adaptativo (Elo, BKT, SM-2, política) e o simulador de avaliação estão prontos e testados (ver `projeto/07-qualidade/avaliacao-motor.md`). Já existem o esquema do banco, o validador de fonte, as 30 habilidades de Matemática da Matriz e a importação de uma prova (Enem 2023, 44 questões de Matemática). A agenda dinâmica de 7 dias (`scripts/plan.py`) está pronta. A interface web, os vídeos e o provão ainda não foram feitos.
 
 **Privacidade:** o app é local e offline. Não há telemetria e nenhum dado sai do seu computador. Chaves de API, quando você optar por usar um provedor, ficam só no seu dispositivo.
 

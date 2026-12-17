@@ -45,13 +45,13 @@ Evidência: 70 testes passando (inclui testes com os PDFs reais), varredura visu
 - [x] T013 [H3] Calibração (semente 1) e avaliação (semente 2026), relatório em `projeto/07-qualidade/avaliacao-motor.md`
 - [x] Achado: BKT sozinho gera domínio falso; correção D9 (mínimo entre BKT e Elo). Ablation do portão incluído.
 - [x] T014 [H3] **Importados 2020 a 2025** (265 questões, 5 a 12 por habilidade, média 8,8). Importador generalizado: layout detectado por PDF, prova escolhida por gabarito e cor. 140 testes.
-- [ ] T015 [H3] Decisão do Rodrigo sobre o limiar 0,80 (ver P11)
+- [x] T015 [H3] Limiar 0,80 adotado pelo Rodrigo (D14)
 Evidência: 127 testes passando.
 
 ## Fatia 4 (em andamento)
 - [x] T014 Banco com 6 anos (acima)
 - [x] T016 [H4] Camada de sessão (`src/tutor/session.py`): estado do aluno, tentativas e caderno de erros no banco; feedback nível 1; teste com **rede desligada**; verificada contra o banco real (265 questões). 154 testes.
-- [ ] T017 [H4] Agenda dinâmica (7 dias, replaneja ao fim do dia). Inclui o **limite de revisões por dia** (sem ele as revisões engolem a prática: 106 de 150 passos no teste com dados reais)
+- [x] T017 [H4] Agenda dinâmica (`src/tutor/agenda.py`, `scripts/plan.py`): 7 dias, replaneja ao fim do dia, **cota diária de revisões** (D15), prática por lacuna x frequência, explicação antes da prática, atraso fora do teto reportado. Verificada no banco real. 171 testes.
 - [ ] T018 [H4] Explicação com fonte (texto da Matriz, citado) e catálogo de vídeos (link e minutagem)
 - [ ] T019 [H4] Interface web local (FastAPI) e feedback nível 1
 

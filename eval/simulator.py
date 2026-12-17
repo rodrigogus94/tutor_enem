@@ -24,8 +24,15 @@ SKILL = "H"
 LEARNING_MODELS = ("uniforme", "zpd")
 
 
+PROMPT_MASTERY_THRESHOLD = 0.85   # valor do prompt: referência fixa da avaliação
+
+
 def default_thresholds() -> Thresholds:
-    return load_thresholds(ROOT / "config" / "limiares.yaml")
+    """Limiares do arquivo de configuração, com o limiar de domínio fixado na referência
+    do prompt (0,85). Assim os resultados da avaliação continuam reproduzíveis depois da
+    decisão D14 (adotar 0,80): o limiar adotado entra como variante nas comparações."""
+    cfg = load_thresholds(ROOT / "config" / "limiares.yaml")
+    return replace(cfg, politica=replace(cfg.politica, limiar_dominio=PROMPT_MASTERY_THRESHOLD))
 
 
 # ---------- verdade do aluno simulado ----------

@@ -12,7 +12,7 @@ from datetime import date, datetime
 
 from tutor.config import Thresholds
 from tutor.engine import elo
-from tutor.engine.spaced import SM2, ReviewState
+from tutor.engine.spaced import SM2, ReviewState, review_quota
 from tutor.engine.tutor import AdaptiveTutor
 
 LETTERS = "ABCDE"
@@ -71,6 +71,29 @@ class StudySession:
         return ReviewState(interval=int(r["intervalo"]), ease=r["facilidade"],
                            repetitions=r["repeticoes"], due=date.fromisoformat(r["proxima_revisao"]))
 
+    def _done_today(self, context: str | None = None) -> int:
+        sql = "SELECT COUNT(*) FROM attempts WHERE substr(criado_em,1,10)=?"
+        args: list = [self.today.isoformat()]
+        if context:
+            sql += " AND contexto=?"
+            args.append(context)
+        return self.conn.execute(sql, args).fetchone()[0]
+
+    def review_quota_left(self) -> int:
+        """Revisões que ainda cabem hoje (limite diário da agenda, ver D14)."""
+        a = self.thr.agenda
+        done = self._done_today("revisao")
+        total = len(self.due_reviews()) + done           # atraso no início do dia
+        quota = review_quota(total, a.questoes_por_dia, a.fracao_revisao, a.fracao_max_revisao, a.dias)
+        return max(0, quota - done)
+
+    def progress_today(self) -> dict:
+        """Resumo do dia: o que foi feito e a meta."""
+        return {"data": self.today.isoformat(), "meta_questoes": self.thr.agenda.questoes_por_dia,
+                "revisoes": self._done_today("revisao"), "pratica": self._done_today("sessao"),
+                "revisoes_vencidas": len(self.due_reviews()),
+                "revisoes_restantes_hoje": self.review_quota_left()}
+
     def due_reviews(self) -> list[int]:
         rows = self.conn.execute(
             "SELECT item_id FROM review_queue WHERE proxima_revisao <= ?"
@@ -92,17 +115,19 @@ class StudySession:
         return self.tutor.skills.index(skill)
 
     # ------------------------------------------------------ próximo passo
+    def _review_step(self, item: int) -> dict:
+        skill = self._item_skill[item]
+        hab, fonte = self._skill_info(skill)
+        return {"tipo": "revisao", "skill": skill, "item_id": item, "habilidade": hab, "fonte": fonte}
+
     def next_step(self) -> dict | None:
         due = self.due_reviews()
-        if due:
-            item = due[0]
-            skill = self._item_skill[item]
-            hab, fonte = self._skill_info(skill)
-            return {"tipo": "revisao", "skill": skill, "item_id": item,
-                    "habilidade": hab, "fonte": fonte}
+        if due and self.review_quota_left() > 0:
+            return self._review_step(due[0])
         candidates = [s for s in self.tutor.available_skills() if self.tutor.next_item(s) is not None]
         if not candidates:
-            return None
+            # sem conteúdo novo para oferecer: vale revisar além da cota do dia
+            return self._review_step(due[0]) if due else None
         # Prioridade = lacuna de domínio dividida pelo que já foi praticado nesta sessão:
         # reforça o mais fraco sem prender o aluno numa habilidade só.
         skill = max(candidates, key=lambda s: (
@@ -135,7 +160,7 @@ class StudySession:
             "INSERT INTO attempts (item_id, skill_id, marcada, acertou, contexto, tempo_s, criado_em)"
             " VALUES (?,?,?,?,?,?,?)",
             (item_id, sid, marked, int(correct), "revisao" if in_review else "sessao", time_s,
-             datetime.now().isoformat(timespec="seconds")))
+             datetime.combine(self.today, datetime.now().time()).isoformat(timespec="seconds")))
         c.execute(
             "INSERT INTO student_skill (skill_id, p_domina, elo_aluno, ultima_pratica) VALUES (?,?,?,?)"
             " ON CONFLICT(skill_id) DO UPDATE SET p_domina=excluded.p_domina,"

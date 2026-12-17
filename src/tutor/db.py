@@ -149,7 +149,8 @@ CREATE TABLE IF NOT EXISTS study_plan (
     skill_id INTEGER REFERENCES skills(id),
     tipo TEXT NOT NULL CHECK (tipo IN ('revisao','explicacao','reforco','pratica','video','redacao','provao')),
     duracao_min INTEGER NOT NULL CHECK (duracao_min > 0),
-    feito INTEGER NOT NULL DEFAULT 0 CHECK (feito IN (0,1))
+    feito INTEGER NOT NULL DEFAULT 0 CHECK (feito IN (0,1)),
+    quantidade INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS mock_exams (
@@ -201,6 +202,10 @@ def connect(path: str = ":memory:") -> sqlite3.Connection:
 
 def init_db(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+    # migração: bancos criados antes da agenda não têm a coluna `quantidade`
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(study_plan)")}
+    if "quantidade" not in cols:
+        conn.execute("ALTER TABLE study_plan ADD COLUMN quantidade INTEGER NOT NULL DEFAULT 0")
     conn.commit()
 
 
