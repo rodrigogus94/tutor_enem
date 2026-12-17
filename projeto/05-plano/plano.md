@@ -39,6 +39,15 @@ Rodrigo decidiu tentar entregar o escopo completo do prompt, por partes. Se o te
 
 Evidência: 70 testes passando (inclui testes com os PDFs reais), varredura visual das imagens (questões que atravessam colunas e páginas de coluna única corrigidas).
 
+## Fatia 3 (feita em 17/12/2026)
+- [x] T011 [H3] Elo, BKT, SM-2 (interface `Scheduler`), política e configuração validada, testes primeiro
+- [x] T012 [H3] Tutor adaptativo em memória e simulador de alunos com comparação contra regra por nível
+- [x] T013 [H3] Calibração (semente 1) e avaliação (semente 2026), relatório em `projeto/07-qualidade/avaliacao-motor.md`
+- [x] Achado: BKT sozinho gera domínio falso; correção D9 (mínimo entre BKT e Elo). Ablation do portão incluído.
+- [ ] T014 [H3] **Importar mais anos de prova** (o banco real tem 1 a 2 itens por habilidade). Requisito para a sessão adaptativa fazer sentido.
+- [ ] T015 [H3] Decisão do Rodrigo sobre o limiar 0,80 (ver P11)
+Evidência: 127 testes passando.
+
 ## Riscos principais
 | ID | Risco | Mitigação |
 |---|---|---|
@@ -46,6 +55,7 @@ Evidência: 70 testes passando (inclui testes com os PDFs reais), varredura visu
 | R2 | Extração de PDF do Inep com erros (imagens, fórmulas, colunas) | Guardar a imagem de cada questão; revisão manual de uma amostra; um ano só |
 | R3 | Licença do Inep impede empacotar questões | Repositório guarda só metadados e script de download; demo usa o banco local |
 | R4 | Grafo de pré-requisitos depende de revisão manual do Rodrigo (**ainda em aberto**) | Modelo pronto em `config/prerequisitos_mt.yaml` (30 habilidades); Rodrigo revisa em uma sessão curta |
+| R6 | Banco real com 1 a 2 itens por habilidade deixa o motor sem o que selecionar | Importar vários anos (T014) antes da sessão adaptativa; o relatório já registra o limite |
 | R5 | Python 3.14 pode não ter pacotes prontos (PyMuPDF, scikit-learn) | **Resolvido:** Python 3.12 fixado (D2) |
 
 ## Commits

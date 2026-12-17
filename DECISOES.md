@@ -38,3 +38,16 @@ Registro curto das decisões do projeto (contexto, decisão, consequência). Dec
 - **Contexto:** gráficos, tabelas e fórmulas saem embaralhados na extração de texto, e algumas alternativas são figuras.
 - **Decisão:** a interface mostra o recorte do PDF original (duas colunas empilhadas quando a questão atravessa a página, com detecção de páginas de coluna única). O texto extraído é guardado para busca. Cinco questões têm alternativas só em figura (143, 153, 158, 167, 172).
 - **Consequência:** fidelidade visual total à prova oficial. Textos de alternativas em figura ficam vazios no banco.
+
+## D9. Domínio efetivo = mínimo entre o BKT e o Elo no item típico da habilidade
+- **Contexto:** o seletor mantém o aluno em ~65% de acerto; o BKT ignora a dificuldade do item e lê isso como domínio. No simulador, só com BKT o domínio saía declarado após 3 a 4 questões com 0% de precisão (ver `projeto/07-qualidade/avaliacao-motor.md`).
+- **Decisão:** `mastery = min(p_BKT, P_Elo(aluno, item de referência))`, com item de referência = mediana dos ratings iniciais da habilidade. Política, desbloqueio de dependentes e faixa-alvo usam esse valor.
+- **Consequência:** precisão de 0,88 a 1,00 nas declarações, ao custo de declarar mais tarde. Sem limiar novo. A chave `elo_gate=False` mantém o comportamento antigo para o ablation.
+
+## D10. Limiares calibrados no simulador; o do prompt (0,85) fica até decisão do Rodrigo
+- **Decisão:** calibração com semente 1, avaliação com semente 2026. `k_aluno = 32` e os parâmetros do BKT dados no prompt permanecem (a grade não achou ganho relevante). O limiar 0,80 tem melhor F1 e fica **recomendado**, não aplicado.
+- **Consequência:** `config/limiares.yaml` segue com 0,85. Trocar é mudar uma linha.
+
+## D11. Avaliação com itens-sonda
+- **Contexto:** o seletor iguala a P(acerto) dos itens servidos, então AUC medido só neles não discrimina.
+- **Decisão:** relatar as duas medidas: nos itens servidos (como pede o prompt) e em sondas aleatórias, que não alteram o aluno nem o sistema (há teste para isso).

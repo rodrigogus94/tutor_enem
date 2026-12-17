@@ -2,7 +2,7 @@
 
 Tutor individual para o Enem que acompanha o aluno por habilidade, aumenta a dificuldade de forma gradual e só mostra conteúdo com **fonte oficial citada**. Funciona **offline**, sem GPU e sem IA generativa. Recursos de IA e internet são opcionais e ficam atrás de flags.
 
-> **Estado: em construção (Fatia 2 de 6).** Já existem o esquema do banco, o validador de fonte, as 30 habilidades de Matemática da Matriz e a importação de uma prova (Enem 2023, 44 questões de Matemática). O motor adaptativo, a sessão de estudo, a agenda e o provão ainda não foram feitos.
+> **Estado: em construção (Fatia 3 de 6).** O motor adaptativo (Elo, BKT, SM-2, política) e o simulador de avaliação estão prontos e testados (ver `projeto/07-qualidade/avaliacao-motor.md`). Já existem o esquema do banco, o validador de fonte, as 30 habilidades de Matemática da Matriz e a importação de uma prova (Enem 2023, 44 questões de Matemática). A sessão de estudo, a agenda e o provão ainda não foram feitos.
 
 **Privacidade:** o app é local e offline. Não há telemetria e nenhum dado sai do seu computador. Chaves de API, quando você optar por usar um provedor, ficam só no seu dispositivo.
 
@@ -32,6 +32,9 @@ python scripts/import_exam.py --year 2023  # questões, com imagem e habilidade 
 - `src/tutor/knowledge/prereqs.py`: pré-requisitos entre habilidades (revisados à mão)
 - `scripts/`: baixar dados do Inep, importar a Matriz e as provas, carregar pré-requisitos
 - `config/prerequisitos_mt.yaml`: grafo de pré-requisitos de Matemática (a preencher)
+- `src/tutor/engine/`: Elo, BKT, revisão espaçada (SM-2), política e tutor adaptativo
+- `config/limiares.yaml`: todos os limiares do motor
+- `eval/`: simulador de alunos e comparação com a regra por nível (`python -m eval.run_comparison`)
 - `tests/`: testes automatizados
 - `FONTES.md`: fontes, licenças e pendências
 - `DECISOES.md`: decisões do projeto

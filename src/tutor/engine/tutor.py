@@ -1,0 +1,98 @@
+"""Tutor adaptativo em memória: junta Elo, BKT e política.
+
+É a parte pedagógica determinística do orquestrador (nunca um LLM). A gravação no
+banco (student_skill, attempts) fica a cargo da camada de sessão.
+"""
+from __future__ import annotations
+
+import statistics
+from typing import Mapping, Sequence
+
+from tutor.config import Thresholds
+from tutor.engine import bkt, elo, policy
+
+
+class AdaptiveTutor:
+    def __init__(
+        self,
+        thresholds: Thresholds,
+        items: Mapping[int, tuple[str, float]],
+        prereqs: Mapping[str, Sequence[str]] | None = None,
+        elo_gate: bool = True,
+    ) -> None:
+        """`items`: {id: (habilidade, rating inicial do item)}.
+
+        `elo_gate=False` desliga a confirmação do Elo (usa só o BKT); existe para o
+        ablation e para demonstrar por que o portão é necessário."""
+        self.elo_gate = elo_gate
+        self.thr = thresholds
+        self.prereqs = dict(prereqs or {})
+        self._skill_of = {i: s for i, (s, _) in items.items()}
+        self._item_rating = {i: r for i, (_, r) in items.items()}
+        self.skills: list[str] = list(dict.fromkeys(s for s, _ in items.values()))
+        self._ref = {  # item "típico" da habilidade: mediana dos ratings iniciais
+            s: statistics.median(r for i, (sk, r) in items.items() if sk == s) for s in self.skills
+        }
+        self._p = {s: thresholds.bkt.p_init for s in self.skills}
+        self._r = {s: thresholds.elo.rating_inicial for s in self.skills}
+        self.items_seen: set[int] = set()
+        self.attempts: list[dict] = []
+
+    # --- estado ---
+    def p(self, skill: str) -> float:
+        return self._p[skill]
+
+    def student_rating(self, skill: str) -> float:
+        return self._r[skill]
+
+    def item_rating(self, item: int) -> float:
+        return self._item_rating[item]
+
+    def reference_rating(self, skill: str) -> float:
+        return self._ref[skill]
+
+    def mastery(self, skill: str) -> float:
+        """Domínio efetivo = o menor entre o BKT e a P(acerto) do Elo no item de referência.
+
+        O BKT ignora a dificuldade dos itens; como o seletor mantém o aluno em ~65% de
+        acerto, só o BKT leria isso como domínio. O Elo leva a dificuldade em conta e
+        funciona como segunda confirmação."""
+        if not self.elo_gate:
+            return self._p[skill]
+        return min(self._p[skill], elo.expected(self._r[skill], self._ref[skill]))
+
+    def available_skills(self) -> list[str]:
+        mastery = {s: self.mastery(s) for s in self.skills}
+        return policy.unlocked_skills(self.skills, self.prereqs, mastery, self.thr.politica)
+
+    # --- decisões ---
+    def next_action(self, skill: str) -> str:
+        return policy.stage(self.mastery(skill), self.thr.politica)
+
+    def next_item(self, skill: str) -> int | None:
+        if skill not in self.available_skills():
+            raise ValueError(f"habilidade bloqueada por pré-requisitos: {skill}")
+        pool = {i: r for i, r in self._item_rating.items() if self._skill_of[i] == skill}
+        band = policy.target_band(self.mastery(skill), self.thr)
+        return elo.select_item(self._r[skill], pool, band, exclude=self.items_seen)
+
+    def predict(self, item: int) -> float:
+        """P(acerto) estimada pelo Elo, antes de o aluno responder."""
+        return elo.expected(self._r[self._skill_of[item]], self._item_rating[item])
+
+    # --- aprendizado ---
+    def answer(self, item: int, correct: bool) -> None:
+        skill = self._skill_of[item]
+        p_before, r_before = self._p[skill], self._r[skill]
+        pred = self.predict(item)
+        self._r[skill], self._item_rating[item] = elo.update(
+            r_before, self._item_rating[item], correct,
+            self.thr.elo.k_aluno, self.thr.elo.k_item,
+        )
+        self._p[skill] = bkt.update(p_before, correct, self.thr.bkt)
+        self.items_seen.add(item)
+        self.attempts.append({
+            "item": item, "skill": skill, "correct": correct, "predicted": pred,
+            "p_before": p_before, "p_after": self._p[skill],
+            "rating_before": r_before, "rating_after": self._r[skill],
+        })

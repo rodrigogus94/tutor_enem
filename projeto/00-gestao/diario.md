@@ -15,3 +15,11 @@
 - Bug encontrado na conferência visual (não nos testes): páginas de coluna única e separadores verticais entravam nos recortes. Corrigido e coberto por teste.
 - Achado sobre licença: o Leia-me 2023 não traz licença; só a Matriz tem permissão explícita. Pesquisa de licença fica para depois, autorizada pelo Rodrigo.
 - Pendente do Rodrigo: preencher `config/prerequisitos_mt.yaml` (grafo de pré-requisitos, à mão) e conferir o rodapé de licença do portal do Inep.
+
+## 17/12/2026 (Fatia 3)
+- Motor construído com testes primeiro: Elo, BKT, SM-2, política, configuração validada, tutor em memória. 127 testes.
+- Simulador de alunos e comparação com regra por nível. Primeira rodada mostrou o problema: com os valores do prompt, o BKT declarava domínio com 0% de precisão após 3 a 4 questões.
+- Causa: o seletor mantém ~65% de acerto e o BKT ignora a dificuldade. Correção D9 (domínio = mínimo entre BKT e Elo). Calibração na semente 1, avaliação na 2026.
+- Também medi a previsão em itens-sonda, porque o AUC nos itens servidos fica ~0,5 por construção.
+- Resultado honesto: o motor é preciso nas declarações e prevê melhor, mas **não há evidência de que ensine mais rápido**, e no Brier empata com a regra por nível.
+- Banco real: 44 itens para 30 habilidades. Importar mais anos virou requisito (A5, R6).
