@@ -8,6 +8,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Só para importar PDFs (montagem do banco). O app em si não precisa disto.
+ingest = [
+    "pymupdf==2.2",
+]
 dev = [
     "pytest==9.2.0",
 ]

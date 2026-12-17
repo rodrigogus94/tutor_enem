@@ -30,14 +30,23 @@ Rodrigo decidiu tentar entregar o escopo completo do prompt, por partes. Se o te
 - [~] T004 [H1] `FONTES.md` criado com links, citação da licença CC BY-ND 3.0 e pendências. **Parcial:** a frase da licença veio de leitura automatizada, o Leia-me dos microdados não foi lido e os links diretos dos PDFs de provas não foram confirmados. Rodrigo precisa conferir.
 - [x] T005 [H1] `DECISOES.md` com D1 a D5 (stack, Python 3.12, travas em duas camadas, metadados no repositório, idiomas)
 
+## Fatia 2 (feita em 17/12/2026, exceto o grafo de pré-requisitos)
+- [x] T006 [H2] Habilidades de Matemática (H1 a H30, 7 competências) extraídas da Matriz e gravadas com fonte. A licença da própria Matriz permite reprodução citando a fonte (lido na p. 4 do PDF).
+- [x] T007 [H2] Leitor de ZIP remoto por faixas de bytes (3 MB trafegados em vez de 549 MB) e `scripts/fetch_inep.py`
+- [x] T008 [H2] Importação do Enem 2023, 2º dia, caderno 5: **44 questões de Matemática** com imagem, alternativas, habilidade oficial (ITENS_PROVA), gabarito conferido contra o Inep e parâmetros TRI. Questão 177 (anulada) fora; item 170 sem parâmetros.
+- [ ] T009 [H2] **Grafo de pré-requisitos: depende do Rodrigo.** Modelo em `config/prerequisitos_mt.yaml`; a carga recusa o arquivo sem `revisado_por`. Sem ele, o motor funciona com todas as habilidades liberadas.
+- [ ] T010 [H2] Taxa de acerto por item e distribuição das alternativas (arquivo de resultados de 1,7 GB, em fluxo). Até lá, o Elo inicial pode usar o parâmetro `b` do Inep.
+
+Evidência: 70 testes passando (inclui testes com os PDFs reais), varredura visual das imagens (questões que atravessam colunas e páginas de coluna única corrigidas).
+
 ## Riscos principais
 | ID | Risco | Mitigação |
 |---|---|---|
 | R1 | Escopo completo em 4 dias | Prioridades P1 a P4; cortar de baixo para cima; fatias que entregam valor sozinhas |
 | R2 | Extração de PDF do Inep com erros (imagens, fórmulas, colunas) | Guardar a imagem de cada questão; revisão manual de uma amostra; um ano só |
 | R3 | Licença do Inep impede empacotar questões | Repositório guarda só metadados e script de download; demo usa o banco local |
-| R4 | Grafo de pré-requisitos depende de revisão manual do Rodrigo | Começar por uma área; Rodrigo revisa em uma sessão curta |
-| R5 | Python 3.14 pode não ter pacotes prontos (PyMuPDF, scikit-learn) | Checar na Fatia 1; se faltar, fixar Python 3.12 e registrar em DECISOES.md |
+| R4 | Grafo de pré-requisitos depende de revisão manual do Rodrigo (**ainda em aberto**) | Modelo pronto em `config/prerequisitos_mt.yaml` (30 habilidades); Rodrigo revisa em uma sessão curta |
+| R5 | Python 3.14 pode não ter pacotes prontos (PyMuPDF, scikit-learn) | **Resolvido:** Python 3.12 fixado (D2) |
 
 ## Commits
 Rodrigo faz commit e push manualmente. Ao fim de cada fatia entrego a mensagem de commit pronta.

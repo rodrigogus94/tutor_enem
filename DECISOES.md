@@ -23,3 +23,18 @@ Registro curto das decisões do projeto (contexto, decisão, consequência). Dec
 
 ## D5. Identificadores em inglês, documentação e interface em português
 - **Decisão:** nomes de código em inglês; as colunas do banco seguem os nomes do prompt (em português), porque fazem parte do vocabulário do domínio.
+
+## D6. PyMuPDF é dependência opcional (`ingest`)
+- **Contexto:** o `pymupdf` 2.2 arrasta pacotes pesados (onnxruntime, numpy etc.), e só serve para importar PDFs.
+- **Decisão:** fica no extra `ingest` do `pyproject.toml`. O app em execução depende só de PyYAML.
+- **Consequência:** a instalação do produto continua leve; quem monta o banco usa `pip install -e ".[ingest,dev]"`.
+
+## D7. A habilidade de cada questão vem da tabela oficial ITENS_PROVA
+- **Contexto:** o PDF da prova não diz a habilidade avaliada, e a regra do projeto proíbe inventar dados.
+- **Decisão:** o mapeamento questão → habilidade usa `CO_HABILIDADE` dos microdados do Inep. O caderno é identificado comparando o gabarito do PDF com o da tabela; a importação exige exatamente uma prova compatível e para se houver divergência fora das questões anuladas.
+- **Consequência:** nenhum mapeamento é gerado por modelo. Questões anuladas ficam fora do banco.
+
+## D8. Cada questão tem imagem; o texto serve para busca e alternativas
+- **Contexto:** gráficos, tabelas e fórmulas saem embaralhados na extração de texto, e algumas alternativas são figuras.
+- **Decisão:** a interface mostra o recorte do PDF original (duas colunas empilhadas quando a questão atravessa a página, com detecção de páginas de coluna única). O texto extraído é guardado para busca. Cinco questões têm alternativas só em figura (143, 153, 158, 167, 172).
+- **Consequência:** fidelidade visual total à prova oficial. Textos de alternativas em figura ficam vazios no banco.

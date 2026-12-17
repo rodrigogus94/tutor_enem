@@ -55,7 +55,7 @@ def test_all_tables_exist(conn):
     expected = {
         "sources", "skills", "skill_prereqs", "items", "explanations", "alt_explanations",
         "videos", "student_skill", "attempts", "review_queue", "study_plan", "mock_exams",
-        "mock_exam_items", "essays", "providers",
+        "mock_exam_items", "essays", "providers", "item_alt_stats",
     }
     assert expected <= names
 

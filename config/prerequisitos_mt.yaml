@@ -1,0 +1,42 @@
+# Pré-requisitos das habilidades de Matemática (Matriz de Referência do Enem).
+#
+# PREENCHA À MÃO. Estes pré-requisitos não podem ser gerados por IA (regra do projeto).
+# Formato:  H7: [H6]   significa  "para dominar H7, é preciso dominar H6".
+# Deixe [] quando a habilidade não depende de outra. Sem ciclos.
+# Quando terminar a revisão, escreva seu nome em `revisado_por`: sem isso a carga é recusada.
+#
+# Para carregar no banco:  python scripts/load_prereqs.py
+
+revisado_por: ""
+
+prerequisitos:
+  H1: []   # C1: Reconhecer, no contexto social, diferentes significados e representações dos números e ...
+  H2: []   # C1: Identificar padrões numéricos ou princípios de contagem.
+  H3: []   # C1: Resolver situação-problema envolvendo conhecimentos numéricos.
+  H4: []   # C1: Avaliar a razoabilidade de um resultado numérico na construção de argumentos sobre afir...
+  H5: []   # C1: Avaliar propostas de intervenção na realidade utilizando conhecimentos numéricos.
+  H6: []   # C2: Interpretar a localização e a movimentação de pessoas/objetos no espaço tridimensional ...
+  H7: []   # C2: Identificar características de figuras planas ou espaciais.
+  H8: []   # C2: Resolver situação-problema que envolva conhecimentos geométricos de espaço e forma.
+  H9: []   # C2: Utilizar conhecimentos geométricos de espaço e forma na seleção de argumentos propostos...
+  H10: []   # C3: Identificar relações entre grandezas e unidades de medida.
+  H11: []   # C3: Utilizar a noção de escalas na leitura de representação de situação do cotidiano.
+  H12: []   # C3: Resolver situação-problema que envolva medidas de grandezas.
+  H13: []   # C3: Avaliar o resultado de uma medição na construção de um argumento consistente.
+  H14: []   # C3: Avaliar proposta de intervenção na realidade utilizando conhecimentos geométricos relac...
+  H15: []   # C4: Identificar a relação de dependência entre grandezas.
+  H16: []   # C4: Resolver situação-problema envolvendo a variação de grandezas, direta ou inversamente p...
+  H17: []   # C4: Analisar informações envolvendo a variação de grandezas como recurso para a construção ...
+  H18: []   # C4: Avaliar propostas de intervenção na realidade envolvendo variação de grandezas.
+  H19: []   # C5: Identificar representações algébricas que expressem a relação entre grandezas.
+  H20: []   # C5: Interpretar gráfico cartesiano que represente relações entre grandezas.
+  H21: []   # C5: Resolver situação-problema cuja modelagem envolva conhecimentos algébricos.
+  H22: []   # C5: Utilizar conhecimentos algébricos/geométricos como recurso para a construção de argumen...
+  H23: []   # C5: Avaliar propostas de intervenção na realidade utilizando conhecimentos algébricos.
+  H24: []   # C6: Utilizar informações expressas em gráficos ou tabelas para fazer inferências.
+  H25: []   # C6: Resolver problema com dados apresentados em tabelas ou gráficos.
+  H26: []   # C6: Analisar informações expressas em gráficos ou tabelas como recurso para a construção de...
+  H27: []   # C7: Calcular medidas de tendência central ou de dispersão de um conjunto de dados expressos...
+  H28: []   # C7: Resolver situação-problema que envolva conhecimentos de estatística e probabilidade.
+  H29: []   # C7: Utilizar conhecimentos de estatística e probabilidade como recurso para a construção de...
+  H30: []   # C7: Avaliar propostas de intervenção na realidade utilizando conhecimentos de estatística e...

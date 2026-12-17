@@ -71,7 +71,21 @@ CREATE TABLE IF NOT EXISTS items (
     source_id INTEGER NOT NULL REFERENCES sources(id),
     elo_dificuldade REAL,
     taxa_acerto_inep REAL CHECK (taxa_acerto_inep IS NULL OR (taxa_acerto_inep > 0 AND taxa_acerto_inep < 1)),
+    co_item INTEGER,          -- código do item na tabela ITENS_PROVA do Inep
+    co_prova INTEGER,         -- código da prova (caderno) no Inep
+    nu_param_a REAL,          -- parâmetros TRI do Inep, quando existirem
+    nu_param_b REAL,
+    nu_param_c REAL,
     UNIQUE (ano, area, numero_questao)
+);
+
+-- Distribuição das alternativas marcadas pelos participantes (microdados do Inep).
+CREATE TABLE IF NOT EXISTS item_alt_stats (
+    item_id INTEGER NOT NULL REFERENCES items(id),
+    alternativa TEXT NOT NULL CHECK (alternativa IN ('A','B','C','D','E','BRANCO')),
+    n INTEGER NOT NULL CHECK (n >= 0),
+    source_id INTEGER NOT NULL REFERENCES sources(id),
+    PRIMARY KEY (item_id, alternativa)
 );
 
 CREATE TABLE IF NOT EXISTS explanations (
@@ -216,12 +230,15 @@ def add_skill(conn: sqlite3.Connection, rec: dict, source_id: int) -> int:
 def add_item(conn: sqlite3.Connection, rec: dict, skill_id: int, source_id: int) -> int:
     cur = conn.execute(
         "INSERT INTO items (area, ano, numero_questao, enunciado, alternativas, gabarito,"
-        " imagem_path, skill_id, source_id, elo_dificuldade, taxa_acerto_inep)"
-        " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        " imagem_path, skill_id, source_id, elo_dificuldade, taxa_acerto_inep,"
+        " co_item, co_prova, nu_param_a, nu_param_b, nu_param_c)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (rec["area"], rec["ano"], rec["numero_questao"], rec["enunciado"],
          json.dumps(rec["alternativas"], ensure_ascii=False), rec["gabarito"],
          rec.get("imagem_path"), skill_id, source_id,
-         rec.get("elo_dificuldade"), rec.get("taxa_acerto_inep")),
+         rec.get("elo_dificuldade"), rec.get("taxa_acerto_inep"),
+         rec.get("co_item"), rec.get("co_prova"),
+         rec.get("nu_param_a"), rec.get("nu_param_b"), rec.get("nu_param_c")),
     )
     conn.commit()
     return int(cur.lastrowid)

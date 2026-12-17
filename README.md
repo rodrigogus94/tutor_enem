@@ -2,7 +2,7 @@
 
 Tutor individual para o Enem que acompanha o aluno por habilidade, aumenta a dificuldade de forma gradual e só mostra conteúdo com **fonte oficial citada**. Funciona **offline**, sem GPU e sem IA generativa. Recursos de IA e internet são opcionais e ficam atrás de flags.
 
-> **Estado: em construção (Fatia 1 de 6).** Já existem o esquema do banco e o validador de fonte. O motor adaptativo, a sessão de estudo, a agenda e o provão ainda não foram feitos.
+> **Estado: em construção (Fatia 2 de 6).** Já existem o esquema do banco, o validador de fonte, as 30 habilidades de Matemática da Matriz e a importação de uma prova (Enem 2023, 44 questões de Matemática). O motor adaptativo, a sessão de estudo, a agenda e o provão ainda não foram feitos.
 
 **Privacidade:** o app é local e offline. Não há telemetria e nenhum dado sai do seu computador. Chaves de API, quando você optar por usar um provedor, ficam só no seu dispositivo.
 
@@ -13,14 +13,25 @@ Requer Python 3.12.
 ```bash
 python -m venv .venv
 .venv/Scripts/activate        # Windows (Linux/macOS: source .venv/bin/activate)
-pip install -e ".[dev]"
+pip install -e ".[ingest,dev]"
 pytest
+```
+
+Montar o banco local (requer internet só nesta etapa; o app em si é offline):
+
+```bash
+python scripts/fetch_inep.py --year 2023   # baixa prova, gabarito e tabela de itens para data/raw/
+python scripts/import_matriz.py            # habilidades de Matemática
+python scripts/import_exam.py --year 2023  # questões, com imagem e habilidade oficial
 ```
 
 ## Estrutura
 
 - `src/tutor/db.py`: esquema SQLite e inserções com trava de fonte
-- `src/tutor/ingest/validator.py`: validador de fonte (bloqueia registro sem origem)
+- `src/tutor/ingest/`: validador de fonte, leitor da Matriz, extrator de PDF do Inep, importador de provas
+- `src/tutor/knowledge/prereqs.py`: pré-requisitos entre habilidades (revisados à mão)
+- `scripts/`: baixar dados do Inep, importar a Matriz e as provas, carregar pré-requisitos
+- `config/prerequisitos_mt.yaml`: grafo de pré-requisitos de Matemática (a preencher)
 - `tests/`: testes automatizados
 - `FONTES.md`: fontes, licenças e pendências
 - `DECISOES.md`: decisões do projeto

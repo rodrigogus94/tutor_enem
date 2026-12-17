@@ -2,48 +2,74 @@
 
 Regra do projeto: **sem fonte, não entra**. Este arquivo lista cada fonte, o que foi verificado, o que não foi, e o que ainda está em aberto (TODO). Nada aqui foi inventado: onde não houve confirmação, está escrito.
 
+Legenda: **[lido]** = li o texto no próprio documento; **[resumo]** = veio de leitura automatizada com resumo, não conferido palavra por palavra; **[HEAD]** = confirmado por requisição ao servidor.
+
 Última atualização: 17/12/2026.
 
-## 1. Fontes oficiais do Inep (acessadas em 17/12/2026)
+## 1. Arquivos baixados (ficam em `data/raw/`, fora do Git)
 
-| Fonte | URL | Uso previsto | Situação |
-|---|---|---|---|
-| Provas e gabaritos | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos | Questões e gabaritos | Página lida, mas as abas de conteúdo não carregaram: **links diretos dos PDFs não confirmados** |
-| Matriz de Referência | https://download.inep.gov.br/enem/outros_documentos/enem_matriz_de_referencia_v1.pdf | Habilidades por área | Link indicado pelo Inep na página "Outros documentos"; PDF ainda não baixado nem conferido (hash pendente) |
-| Outros documentos | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/outros-documentos | Cartilha de redação, manuais de correção | Página lida |
-| Microdados do Enem | https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem | Taxa de acerto por item, distribuição por alternativa | Página lida; ZIPs **não abertos** |
+| Arquivo | Origem | sha256 |
+|---|---|---|
+| Matriz de Referência (58 pp., "Publicada on-line em abril de 2026") | https://download.inep.gov.br/enem/outros_documentos/enem_matriz_de_referencia_v1.pdf | `4f540d5439df00f88e13363ecaff3d884b83d16c1ae6cedbe5c2c3aabbf288b6` |
+| Enem 2023, 2º dia, caderno 5 (Amarelo): prova | https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD5.pdf | `818b89dec87eb0b77bf77f96d3e744502c7bdffb57166d2b5137beb3a6b9ac59` |
+| Enem 2023, 2º dia, caderno 5 (Amarelo): gabarito | https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD5.pdf | `597ab9fab55c19351f1ac98d9d722ddbae6789943d9ae8da34e7776c28f532a4` |
+| Microdados 2023: `ITENS_PROVA_2023.csv` | dentro de https://download.inep.gov.br/microdados/microdados_enem_2023.zip | `27b19a80c78071a3ef49b87aa3b89b17cfbeffcf1fa4f1899913d36a54652468` |
+| Microdados 2023: `Leia_Me_Enem_2023.pdf` | idem | `d2e0c39ba2223562b3bdc41f1d14ff77ad5c5d45018e9afb1a109103be14938b` |
+| Microdados 2023: `Dicionário_Microdados_Enem_2023.xlsx` | idem | `1411ad89784f7f960dc1c1fc13b0d22eee696e2613cb762072665fa547ae6cf6` |
 
-Links diretos citados pela página (via leitura automatizada, a conferir ao baixar):
-- Microdados 2025: https://download.inep.gov.br/microdados/microdados_enem_2025.zip
-- Microdados 2024: https://download.inep.gov.br/microdados/microdados_enem_2024.zip
-- Manuais de correção da redação (2020): https://download.inep.gov.br/educacao_basica/enem/downloads/2020/Competencia_1.pdf até `Competencia_5.pdf` e `Situacoes_nota_zero.pdf`
-- Cartilha do participante (PDF direto mais recente encontrado, 2022): https://download.inep.gov.br/download/enem/cartilha_do_participante_enem_2022.pdf
+Tudo foi baixado por `scripts/fetch_inep.py` (e a Matriz com `curl`), com acesso em **17/12/2026**. O ZIP dos microdados 2023 tem 549.511.687 bytes e aceita leitura parcial (HTTP 206); o script lê só o índice e extrai os arquivos pequenos (cerca de 3 MB trafegados). O arquivo de resultados dos participantes (1,7 GB) **não foi baixado**.
 
-## 2. Checagem de licença (T004)
+### Links diretos de provas e gabaritos [HEAD]
+Padrão confirmado com requisições HEAD (HTTP 200, `application/pdf`):
+`https://download.inep.gov.br/enem/provas_e_gabaritos/{ANO}_{PV|GB}_impresso_D{1|2}_CD{n}.pdf`
+Testados e existentes para **2023, 2024 e 2025**: `D1_CD1` e `D2_CD5`, `CD6`, `CD7` (prova e gabarito). Não testei outras cores nem os demais anos. As abas da página oficial não carregam em leitura automática, então o padrão veio de teste direto.
 
-**O que as páginas dizem.** O rodapé do conteúdo das páginas lidas traz: "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0, https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR). O Termo de Uso e Aviso de Privacidade do gov.br está em https://www.gov.br/pt-br/termos-de-uso (atualizado em 10/11/2025).
+### Páginas oficiais consultadas
+| Página | URL | Situação |
+|---|---|---|
+| Provas e gabaritos | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos | Abas não carregaram [resumo] |
+| Outros documentos | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/outros-documentos | Lida [resumo] |
+| Microdados do Enem | https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem | Lida [resumo] |
+| Termo de Uso e Aviso de Privacidade | https://www.gov.br/pt-br/termos-de-uso | Lida [resumo]; atualizada em 10/11/2025 |
 
-**Ressalvas importantes**
-- A frase da licença foi obtida por leitura automatizada com resumo; **não foi conferida palavra por palavra por uma pessoa**. TODO (Rodrigo): abrir uma das páginas e confirmar o rodapé.
-- Nenhuma página lida diz que essa licença cobre expressamente os PDFs de provas, os documentos ou os ZIPs de microdados. Nenhuma traz regra específica de redistribuição.
-- O Leia-me e o dicionário de dados dos microdados **não foram lidos** (ficam dentro dos ZIPs). Ainda não sabemos se há taxa de acerto por item ou distribuição por alternativa. TODO: baixar um ZIP, ler o Leia-me e registrar aqui.
-- "Sem Derivações" (ND) significa, em geral, que é permitido compartilhar o material **sem modificá-lo** e com atribuição. Texto extraído, reformatado ou recortado de uma prova pode ser considerado adaptação. Esta nota não é parecer jurídico.
+Links citados pelas páginas e ainda não usados: manuais de correção da redação (2020) `https://download.inep.gov.br/educacao_basica/enem/downloads/2020/Competencia_1.pdf` a `Competencia_5.pdf` e `Situacoes_nota_zero.pdf`; cartilha do participante (PDF mais recente encontrado, 2022) `https://download.inep.gov.br/download/enem/cartilha_do_participante_enem_2022.pdf`.
 
-**Decisão provisória (conservadora, ver DECISOES.md, D4)**
-- O repositório público guarda **somente metadados e links**, mais um script que baixa os PDFs oficiais para uso local (`data/raw/`, fora do Git).
-- Textos de questões só entram no repositório se a checagem acima confirmar que é permitido.
-- Para a demo, avaliar o uso de um conjunto local de questões, sem publicá-lo no GitHub.
+## 2. Licença: o que se sabe (T004)
 
-## 3. Fontes candidatas para conteúdo didático (NÃO verificadas)
+| Material | O que diz | Fonte da informação |
+|---|---|---|
+| **Matriz de Referência** | "É permitida a reprodução total ou parcial desta publicação, desde que citada a fonte." | **[lido]** ficha técnica do PDF, p. 4 |
+| Páginas do portal (todas as lidas) | "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0) | **[resumo]**, não conferido |
+| **Provas e gabaritos (PDFs)** | Os PDFs não trazem aviso de licença que eu tenha lido. Não verifiquei o rodapé nem a ficha técnica deles | **não confirmado** |
+| **Microdados 2023** | O Leia-me (12 pp.) **não menciona licença, direitos nem redistribuição** (busca por esses termos sem resultado) | **[lido]** |
+
+**Ressalvas**
+- A frase CC BY-ND 3.0 precisa ser conferida por uma pessoa em uma das páginas do Inep (rodapé).
+- "Sem Derivações" costuma significar: pode compartilhar **sem modificar**, com atribuição. Recortar, converter em imagem ou extrair texto de uma prova pode ser considerado adaptação. Esta nota não é parecer jurídico.
+- O `Edital_Enem_2023_Impresso.pdf` e os outros documentos técnicos dentro do ZIP não foram lidos.
+
+**Decisão provisória (DECISOES.md, D4):** o repositório público guarda **só metadados, links e scripts**. Os PDFs, as imagens das questões e o banco com os textos ficam em `data/` (ignorado pelo Git). O texto das habilidades da Matriz pode ser reproduzido (citando a fonte), porque a licença da Matriz permite.
+
+**Tarefa para o Rodrigo:** confirmar o rodapé do portal e decidir, com a pesquisa de licença combinada, o que a demo hospedada pode exibir. Cada registro de questão no banco já está marcado com "A CONFIRMAR" no campo de licença.
+
+## 3. O que o Leia-me e as tabelas de 2023 informam [lido]
+
+- A base `ITENS_PROVA_2023` traz, "para cada tipo de prova", a posição do item, a **habilidade**, a cor da prova, a área, o gabarito e **os parâmetros psicométricos dos itens**. Ou seja, em 2023 há parâmetros TRI (`NU_PARAM_A/B/C`), e não só em 2020 como o prompt supunha. A nota TRI do Inep continua não reprodutível; qualquer estimativa será rotulada como estimativa.
+- O mapeamento questão → habilidade vem **desta tabela oficial** (`CO_HABILIDADE`), não de inferência nossa.
+- Caderno 5 (Amarelo), Matemática = `CO_PROVA` 1212, posições 136 a 180. O gabarito do PDF coincide com o da tabela em 44 de 45 questões; a diferença é a **questão 177**, anulada no PDF e marcada na tabela como "Exclusão pedagógica" (ela fica fora do banco). O item da posição 170 foi abandonado na calibração ("Bis<0,01 e Problemas na convergência"): tem gabarito (D) mas não tem parâmetros.
+
+## 4. Fontes candidatas para conteúdo didático (NÃO verificadas)
 
 MEC RED (recursos educacionais abertos), livros do PNLD, vídeos de canais públicos (TV Escola, Univesp).
 TODO: verificar link e licença de cada item antes de usar. Nenhum item delas está no banco.
 
-## 4. Pendências abertas
+## 5. Pendências abertas
 
-- [ ] Confirmar a licença (rodapé e alcance sobre PDFs e microdados).
-- [ ] Encontrar e registrar os links diretos dos PDFs de provas e gabaritos (as abas não carregaram na leitura automática).
-- [ ] Baixar a Matriz, calcular o hash sha256 e registrá-la como fonte.
-- [ ] Ler o Leia-me dos microdados (taxa de acerto, distribuição por alternativa, parâmetros de itens).
-- [ ] Durações e regras do dia de prova no edital do ano (para o provão).
-- [ ] Licença das redações comentadas da cartilha (para validar a correção por IA).
+- [ ] **Rodrigo:** conferir o rodapé de licença do portal do Inep e a ficha técnica dos PDFs de prova.
+- [ ] **Pesquisa de licença** (autorizada pelo Rodrigo): alcance da CC BY-ND 3.0 sobre provas, imagens de questões e uso em demo pública.
+- [ ] Ler o `Edital_Enem_2023_Impresso.pdf` (durações e regras do dia de prova, para o provão).
+- [ ] Baixar o arquivo de resultados (1,7 GB, leitura em fluxo) para calcular **taxa de acerto por item** e a **distribuição das alternativas marcadas** (`TX_RESPOSTAS_MT`). Isso alimenta o Elo inicial e o feedback nível 1.
+- [ ] Licença das redações comentadas da cartilha (validação da correção por IA).
+- [x] Baixar a Matriz, calcular o hash e registrá-la como fonte.
+- [x] Encontrar links diretos dos PDFs de provas e gabaritos.
+- [x] Ler o Leia-me dos microdados 2023.

@@ -9,6 +9,7 @@ __pycache__/
 # (licença do Inep a confirmar; ver FONTES.md). Os diretórios são mantidos por .gitkeep.
 data/raw/*
 data/db/*
+data/images/*
 !data/raw/.gitkeep
 !data/db/.gitkeep
 
