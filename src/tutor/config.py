@@ -50,12 +50,25 @@ class AgendaCfg:
 
 
 @dataclass(frozen=True)
+class ProvaoCfg:
+    dia_minutos: int
+    dia_questoes: int
+    questoes_montado: int
+    questoes_diagnostico: int
+    cobertura_minima: float
+    tentativas_minimas: int
+    janela_estabilidade: int
+    variacao_estavel: float
+
+
+@dataclass(frozen=True)
 class Thresholds:
     elo: EloCfg
     bkt: Params
     politica: PoliticaCfg
     revisao: RevisaoCfg
     agenda: AgendaCfg
+    provao: ProvaoCfg
 
 
 def _section(data: dict, name: str, keys: tuple[str, ...]) -> dict:
@@ -101,6 +114,19 @@ def load_thresholds(path: str | Path) -> Thresholds:
     if not 0.0 <= agenda.fracao_revisao <= agenda.fracao_max_revisao <= 1.0:
         raise ConfigError("agenda: é preciso 0 <= fracao_revisao <= fracao_max_revisao <= 1")
 
+    v = _section(data, "provao", (
+        "dia_minutos", "dia_questoes", "questoes_montado", "questoes_diagnostico",
+        "cobertura_minima", "tentativas_minimas", "janela_estabilidade", "variacao_estavel"))
+    provao = ProvaoCfg(
+        int(v["dia_minutos"]), int(v["dia_questoes"]), int(v["questoes_montado"]),
+        int(v["questoes_diagnostico"]), float(v["cobertura_minima"]), int(v["tentativas_minimas"]),
+        int(v["janela_estabilidade"]), float(v["variacao_estavel"]))
+    if min(provao.dia_minutos, provao.dia_questoes, provao.questoes_montado,
+           provao.questoes_diagnostico, provao.tentativas_minimas, provao.janela_estabilidade) < 1:
+        raise ConfigError("provao: durações, quantidades e janelas devem ser >= 1")
+    if not (0.0 < provao.cobertura_minima <= 1.0 and 0.0 < provao.variacao_estavel < 1.0):
+        raise ConfigError("provao: cobertura_minima em (0,1] e variacao_estavel em (0,1)")
+
     politica = PoliticaCfg(
         float(p["limiar_explicacao"]), float(p["limiar_dominio"]),
         float(p["limiar_prerequisito"]), _band(p["faixa_alvo_dominada"], "faixa_alvo_dominada"),
@@ -121,4 +147,5 @@ def load_thresholds(path: str | Path) -> Thresholds:
         revisao=RevisaoCfg(float(r["facilidade_inicial"]), float(r["facilidade_minima"]),
                            int(r["qualidade_acerto"]), int(r["qualidade_erro"])),
         agenda=agenda,
+        provao=provao,
     )

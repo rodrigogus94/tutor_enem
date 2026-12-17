@@ -1,0 +1,17 @@
+# Sobe o tutor (interface web) em http://127.0.0.1:8000
+#   docker compose up --build              # uso normal (grava o progresso em ./data/db)
+#   DEMO_MODE=1 docker compose up --build  # demonstração: perfil de exemplo, nada é gravado
+#
+# Pré-requisito: montar o banco (README, "Montar o banco local"); ele fica em ./data e não vai
+# para o Git nem para a imagem. O app não faz chamadas de rede.
+services:
+  tutor:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"       # só a própria máquina acessa
+    environment:
+      DEMO_MODE: "${DEMO_MODE:-0}"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    # Sem chaves de API aqui: provedores de geração não são usados em tempo de execução.

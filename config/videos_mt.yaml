@@ -1,0 +1,25 @@
+# Catálogo curado de vídeos (Matemática). Só link e minutagem; nunca baixamos vídeos.
+#
+# COMO USAR: assista ao trecho, anote o minuto inicial e o final (em segundos), confira a
+# licença do vídeo e escreva seu nome em `revisado_por`. Depois rode:
+#   python scripts/load_videos.py
+# Sem `revisado_por`, a carga é recusada. Minutagem não pode ser presumida.
+#
+# Candidato achado em 17/12/2026 (NÃO carregado: falta assistir e marcar os minutos):
+#   título: "Matemática Básica - Porcentagem - Parte 1", canal UNIVESP
+#   url: https://www.youtube.com/watch?v=aM0WcERZZ44
+#   confirmado: título e canal (oEmbed do YouTube). NÃO confirmado: duração, licença, assunto exato
+#   habilidade provável: avaliar com a Matriz (por exemplo, H3 ou H4)
+
+revisado_por: ""
+
+videos: []
+# Modelo de entrada:
+#  - titulo: "Matemática Básica - Porcentagem - Parte 1"
+#    canal: "UNIVESP"
+#    url: "https://www.youtube.com/watch?v=aM0WcERZZ44"
+#    inicio_s: 0
+#    fim_s: 600
+#    habilidades: [H3]
+#    licenca: "Licença exibida no vídeo (YouTube padrão ou Creative Commons); só link, sem cópia"
+#    acessado_em: 2026-12-17

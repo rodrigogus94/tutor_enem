@@ -14,6 +14,8 @@ from tutor.config import Thresholds
 from tutor.engine import elo
 from tutor.engine.spaced import SM2, ReviewState, review_quota
 from tutor.engine.tutor import AdaptiveTutor
+from tutor.generation import explanations_for_feedback
+from tutor.knowledge.videos import video_link
 
 LETTERS = "ABCDE"
 
@@ -111,6 +113,15 @@ class StudySession:
                  "license": r["license"], "accessed_at": r["accessed_at"]}
         return hab, fonte
 
+    def videos_for(self, skill_key: str) -> list[dict]:
+        """Vídeos curados da habilidade (só link e minutagem). Vazio se o catálogo não tiver."""
+        rows = self.conn.execute(
+            "SELECT v.titulo, v.url, v.inicio_s, v.fim_s, src.license FROM videos v"
+            " JOIN sources src ON src.id = v.source_id WHERE v.skill_id=? ORDER BY v.id",
+            (self._skill_id[skill_key],)).fetchall()
+        return [{"titulo": r["titulo"], "url": video_link(r["url"], r["inicio_s"]),
+                 "inicio_s": r["inicio_s"], "fim_s": r["fim_s"], "licenca": r["license"]} for r in rows]
+
     def _order(self, skill: str) -> int:
         return self.tutor.skills.index(skill)
 
@@ -136,12 +147,15 @@ class StudySession:
         if self.tutor.next_action(skill) == "explicar" and skill not in self._explained:
             self._explained.add(skill)
             return {"tipo": "explicacao", "skill": skill, "item_id": None,
-                    "habilidade": hab, "fonte": fonte}
+                    "habilidade": hab, "fonte": fonte, "videos": self.videos_for(skill)}
         return {"tipo": "pratica", "skill": skill, "item_id": self.tutor.next_item(skill),
                 "habilidade": hab, "fonte": fonte}
 
     # ------------------------------------------------------------- resposta
-    def answer(self, item_id: int, marked: str, time_s: float | None = None) -> dict:
+    def answer(self, item_id: int, marked: str, time_s: float | None = None,
+               context: str | None = None) -> dict:
+        """Registra uma resposta. `context` marca a origem (padrão: sessão ou revisão); o
+        provão passa "provao" e não conta como prática nova da sessão."""
         if marked not in LETTERS:
             raise ValueError(f"alternativa inválida: {marked!r}")
         row = self.conn.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
@@ -150,7 +164,7 @@ class StudySession:
         correct = marked == row["gabarito"]
         skill = self._item_skill[item_id]
         in_review = self._review_state(item_id)
-        if in_review is None or item_id not in self.due_reviews():
+        if context is None and (in_review is None or item_id not in self.due_reviews()):
             self._practiced[skill] = self._practiced.get(skill, 0) + 1
 
         self.tutor.answer(item_id, correct)
@@ -159,7 +173,7 @@ class StudySession:
         c.execute(
             "INSERT INTO attempts (item_id, skill_id, marcada, acertou, contexto, tempo_s, criado_em)"
             " VALUES (?,?,?,?,?,?,?)",
-            (item_id, sid, marked, int(correct), "revisao" if in_review else "sessao", time_s,
+            (item_id, sid, marked, int(correct), context or ("revisao" if in_review else "sessao"), time_s,
              datetime.combine(self.today, datetime.now().time()).isoformat(timespec="seconds")))
         c.execute(
             "INSERT INTO student_skill (skill_id, p_domina, elo_aluno, ultima_pratica) VALUES (?,?,?,?)"
@@ -188,4 +202,6 @@ class StudySession:
             "SELECT alternativa, n FROM item_alt_stats WHERE item_id=? ORDER BY alternativa", (row["id"],))}
         return {"item_id": row["id"], "correta": correct, "marcada": marked,
                 "gabarito": row["gabarito"], "habilidade": hab, "imagem": row["imagem_path"],
-                "distribuicao": dist or None, "dominio": self.tutor.mastery(skill)}
+                "distribuicao": dist or None, "dominio": self.tutor.mastery(skill),
+                "videos": [] if correct else self.videos_for(skill),
+                "explicacoes": explanations_for_feedback(self.conn, row["id"], marked, row["gabarito"])}

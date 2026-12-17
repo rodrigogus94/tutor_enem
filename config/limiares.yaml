@@ -34,3 +34,13 @@ agenda:
   fracao_max_revisao: 0.60     # teto duro: acima disto a revisão excedente vira "adiada" (e é avisada)
   max_por_habilidade_dia: 5    # evita concentrar o dia numa habilidade só (ver D13)
   bloco_por_habilidade: 3      # [PREMISSA] questões seguidas por habilidade; evita pular entre 20 assuntos por dia
+
+provao:
+  dia_minutos: 300             # Edital Enem 2023, item 3.5: 2º dia (Ciências da Natureza + Matemática) = 5 h
+  dia_questoes: 90             # 2 provas de 45 questões (Edital, item 3.2). Tempo por questão = 300/90
+  questoes_montado: 45         # uma prova de Matemática
+  questoes_diagnostico: 12     # mini-diagnóstico: poucas questões, habilidades diferentes
+  cobertura_minima: 0.70       # [PREMISSA] fração das habilidades com tentativas suficientes
+  tentativas_minimas: 3        # [PREMISSA] tentativas por habilidade para contar como coberta
+  janela_estabilidade: 20      # [PREMISSA] últimas N respostas vs as N anteriores
+  variacao_estavel: 0.10       # [PREMISSA] diferença máxima de acerto entre as duas janelas

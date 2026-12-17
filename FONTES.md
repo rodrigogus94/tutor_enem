@@ -38,6 +38,27 @@ Padrão de link confirmado por HEAD para **2020 a 2025** (cadernos `CD5`, `CD6`,
 
 Os Leia-me e dicionários de 2020 a 2022, 2024 e 2025 foram baixados mas **não lidos** (só o de 2023 foi lido). Questões anuladas ficam fora do banco: 2020 (141), 2021 (178), 2022 (175), 2023 (177), 2025 (178); 2024 não teve anulada no gabarito.
 
+### Edital do Enem 2023 [lido]
+`Edital_Enem_2023_Impresso.pdf`, extraído do ZIP dos microdados 2023 (leitura parcial, ~2 MB trafegados), sha256 `ea94b7f7d1050b6c119b98badc2c42c026f7cc72d158becd070e5f337f1d13b5`, acesso em 17/12/2026. O que foi usado (conferido no texto):
+- **Item 3.2:** quatro provas objetivas de 45 questões e uma redação.
+- **Item 3.4:** 1º dia (Linguagens e Redação + Ciências Humanas): 5 h 30 min.
+- **Item 3.5:** 2º dia (Ciências da Natureza + **Matemática**): **5 h**, contadas a partir da autorização do chefe de sala.
+- **Item 1.7:** portões abrem 12h e fecham 13h; provas começam às 13h30; terminam 19h (1º dia) e 18h30 (2º dia).
+- **Itens 11.1.35 e 11.1.34:** não sair em definitivo antes de 2 h do início; quem sai nos últimos 30 min não leva o cartão-resposta.
+Derivado por mim (não está no Edital): o tempo do provão de Matemática = 300 min ÷ 90 questões × nº de questões (150 min para 45).
+Licença do Edital: não verificada (documento de publicação oficial no DOU).
+
+### Formatos das APIs de provedores (consultados em 17/12/2026)
+Resumo fornecido por agente de leitura das páginas oficiais; partes das páginas foram resumidas, não lidas inteiras:
+- **OpenAI Chat Completions** (https://developers.openai.com/api/reference/resources/chat): `POST /chat/completions`, `model` e `messages` obrigatórios, texto em `choices[0].message.content` [lido]. Host completo e cabeçalho `Authorization: Bearer` [resumo].
+- **DeepSeek** (https://api-docs.deepseek.com/): `POST https://api.deepseek.com/chat/completions`, `Authorization: Bearer`, mesmo corpo e resposta da OpenAI [lido]. Atenção: se `thinking` e `reasoning_effort` forem omitidos, o modo de raciocínio fica ligado por padrão.
+- **Anthropic Messages** (https://platform.claude.com/docs/en/api/messages): `POST /v1/messages`, `model`, `max_tokens` e `messages` [lido]; `x-api-key`, `anthropic-version: 2023-06-01`, host `api.anthropic.com` e `content[0].text` na resposta [resumo, **não conferidos**].
+- **Ollama** (https://github.com/ollama/ollama/blob/main/docs/api.md): `POST http://localhost:11434/api/chat`, `model` obrigatório, `stream: false`, texto em `message.content` [lido]. A documentação está migrando para docs.ollama.com.
+Nenhum nome de modelo está no código: `config/provedores.yaml` vem com `modelo` vazio.
+
+### Vídeos e fontes didáticas (A3, parcial)
+Busca em 17/12/2026: **nenhuma licença publicada** foi encontrada para os vídeos da UNIVESP e da TV Escola no YouTube; o texto do ProEdu/MEC cita CC BY-SA como padrão para os materiais dele, não para a TV Escola. Candidato anotado (não carregado): "Matemática Básica - Porcentagem - Parte 1", canal UNIVESP, https://www.youtube.com/watch?v=aM0WcERZZ44 (título e canal confirmados pelo oEmbed do YouTube; duração, licença e assunto **não** confirmados).
+
 ### Páginas oficiais consultadas
 | Página | URL | Situação |
 |---|---|---|
@@ -82,7 +103,7 @@ TODO: verificar link e licença de cada item antes de usar. Nenhum item delas es
 - [ ] **Rodrigo:** conferir o rodapé de licença do portal do Inep e a ficha técnica dos PDFs de prova.
 - [ ] **Pesquisa de licença** (autorizada pelo Rodrigo): alcance da CC BY-ND 3.0 sobre provas, imagens de questões e uso em demo pública.
 - [ ] Ler os Leia-me de 2020 a 2022, 2024 e 2025 (baixados, não lidos)
-- [ ] Ler o `Edital_Enem_2023_Impresso.pdf` (durações e regras do dia de prova, para o provão).
+- [x] Ler o `Edital_Enem_2023_Impresso.pdf` (durações e regras do dia de prova, para o provão) — feito em 17/12/2026, ver seção acima.
 - [ ] Baixar o arquivo de resultados (1,7 GB, leitura em fluxo) para calcular **taxa de acerto por item** e a **distribuição das alternativas marcadas** (`TX_RESPOSTAS_MT`). Isso alimenta o Elo inicial e o feedback nível 1.
 - [ ] Licença das redações comentadas da cartilha (validação da correção por IA).
 - [x] Baixar a Matriz, calcular o hash e registrá-la como fonte.

@@ -1,6 +1,6 @@
 # Pendências do projeto
 
-Lista viva. Atualizada em 17/12/2026 (após a Fatia 4, parte 2: agenda). Cada item diz quem faz, por que importa e o que acontece se ficar sem fazer.
+Lista viva. Atualizada em 18/12/2026 (após a Fatia 5). Cada item diz quem faz, por que importa e o que acontece se ficar sem fazer.
 
 ## Para o Rodrigo fazer
 
@@ -15,17 +15,25 @@ Lista viva. Atualizada em 17/12/2026 (após a Fatia 4, parte 2: agenda). Cada it
 | P7 | Informar a **VRAM** da placa (6 ou 8 GB) | O app só oferece modelo local se couber | Modelo local fica desligado por padrão |
 | P8 | **Revisar por amostragem** as explicações geradas e escrever os comentários autorais das questões mais erradas (níveis 3 e 4 do feedback) | Só o seu "revisada = verdadeiro" libera o texto gerado como confiável | Explicações geradas continuam rotuladas "não revisada" |
 | P9 | Informar a **hora de entrega** na segunda (21/12) | Define se a manhã de segunda conta como tempo de trabalho | Planejo só até domingo à noite |
+| P14 | **Curar os vídeos**: assistir ao trecho, anotar minuto inicial e final, conferir a licença e preencher `config/videos_mt.yaml` (seu nome em `revisado_por`), depois `python scripts/load_videos.py`. Candidato já anotado no arquivo | Regra do projeto: vídeo só com link, minutagem e licença verificados; eu não consigo assistir nem ler a licença | A explicação segue só com o texto da Matriz, sem vídeo |
+| P15 | **Abrir a interface no navegador** (`python scripts/serve.py --demo`), clicar o fluxo todo e olhar o layout em celular e desktop. Eu não consegui fazer a conferência visual (sem navegador disponível aqui); se quiser, autorize instalar o Playwright na pasta do projeto e eu faço | Testes automáticos cobrem a API, não a aparência nem o uso real | Defeitos visuais ficam para a demo |
+| P16 | **Testar o Docker**: abrir o Docker Desktop, rodar `docker compose up --build` na raiz e abrir http://127.0.0.1:8000 (precisa do banco montado em `./data`). Depois `docker compose down` | O serviço do Docker estava desligado aqui; o Dockerfile nunca foi construído | Entrega "docker compose up sobe a demo" fica sem prova |
+| P17 | **Escolher o modelo e o provedor de geração** em `config/provedores.yaml` (campo `modelo`, hoje vazio), exportar a chave e rodar `scripts/generate_explanations.py` (ver README). Isto envia texto de questões do Inep a uma API: só com `--confirmo-envio`, e só se aceitar o risco de licença (P2/P3). Com Ollama local nada sai da máquina | As explicações do nível 4 só existem depois disso; hoje o banco não tem nenhuma | O feedback fica nos níveis 1 e 2 |
+| P18 | **Revisar as explicações geradas** (P8 detalhado): ler uma amostra, e para as boas marcar `UPDATE explanations SET revisada=1 WHERE id IN (...)` e o mesmo em `alt_explanations` | A verificação automática só garante concordância com o gabarito, não que o raciocínio esteja certo | Rótulo continua "não revisada" |
+| P19 | **Decidir sobre a nota TRI**: hoje o relatório mostra % de acertos e diz que a nota TRI não é reproduzível. Se quiser uma estimativa, é preciso confirmar a escala dos parâmetros do Inep (A1 e leitura do dicionário de dados) | Evita exibir um número que pareça nota oficial e não seja | Fica só a %, com a ressalva |
+| P20 | **Validar as premissas da prontidão do provão** (70% de cobertura, 3 tentativas, janelas de 20 respostas, 10 pontos) em `limiares.yaml` | Quando o app sugere o provão | Sugere cedo ou tarde demais |
 | P12 | **Seus próprios testes manuais** de tudo o que já foi entregue. Roteiro abaixo | Os testes automáticos só cobrem o que eu previ; a sua conferência pega o resto (a questão 180 foi um exemplo: só apareceu olhando a imagem) | Erros que passaram despercebidos seguem no projeto até a demo |
 | P13 | **Revisar as premissas da agenda** em `config/limiares.yaml` (20 questões/dia, 3 min/questão, 5 min por explicação, revisão 30% com teto de 60%, máximo de 5 por habilidade/dia) e dizer se refletem como você estudaria | São chutes razoáveis, não medidos; mudar é editar uma linha | A agenda funciona, mas pode soar irreal para quem avalia |
 | P10 | Commit e push de cada fatia (mensagens entregues por mim) | Combinado: só você sobe o código | |
 
 ## Para o assistente fazer (em aberto)
 
+
 | # | Pendência | Quando |
 |---|---|---|
 | A1 | Taxa de acerto por item e distribuição das alternativas (arquivo de resultados de 1,7 GB, leitura em fluxo) | Depois do motor; Elo inicial usa o parâmetro `b` do Inep até lá |
 | A2 | Ler o Edital 2023 (durações e regras do dia de prova) | Fatia 5 (provão) |
-| A3 | Verificar link e licença das fontes didáticas candidatas (MEC RED, PNLD, TV Escola, Univesp) | Fatia 4 (explicações com fonte e vídeos) |
+| A3 | Verificar link e licença das fontes didáticas candidatas (MEC RED, PNLD, TV Escola, Univesp). **Parcial (17/12):** busca na web não achou licença publicada para os vídeos da UNIVESP nem da TV Escola; MEC RED/PNLD não verificados | Fatia 4 (explicações com fonte e vídeos) |
 | A4 | Licença das redações comentadas da cartilha | Fatia 5 (redação com IA) |
 | A5 | ~~Importar mais anos~~ **Feito: 2020 a 2025.** Anos anteriores (2017 a 2019) usam outro padrão de nome de arquivo; ver se vale a pena | Concluída em 17/12/2026 |
 | A6 | Demais áreas de conhecimento | Só se sobrar tempo |
@@ -46,3 +54,18 @@ Rode com o Python do projeto (`.venv\Scripts\python`), na raiz.
 6. **Limiar 0,80:** na sua cabeça, é aceitável dizer que o aluno "domina" uma habilidade com 80%? (Já decidido, mas vale ver na prática.)
 7. **Licença (P2/P3):** a confirmação do rodapé do Inep continua sendo sua.
 8. Anote o que parecer estranho e me passe.
+
+## Roteiro para me testar: Fatia 5 (provão, busca, geração, Docker)
+Suba com `python scripts/serve.py --demo` (use o `.venv`). Marque o que passar e me conte o que estranhar.
+1. **Provão, mini-diagnóstico:** aba Provão → "Mini-diagnóstico". Confira: 12 questões, cronômetro de 40 min, grade de números. Marque algumas, **recarregue a página (F5)**: as marcações e o tempo devem continuar. Clique numa alternativa já marcada para desmarcar. Encerre: o relatório mostra a % de acertos, as em branco, as habilidades mais fracas e "domínio antes → depois".
+2. **Em branco não é erro:** depois de encerrar com algumas questões em branco, veja na aba Estudar se só as **erradas** voltaram como revisão (as em branco, não).
+3. **Provão montado:** 45 questões, 150 min. Faça um segundo montado logo depois: não pode repetir questão do primeiro (se repetir, a tela avisa).
+4. **Prova oficial:** escolha 2024: 45 questões, na ordem. Confira 3 questões contra o PDF oficial.
+5. **Tempo esgotado:** edite `dia_minutos` em `config/limiares.yaml` para algo pequeno (por exemplo 3), reinicie, comece um provão e espere o relógio chegar a zero: deve encerrar sozinho e abrir o relatório. Volte o valor para 300.
+6. **Sugestão de provão:** na aba Provão, o texto "Você está pronto…" ou "Ainda não…" faz sentido com o que você já estudou?
+7. **Busca:** aba Buscar. Deve achar: "porcentagem", "números racionais", "probabilidade" (com trecho e fonte). Deve **recusar**: "quem descobriu o Brasil", "capital da França". Tente também uma frase sua e veja se o resultado é razoável (a busca é por palavras, não entende sentido).
+8. **Offline:** com o servidor rodando, desligue o Wi-Fi/cabo e use Estudar, Plano, Provão e Buscar. Tudo deve funcionar; vídeos (se houver) ficam ocultos com aviso.
+9. **Gerar explicações (P17, se tiver chave ou Ollama):** rode o script com `--limit 5` e leia o que foi gravado e o que foi rejeitado (o script lista os motivos). Depois responda errado uma questão que ganhou explicação e veja o bloco "Por que a X está certa/errada" com o rótulo "gerada por IA… ainda não revisada".
+10. **Celular:** abra a página pelo IP da máquina na mesma rede (com `--host 0.0.0.0`, por sua conta e risco na rede local) ou reduza a janela do navegador a ~360 px: dá para responder e usar o provão?
+11. **Docker (P16).**
+12. **Confira o que eu NÃO fiz:** classificador de tags e roteador (cortados, D20), redação, ablation por componente, taxa de acerto nacional (A1) e nota TRI (P19).

@@ -158,7 +158,11 @@ CREATE TABLE IF NOT EXISTS mock_exams (
     modo TEXT NOT NULL CHECK (modo IN ('diagnostico','oficial','montado')),
     data TEXT NOT NULL,
     nota_por_area TEXT,
-    estimativa_tri TEXT
+    estimativa_tri TEXT,
+    ano INTEGER,               -- prova oficial: ano do Inep
+    inicio TEXT,
+    limite_min INTEGER,
+    fim TEXT
 );
 
 CREATE TABLE IF NOT EXISTS mock_exam_items (
@@ -193,8 +197,8 @@ CREATE TABLE IF NOT EXISTS providers (
 """
 
 
-def connect(path: str = ":memory:") -> sqlite3.Connection:
-    conn = sqlite3.connect(path)
+def connect(path: str = ":memory:", check_same_thread: bool = True) -> sqlite3.Connection:
+    conn = sqlite3.connect(path, check_same_thread=check_same_thread)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
@@ -206,6 +210,10 @@ def init_db(conn: sqlite3.Connection) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(study_plan)")}
     if "quantidade" not in cols:
         conn.execute("ALTER TABLE study_plan ADD COLUMN quantidade INTEGER NOT NULL DEFAULT 0")
+    mock_cols = {r[1] for r in conn.execute("PRAGMA table_info(mock_exams)")}
+    for col, typ in (("ano", "INTEGER"), ("inicio", "TEXT"), ("limite_min", "INTEGER"), ("fim", "TEXT")):
+        if col not in mock_cols:
+            conn.execute(f"ALTER TABLE mock_exams ADD COLUMN {col} {typ}")
     conn.commit()
 
 

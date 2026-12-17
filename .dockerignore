@@ -1,0 +1,10 @@
+.venv
+.git
+.plano
+data/raw
+**/__pycache__
+.pytest_cache
+projeto
+eval
+tests
+*.md

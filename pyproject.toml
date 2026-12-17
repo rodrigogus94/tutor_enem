@@ -12,8 +12,14 @@ dependencies = [
 ingest = [
     "pymupdf==2.2",
 ]
+# Interface web local (`scripts/serve.py`).
+web = [
+    "fastapi==0.168.2",
+    "uvicorn==0.58.0",
+]
 dev = [
     "pytest==9.2.0",
+    "httpx==0.29.0",   # cliente de teste da API
 ]
 
 [build-system]
@@ -26,3 +32,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
+
+[tool.setuptools.package-data]
+tutor = ["web/static/*.html"]

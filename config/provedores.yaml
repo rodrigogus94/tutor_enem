@@ -1,0 +1,34 @@
+# Provedores de geração (opcionais). O app funciona sem nenhum deles.
+#
+# Regras:
+#  - Nomes de modelo ficam AQUI, nunca no código. Deixei vazio: escolha um modelo da lista
+#    atual do provedor (não presumo nomes). Sem modelo, o provedor não liga.
+#  - A chave NUNCA vai neste arquivo: use a variável de ambiente indicada em `chave_env`.
+#  - Provedores só ligam com TUTOR_ENABLE_PROVIDERS=1 (o produto é offline por padrão).
+#  - Formatos conferidos na documentação oficial em 17/12/2026 (ver FONTES.md).
+
+provedores:
+  deepseek:
+    tipo: api
+    formato: openai
+    url: "https://api.deepseek.com/chat/completions"
+    modelo: ""
+    chave_env: DEEPSEEK_API_KEY
+  openai:
+    tipo: api
+    formato: openai
+    url: "https://api.openai.com/v1/chat/completions"   # URL completa não conferida na página (só o caminho /chat/completions)
+    modelo: ""
+    chave_env: OPENAI_API_KEY
+  anthropic:
+    tipo: api
+    formato: anthropic
+    url: "https://api.anthropic.com/v1/messages"        # host e cabeçalhos x-api-key/anthropic-version: não conferidos na página
+    anthropic_version: "2023-06-01"
+    modelo: ""
+    chave_env: ANTHROPIC_API_KEY
+  ollama:
+    tipo: local
+    formato: ollama
+    url: "http://localhost:11434/api/chat"
+    modelo: ""

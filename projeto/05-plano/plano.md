@@ -52,8 +52,18 @@ Evidência: 127 testes passando.
 - [x] T014 Banco com 6 anos (acima)
 - [x] T016 [H4] Camada de sessão (`src/tutor/session.py`): estado do aluno, tentativas e caderno de erros no banco; feedback nível 1; teste com **rede desligada**; verificada contra o banco real (265 questões). 154 testes.
 - [x] T017 [H4] Agenda dinâmica (`src/tutor/agenda.py`, `scripts/plan.py`): 7 dias, replaneja ao fim do dia, **cota diária de revisões** (D15), prática por lacuna x frequência, explicação antes da prática, atraso fora do teto reportado. Verificada no banco real. 171 testes.
-- [ ] T018 [H4] Explicação com fonte (texto da Matriz, citado) e catálogo de vídeos (link e minutagem)
-- [ ] T019 [H4] Interface web local (FastAPI) e feedback nível 1
+- [x] T018 [H4] Explicação com fonte (texto da Matriz, citado) e catálogo de vídeos: carregador validado (`knowledge/videos.py`, `scripts/load_videos.py`), vídeos na explicação e após erro. **Catálogo vazio: depende da curadoria do Rodrigo (P14, D17)**
+- [x] T019 [H4] Interface web local (`src/tutor/web/`, `scripts/serve.py`): estudar, plano, domínio, feedback nível 1, modo demonstração (D16). 198 testes. **Falta conferência visual no navegador (P15)**
+
+## Fatia 5 (feita em 18/12/2026, com ressalvas)
+- [x] T020 [H5] Edital 2023 lido (tempo do dia de prova) e registrado em FONTES.md (A2)
+- [x] T021 [H5] Provão (`src/tutor/exam.py`): oficial, montado, diagnóstico; cronômetro; relatório por habilidade; atualiza o motor; replaneja a agenda; sugestão por prontidão. Distância de distribuição medida: 0,10
+- [x] T022 [H5] Interface de provedores (`src/tutor/providers/`, `config/provedores.yaml`) e geração na montagem com verificação (`src/tutor/generation.py`, `scripts/generate_explanations.py`); feedback nível 4 rotulado. **Não executada com modelo real** (D19)
+- [x] T023 [H5] Busca FTS5 com fonte e recusa (D20); abas Provão e Buscar na interface
+- [~] T024 [H5] Dockerfile, docker-compose e lockfile de runtime prontos; **build não verificado** (Docker desligado), P16
+- [x] T025 [H5] README completo
+- [ ] Cortados (P4, independentes): classificador de tags e roteador, redação, ablation de componentes
+Evidência: 252 testes passando.
 
 ## Riscos principais
 | ID | Risco | Mitigação |

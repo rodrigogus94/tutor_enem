@@ -37,3 +37,16 @@
 - Reproducibilidade: a avaliação do simulador fica fixada em 0,85; reexecutada, gera JSON idêntico ao anterior.
 - Observação: num dia com várias habilidades novas (domínio 0,20 < 0,40) o plano põe uma explicação para cada; com 5 min cada pode pesar. Registrado em D15 e P13.
 - Pendências novas do Rodrigo: P13 (premissas da agenda) e o roteiro de conferência de P12.
+
+## 17/12/2026 (Fatia 4, parte 3)
+- T018: carregador do catálogo de vídeos (validação rígida, atômico, exige revisor). Busca de licença de UNIVESP e TV Escola: nada publicado que eu consiga citar. Um candidato (UNIVESP, "Porcentagem - Parte 1") teve título e canal confirmados; duração, licença e assunto não. Catálogo ficou vazio, sem inventar (D17, P14).
+- T019: interface web local (FastAPI + HTML/JS puro), modo demonstração em memória com perfil de exemplo, 198 testes (inclui fluxo com rede bloqueada e comparação do arquivo do banco antes e depois da demo).
+- Conferi com o servidor real em modo demo: respostas da API corretas, 41 revisões vencidas no perfil de exemplo, JavaScript sem erro de sintaxe. **Não consegui conferir o visual** (sem navegador disponível): P15.
+
+## 18/12/2026 (Fatia 5)
+- Edital 2023 lido: 2º dia = 5 h para 90 questões (Matemática + Ciências da Natureza). Cronômetro do provão derivado disso (150 min para 45).
+- Provão pronto (3 modos), com teste de distribuição (distância 0,10 no banco real), relatório por habilidade e ligação com motor/agenda. Decidi **não estimar nota TRI**: a escala dos parâmetros do Inep não está confirmada.
+- Provedores: formatos conferidos na documentação oficial (parte resumida; o que não foi conferido está marcado em FONTES.md). Geração com verificação contra gabarito; nunca rodou com modelo real (não há chave nem modelo escolhido).
+- Busca FTS5 com recusa. Primeira versão aceitava metade das palavras e devolvia lixo para perguntas fora do tema; subi para 60% e adicionei radical por prefixo.
+- Docker: arquivos prontos; o serviço do Docker estava desligado, build não verificado.
+- Erros que os testes pegaram no caminho: validador de metadados exige data (não hora) e lista de trechos; paren faltando no JavaScript (pego por `node --check`); teste com rede bloqueada quebrava o laço de eventos do Windows (precisou liberar só loopback).
