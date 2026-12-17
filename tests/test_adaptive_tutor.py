@@ -112,3 +112,18 @@ def test_elo_gate_can_be_disabled_for_ablation():
         t.answer(2, True)
     assert plain.mastery("H1") == pytest.approx(plain.p("H1"))
     assert gated.mastery("H1") < plain.mastery("H1")
+
+
+def test_tutor_can_start_from_saved_state():
+    items = {1: ("H1", 1400.0), 2: ("H1", 1500.0), 3: ("H1", 1600.0)}
+    t = AdaptiveTutor(load_thresholds(CONFIG), items, initial_p={"H1": 0.6},
+                      initial_rating={"H1": 1560.0}, seen={2})
+    assert t.p("H1") == pytest.approx(0.6) and t.student_rating("H1") == pytest.approx(1560.0)
+    assert 2 not in {t.next_item("H1")}
+    assert t.items_seen == {2}
+
+
+def test_tutor_can_start_from_saved_item_ratings():
+    items = {1: ("H1", 1400.0), 2: ("H1", 1500.0)}
+    t = AdaptiveTutor(load_thresholds(CONFIG), items)
+    assert t.item_rating(1) == 1400.0

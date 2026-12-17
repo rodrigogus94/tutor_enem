@@ -16,6 +16,7 @@ Lista viva. Atualizada em 17/12/2026. Cada item diz quem faz, por que importa e 
 | P8 | **Revisar por amostragem** as explicações geradas e escrever os comentários autorais das questões mais erradas (níveis 3 e 4 do feedback) | Só o seu "revisada = verdadeiro" libera o texto gerado como confiável | Explicações geradas continuam rotuladas "não revisada" |
 | P9 | Informar a **hora de entrega** na segunda (21/12) | Define se a manhã de segunda conta como tempo de trabalho | Planejo só até domingo à noite |
 | P11 | Decidir se adota o limiar de domínio **0,80** (hoje 0,85, como no prompt). Detalhes em `projeto/07-qualidade/avaliacao-motor.md`, seção 7 | Recomendado pelo simulador: revocação sobe de ~0,33 para ~0,62 com precisão ~0,90 | Mantém 0,85: motor muito conservador, declara só um terço dos que dominaram |
+| P12 | **Seus próprios testes manuais** do que já foi entregue (rodar `pytest`, montar o banco com os scripts, abrir as imagens das questões, conferir se o motor se comporta como você espera) e me avisar do que achar estranho | Os testes automáticos só cobrem o que eu previ; a sua conferência pega o resto (a questão 180 foi um exemplo: só apareceu olhando a imagem) | Erros que passaram despercebidos seguem no projeto até a demo |
 | P10 | Commit e push de cada fatia (mensagens entregues por mim) | Combinado: só você sobe o código | |
 
 ## Para o assistente fazer (em aberto)
@@ -26,7 +27,7 @@ Lista viva. Atualizada em 17/12/2026. Cada item diz quem faz, por que importa e 
 | A2 | Ler o Edital 2023 (durações e regras do dia de prova) | Fatia 5 (provão) |
 | A3 | Verificar link e licença das fontes didáticas candidatas (MEC RED, PNLD, TV Escola, Univesp) | Fatia 4 (explicações com fonte e vídeos) |
 | A4 | Licença das redações comentadas da cartilha | Fatia 5 (redação com IA) |
-| A5 | **Importar mais anos de prova de Matemática** (banco real: 1 a 2 itens por habilidade). Generalizar o importador para outros anos e cadernos | **Agora (Fatia 3/4): é requisito para a sessão adaptativa** |
+| A5 | ~~Importar mais anos~~ **Feito: 2020 a 2025.** Anos anteriores (2017 a 2019) usam outro padrão de nome de arquivo; ver se vale a pena | Concluída em 17/12/2026 |
 | A6 | Demais áreas de conhecimento | Só se sobrar tempo |
 
 ## Concluídas

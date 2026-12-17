@@ -23,26 +23,39 @@ def _rows(csv_path: str | Path, area: str):
                 yield r
 
 
-def find_co_prova(csv_path: str | Path, area: str, key: dict[int, str]) -> int:
+def find_co_prova(
+    csv_path: str | Path, area: str, key: dict[int, str], color: str | None = None
+) -> int:
     """Descobre qual CO_PROVA corresponde ao caderno, comparando os gabaritos.
 
     `key`: {posição: letra | "ANULADA"}. Aceita divergência só nas anuladas.
-    Exige exatamente uma prova compatível, para nunca misturar cadernos.
+    `color`: cor do caderno (por exemplo "Amarelo"), lida do PDF; descarta as versões
+    adaptadas (outra cor), que podem trazer itens diferentes com o mesmo gabarito.
+    Versões da mesma prova (ampliada, Libras, reaplicação) repetem as mesmas questões
+    com códigos de prova diferentes: isso não é ambiguidade, desde que o item de cada
+    posição seja o mesmo. Se o gabarito servir a provas com itens DIFERENTES, para.
     """
-    por_prova: dict[str, dict[int, str]] = defaultdict(dict)
+    por_prova: dict[str, dict[int, tuple[str, str, str]]] = defaultdict(dict)
     for r in _rows(csv_path, area):
-        por_prova[r["CO_PROVA"]][int(r["CO_POSICAO"])] = r["TX_GABARITO"].strip()
-    compativeis = []
-    for co, gab in por_prova.items():
-        if set(gab) != set(key):
+        if color and not r["TX_COR"].strip().casefold().startswith(color.strip().casefold()[:4]):
             continue
-        if all(key[p] == "ANULADA" or gab[p] == key[p] for p in key):
-            compativeis.append(int(co))
-    if len(compativeis) != 1:
-        raise ValueError(
-            f"esperava exatamente 1 prova compatível com o gabarito, achei: {compativeis}"
+        por_prova[r["CO_PROVA"]][int(r["CO_POSICAO"])] = (
+            r["TX_GABARITO"].strip(), r["CO_ITEM"], r["CO_HABILIDADE"],
         )
-    return compativeis[0]
+    compativeis = []
+    for co, rows in por_prova.items():
+        if set(rows) != set(key):
+            continue
+        if all(key[p] == "ANULADA" or rows[p][0] == key[p] for p in key):
+            compativeis.append(co)
+    if not compativeis:
+        raise ValueError("nenhuma prova da tabela corresponde ao gabarito do PDF")
+    itens = {tuple((p, por_prova[co][p][1], por_prova[co][p][2]) for p in sorted(key)) for co in compativeis}
+    if len(itens) != 1:
+        raise ValueError(
+            f"o gabarito corresponde a provas com itens diferentes: {sorted(map(int, compativeis))}"
+        )
+    return min(int(c) for c in compativeis)
 
 
 def read_items(csv_path: str | Path, area: str, co_prova: int) -> dict[int, dict]:
@@ -54,7 +67,7 @@ def read_items(csv_path: str | Path, area: str, co_prova: int) -> dict[int, dict
         out[int(r["CO_POSICAO"])] = {
             "co_item": int(r["CO_ITEM"]),
             "co_prova": co_prova,
-            "habilidade": int(r["CO_HABILIDADE"]),
+            "habilidade": int(r["CO_HABILIDADE"]) if r["CO_HABILIDADE"].strip() else None,
             "gabarito": r["TX_GABARITO"].strip(),
             "abandonado": r["IN_ITEM_ABAN"].strip() == "1",
             "motivo_abandono": r["TX_MOTIVO_ABAN"].strip() or None,

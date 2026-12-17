@@ -8,9 +8,9 @@
 | **Aprovador** | Rodrigo |
 | **Tipo / Modo** | software / completo |
 | **Status** | Em andamento |
-| **Fase atual** | 6. Execução (Fatias 1 a 3 de 6 concluídas; P1 e P11 aguardam o Rodrigo) |
+| **Fase atual** | 6. Execução (Fatias 1 a 3 e parte da 4 concluídas; P1, P11 e P12 aguardam o Rodrigo) |
 | **Saúde** | Amarelo (escopo grande para 4 dias) |
-| **Próximo marco** | Fatia 4: mais anos de prova no banco, sessão adaptativa offline, explicações com fonte e agenda |
+| **Próximo marco** | Fatia 4 (restante): agenda dinâmica, vídeos, interface web local |
 | **Prazo final** | 21/12/2026 |
 | **Atualizado em** | 17/12/2026 |
 

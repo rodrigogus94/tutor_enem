@@ -1,0 +1,166 @@
+"""Sessão de estudo: liga o motor adaptativo ao banco local.
+
+Persiste o estado do aluno (student_skill, attempts, review_queue e o rating dos itens)
+e decide, de forma determinística, o próximo passo: revisão vencida primeiro, depois a
+habilidade de menor domínio entre as liberadas. Não acessa a rede.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+from datetime import date, datetime
+
+from tutor.config import Thresholds
+from tutor.engine import elo
+from tutor.engine.spaced import SM2, ReviewState
+from tutor.engine.tutor import AdaptiveTutor
+
+LETTERS = "ABCDE"
+
+
+class StudySession:
+    def __init__(self, conn: sqlite3.Connection, thresholds: Thresholds,
+                 today: date | None = None) -> None:
+        self.conn, self.thr = conn, thresholds
+        self.today = today or date.today()
+        rev = thresholds.revisao
+        self.scheduler = SM2(rev.facilidade_minima, rev.qualidade_acerto, rev.qualidade_erro)
+        self._explained: set[str] = set()
+        self._practiced: dict[str, int] = {}   # questões novas por habilidade nesta sessão
+        self._load()
+
+    # ------------------------------------------------------------ carga
+    def _load(self) -> None:
+        c = self.conn
+        self._key_of: dict[int, str] = {}      # id da habilidade -> chave "MT-H1"
+        self._skill_id: dict[str, int] = {}
+        items: dict[int, tuple[str, float]] = {}
+        self._item_skill: dict[int, str] = {}
+        for r in c.execute(
+            "SELECT i.id, i.elo_dificuldade, i.nu_param_b, s.id AS sid, s.area, s.codigo"
+            " FROM items i JOIN skills s ON s.id = i.skill_id ORDER BY i.id"
+        ):
+            key = f"{r['area']}-{r['codigo']}"
+            self._key_of[r["sid"]] = key
+            self._skill_id[key] = r["sid"]
+            if r["elo_dificuldade"] is not None:
+                rating = r["elo_dificuldade"]
+            elif r["nu_param_b"] is not None:
+                rating = elo.item_rating_from_irt_b(r["nu_param_b"])
+            else:
+                rating = self.thr.elo.rating_inicial
+            items[r["id"]] = (key, rating)
+            self._item_skill[r["id"]] = key
+        prereqs: dict[str, list[str]] = {}
+        for r in c.execute("SELECT skill_id, prereq_id FROM skill_prereqs"):
+            if r["skill_id"] in self._key_of and r["prereq_id"] in self._key_of:
+                prereqs.setdefault(self._key_of[r["skill_id"]], []).append(self._key_of[r["prereq_id"]])
+        p0, r0 = {}, {}
+        for r in c.execute("SELECT skill_id, p_domina, elo_aluno FROM student_skill"):
+            if r["skill_id"] in self._key_of:
+                p0[self._key_of[r["skill_id"]]] = r["p_domina"]
+                r0[self._key_of[r["skill_id"]]] = r["elo_aluno"]
+        seen = {r[0] for r in c.execute("SELECT DISTINCT item_id FROM attempts")}
+        self.tutor = AdaptiveTutor(self.thr, items, prereqs, initial_p=p0, initial_rating=r0, seen=seen)
+
+    # --------------------------------------------------------- revisões
+    def _review_state(self, item_id: int) -> ReviewState | None:
+        r = self.conn.execute("SELECT * FROM review_queue WHERE item_id=?", (item_id,)).fetchone()
+        if r is None:
+            return None
+        return ReviewState(interval=int(r["intervalo"]), ease=r["facilidade"],
+                           repetitions=r["repeticoes"], due=date.fromisoformat(r["proxima_revisao"]))
+
+    def due_reviews(self) -> list[int]:
+        rows = self.conn.execute(
+            "SELECT item_id FROM review_queue WHERE proxima_revisao <= ?"
+            " ORDER BY proxima_revisao, item_id", (self.today.isoformat(),))
+        return [r[0] for r in rows]
+
+    # ------------------------------------------------------ metadados
+    def _skill_info(self, skill_key: str) -> tuple[dict, dict]:
+        r = self.conn.execute(
+            "SELECT s.codigo, s.area, s.descricao, src.document, src.locator, src.year,"
+            " src.license, src.accessed_at FROM skills s JOIN sources src ON src.id = s.source_id"
+            " WHERE s.id=?", (self._skill_id[skill_key],)).fetchone()
+        hab = {"codigo": r["codigo"], "area": r["area"], "descricao": r["descricao"]}
+        fonte = {"document": r["document"], "locator": r["locator"], "year": r["year"],
+                 "license": r["license"], "accessed_at": r["accessed_at"]}
+        return hab, fonte
+
+    def _order(self, skill: str) -> int:
+        return self.tutor.skills.index(skill)
+
+    # ------------------------------------------------------ próximo passo
+    def next_step(self) -> dict | None:
+        due = self.due_reviews()
+        if due:
+            item = due[0]
+            skill = self._item_skill[item]
+            hab, fonte = self._skill_info(skill)
+            return {"tipo": "revisao", "skill": skill, "item_id": item,
+                    "habilidade": hab, "fonte": fonte}
+        candidates = [s for s in self.tutor.available_skills() if self.tutor.next_item(s) is not None]
+        if not candidates:
+            return None
+        # Prioridade = lacuna de domínio dividida pelo que já foi praticado nesta sessão:
+        # reforça o mais fraco sem prender o aluno numa habilidade só.
+        skill = max(candidates, key=lambda s: (
+            (1.0 - self.tutor.mastery(s)) / (1 + self._practiced.get(s, 0)), -self._order(s)))
+        hab, fonte = self._skill_info(skill)
+        if self.tutor.next_action(skill) == "explicar" and skill not in self._explained:
+            self._explained.add(skill)
+            return {"tipo": "explicacao", "skill": skill, "item_id": None,
+                    "habilidade": hab, "fonte": fonte}
+        return {"tipo": "pratica", "skill": skill, "item_id": self.tutor.next_item(skill),
+                "habilidade": hab, "fonte": fonte}
+
+    # ------------------------------------------------------------- resposta
+    def answer(self, item_id: int, marked: str, time_s: float | None = None) -> dict:
+        if marked not in LETTERS:
+            raise ValueError(f"alternativa inválida: {marked!r}")
+        row = self.conn.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
+        if row is None:
+            raise ValueError(f"questão inexistente: {item_id}")
+        correct = marked == row["gabarito"]
+        skill = self._item_skill[item_id]
+        in_review = self._review_state(item_id)
+        if in_review is None or item_id not in self.due_reviews():
+            self._practiced[skill] = self._practiced.get(skill, 0) + 1
+
+        self.tutor.answer(item_id, correct)
+        c = self.conn
+        sid = self._skill_id[skill]
+        c.execute(
+            "INSERT INTO attempts (item_id, skill_id, marcada, acertou, contexto, tempo_s, criado_em)"
+            " VALUES (?,?,?,?,?,?,?)",
+            (item_id, sid, marked, int(correct), "revisao" if in_review else "sessao", time_s,
+             datetime.now().isoformat(timespec="seconds")))
+        c.execute(
+            "INSERT INTO student_skill (skill_id, p_domina, elo_aluno, ultima_pratica) VALUES (?,?,?,?)"
+            " ON CONFLICT(skill_id) DO UPDATE SET p_domina=excluded.p_domina,"
+            " elo_aluno=excluded.elo_aluno, ultima_pratica=excluded.ultima_pratica",
+            (sid, self.tutor.p(skill), self.tutor.student_rating(skill), self.today.isoformat()))
+        c.execute("UPDATE items SET elo_dificuldade=? WHERE id=?",
+                  (self.tutor.item_rating(item_id), item_id))
+        if not correct or in_review is not None:
+            state = in_review or ReviewState.new(self.thr.revisao.facilidade_inicial)
+            new = self.scheduler.schedule(state, correct, self.today)
+            c.execute(
+                "INSERT INTO review_queue (item_id, proxima_revisao, intervalo, facilidade, repeticoes)"
+                " VALUES (?,?,?,?,?) ON CONFLICT(item_id) DO UPDATE SET"
+                " proxima_revisao=excluded.proxima_revisao, intervalo=excluded.intervalo,"
+                " facilidade=excluded.facilidade, repeticoes=excluded.repeticoes",
+                (item_id, new.due.isoformat(), new.interval, new.ease, new.repetitions))
+        c.commit()
+        return self._feedback(row, marked, correct, skill)
+
+    def _feedback(self, row: sqlite3.Row, marked: str, correct: bool, skill: str) -> dict:
+        """Feedback nível 1: sem gerar nada. Gabarito, marcada, habilidade e distribuição."""
+        hab, fonte = self._skill_info(skill)
+        hab["fonte"] = fonte
+        dist = {r["alternativa"]: r["n"] for r in self.conn.execute(
+            "SELECT alternativa, n FROM item_alt_stats WHERE item_id=? ORDER BY alternativa", (row["id"],))}
+        return {"item_id": row["id"], "correta": correct, "marcada": marked,
+                "gabarito": row["gabarito"], "habilidade": hab, "imagem": row["imagem_path"],
+                "distribuicao": dist or None, "dominio": self.tutor.mastery(skill)}

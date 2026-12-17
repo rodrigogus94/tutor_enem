@@ -23,3 +23,9 @@
 - Também medi a previsão em itens-sonda, porque o AUC nos itens servidos fica ~0,5 por construção.
 - Resultado honesto: o motor é preciso nas declarações e prevê melhor, mas **não há evidência de que ensine mais rápido**, e no Brier empata com a regra por nível.
 - Banco real: 44 itens para 30 habilidades. Importar mais anos virou requisito (A5, R6).
+
+## 17/12/2026 (Fatia 4, parte 1)
+- Importados 2020 a 2025: 265 questões (5 a 12 por habilidade). O importador foi generalizado: layout detectado por PDF, prova escolhida por gabarito e cor, títulos achados por linha, gabarito em branco tratado como anulada. Conferi imagens de vários anos.
+- Camada de sessão pronta e testada, inclusive com a rede bloqueada. Rodei contra o banco real com um aluno simulado: encontrei que a escolha "menor domínio" prendia o aluno numa habilidade (8 de 30 cobertas). Corrigido (D13): 25 de 30.
+- Achado para a agenda: com acerto baixo, as revisões vencidas ocupam ~70% dos passos.
+- Pendência nova do Rodrigo: P12 (seus testes manuais).

@@ -6,7 +6,7 @@ banco (student_skill, attempts) fica a cargo da camada de sessão.
 from __future__ import annotations
 
 import statistics
-from typing import Mapping, Sequence
+from typing import Iterable, Mapping, Sequence
 
 from tutor.config import Thresholds
 from tutor.engine import bkt, elo, policy
@@ -19,11 +19,17 @@ class AdaptiveTutor:
         items: Mapping[int, tuple[str, float]],
         prereqs: Mapping[str, Sequence[str]] | None = None,
         elo_gate: bool = True,
+        initial_p: Mapping[str, float] | None = None,
+        initial_rating: Mapping[str, float] | None = None,
+        seen: Iterable[int] = (),
     ) -> None:
         """`items`: {id: (habilidade, rating inicial do item)}.
 
         `elo_gate=False` desliga a confirmação do Elo (usa só o BKT); existe para o
-        ablation e para demonstrar por que o portão é necessário."""
+        ablation e para demonstrar por que o portão é necessário.
+
+        `initial_p`, `initial_rating` e `seen` retomam o estado salvo de um aluno; os
+        ratings salvos dos itens entram direto em `items`."""
         self.elo_gate = elo_gate
         self.thr = thresholds
         self.prereqs = dict(prereqs or {})
@@ -33,9 +39,9 @@ class AdaptiveTutor:
         self._ref = {  # item "típico" da habilidade: mediana dos ratings iniciais
             s: statistics.median(r for i, (sk, r) in items.items() if sk == s) for s in self.skills
         }
-        self._p = {s: thresholds.bkt.p_init for s in self.skills}
-        self._r = {s: thresholds.elo.rating_inicial for s in self.skills}
-        self.items_seen: set[int] = set()
+        self._p = {s: (initial_p or {}).get(s, thresholds.bkt.p_init) for s in self.skills}
+        self._r = {s: (initial_rating or {}).get(s, thresholds.elo.rating_inicial) for s in self.skills}
+        self.items_seen: set[int] = set(seen)
         self.attempts: list[dict] = []
 
     # --- estado ---

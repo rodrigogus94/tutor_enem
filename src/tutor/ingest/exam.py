@@ -44,7 +44,9 @@ def import_exam(
     if missing:
         raise ValueError(f"gabarito sem as questões {missing}")
     key = {q: key_all[q] for q in range(first, last + 1)}
-    co_prova = itens_mod.find_co_prova(items_csv, area, key)
+    co_prova = itens_mod.find_co_prova(
+        items_csv, area, key, color=pdf_inep.read_booklet_color(key_pdf)
+    )
     rows = itens_mod.read_items(items_csv, area, co_prova)
 
     questions = pdf_inep.extract_questions(
@@ -74,7 +76,7 @@ def import_exam(
 
     report = {
         "co_prova": co_prova, "importadas": 0, "anuladas": [], "sem_parametros": [],
-        "alternativas_em_figura": [],
+        "alternativas_sem_texto": [],
     }
     for q in questions:
         n = q["numero"]
@@ -92,7 +94,7 @@ def import_exam(
         if row["nu_param_b"] is None:
             report["sem_parametros"].append(n)
         if any(not v for v in q["alternativas"].values()):
-            report["alternativas_em_figura"].append(n)
+            report["alternativas_sem_texto"].append(n)
         exists = conn.execute(
             "SELECT 1 FROM items WHERE ano=? AND area=? AND numero_questao=?", (year, area, n)
         ).fetchone()

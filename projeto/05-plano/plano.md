@@ -44,9 +44,16 @@ Evidência: 70 testes passando (inclui testes com os PDFs reais), varredura visu
 - [x] T012 [H3] Tutor adaptativo em memória e simulador de alunos com comparação contra regra por nível
 - [x] T013 [H3] Calibração (semente 1) e avaliação (semente 2026), relatório em `projeto/07-qualidade/avaliacao-motor.md`
 - [x] Achado: BKT sozinho gera domínio falso; correção D9 (mínimo entre BKT e Elo). Ablation do portão incluído.
-- [ ] T014 [H3] **Importar mais anos de prova** (o banco real tem 1 a 2 itens por habilidade). Requisito para a sessão adaptativa fazer sentido.
+- [x] T014 [H3] **Importados 2020 a 2025** (265 questões, 5 a 12 por habilidade, média 8,8). Importador generalizado: layout detectado por PDF, prova escolhida por gabarito e cor. 140 testes.
 - [ ] T015 [H3] Decisão do Rodrigo sobre o limiar 0,80 (ver P11)
 Evidência: 127 testes passando.
+
+## Fatia 4 (em andamento)
+- [x] T014 Banco com 6 anos (acima)
+- [x] T016 [H4] Camada de sessão (`src/tutor/session.py`): estado do aluno, tentativas e caderno de erros no banco; feedback nível 1; teste com **rede desligada**; verificada contra o banco real (265 questões). 154 testes.
+- [ ] T017 [H4] Agenda dinâmica (7 dias, replaneja ao fim do dia). Inclui o **limite de revisões por dia** (sem ele as revisões engolem a prática: 106 de 150 passos no teste com dados reais)
+- [ ] T018 [H4] Explicação com fonte (texto da Matriz, citado) e catálogo de vídeos (link e minutagem)
+- [ ] T019 [H4] Interface web local (FastAPI) e feedback nível 1
 
 ## Riscos principais
 | ID | Risco | Mitigação |

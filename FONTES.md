@@ -24,6 +24,20 @@ Padrão confirmado com requisições HEAD (HTTP 200, `application/pdf`):
 `https://download.inep.gov.br/enem/provas_e_gabaritos/{ANO}_{PV|GB}_impresso_D{1|2}_CD{n}.pdf`
 Testados e existentes para **2023, 2024 e 2025**: `D1_CD1` e `D2_CD5`, `CD6`, `CD7` (prova e gabarito). Não testei outras cores nem os demais anos. As abas da página oficial não carregam em leitura automática, então o padrão veio de teste direto.
 
+
+### Anos adicionais baixados (17/12/2026), Dia 2, caderno 5, com `scripts/fetch_inep.py`
+Padrão de link confirmado por HEAD para **2020 a 2025** (cadernos `CD5`, `CD6`, `CD7`, `CD8`, `CD11`, `CD12`). Os anos de **2017 a 2019 não seguem esse padrão de nome** e não foram baixados (não adivinhei URLs).
+
+| Ano | Prova (sha256) | Gabarito (sha256) | ITENS_PROVA (sha256) |
+|---|---|---|---|
+| 2020 | `854495fd40b9bd61b7280f7df87b7154dadb4e2ab705f12a3c757579f369c12b` | `5ea5529addb8ee52ac6fb4b6cafea5c54b8c2e9d00a5376f4cbdfb7e3181ef56` | `57c9eea2a56d45271d036da38f1219bdedf4a6295a9b6829690fe6b8db96444b` |
+| 2021 | `508fc9db2d39df289b8a399044516af78bda3793fd398eed39c7ab0f2a393c48` | `311dbfdbf95a23578a6b23b986dddda90d50e2e9f8545a225696587b989bb873` | `94b1dedbe1b32cab244dcf8b7dee13a8a4c651e0edb45ca6f2d3178297efef1f` |
+| 2022 | `068a960ff3fde64d89484995f1a323676c354ad1efa27c109f09a4bb90619756` | `2aca83d7cf5e990f63318a525883d2e77ba2d2baf815566efb96287dbf631b11` | `58c274f15013094f950ac813fe61c29ea68a557e48e013e45ba2b3abec629400` |
+| 2024 | `ec4e704ab4017762ffb1eba84c55285a429d3d02ed0e58258c1171315cb34937` | `342edd1d18c0266812b9e379c7b9b2ebfcdd739857445bd03cf3c55951861297` | `6d8e293d1bd59f495feff9deee4aaa9b64fe82fd38a0169e4a06e81e1ade31de` |
+| 2025 | `0a59697676989b55e6f3e40636fad164c1c26868ddba37d04e4fffc101168298` | `4feea3658a94e20fa226028824b22538cb1b7e405a6a6e547d6a7131e5c97c22` | `16688912785563f418773a5c99e562f4b43a95cac79357622f05b3d47c7a35d0` |
+
+Os Leia-me e dicionários de 2020 a 2022, 2024 e 2025 foram baixados mas **não lidos** (só o de 2023 foi lido). Questões anuladas ficam fora do banco: 2020 (141), 2021 (178), 2022 (175), 2023 (177), 2025 (178); 2024 não teve anulada no gabarito.
+
 ### Páginas oficiais consultadas
 | Página | URL | Situação |
 |---|---|---|
@@ -67,6 +81,7 @@ TODO: verificar link e licença de cada item antes de usar. Nenhum item delas es
 
 - [ ] **Rodrigo:** conferir o rodapé de licença do portal do Inep e a ficha técnica dos PDFs de prova.
 - [ ] **Pesquisa de licença** (autorizada pelo Rodrigo): alcance da CC BY-ND 3.0 sobre provas, imagens de questões e uso em demo pública.
+- [ ] Ler os Leia-me de 2020 a 2022, 2024 e 2025 (baixados, não lidos)
 - [ ] Ler o `Edital_Enem_2023_Impresso.pdf` (durações e regras do dia de prova, para o provão).
 - [ ] Baixar o arquivo de resultados (1,7 GB, leitura em fluxo) para calcular **taxa de acerto por item** e a **distribuição das alternativas marcadas** (`TX_RESPOSTAS_MT`). Isso alimenta o Elo inicial e o feedback nível 1.
 - [ ] Licença das redações comentadas da cartilha (validação da correção por IA).

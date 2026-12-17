@@ -51,3 +51,14 @@ Registro curto das decisões do projeto (contexto, decisão, consequência). Dec
 ## D11. Avaliação com itens-sonda
 - **Contexto:** o seletor iguala a P(acerto) dos itens servidos, então AUC medido só neles não discrimina.
 - **Decisão:** relatar as duas medidas: nos itens servidos (como pede o prompt) e em sondas aleatórias, que não alteram o aluno nem o sistema (há teste para isso).
+
+## D12. Layout do PDF detectado em cada documento, e prova escolhida pela cor do caderno
+- **Contexto:** de um ano para o outro mudam a posição do título, a régua do topo, o separador das colunas, o rodapé e o formato das alternativas; alguns títulos vêm fundidos em outro bloco de texto. Provas adaptadas (por exemplo, Laranja/Braille) têm o mesmo gabarito mas itens diferentes.
+- **Decisão:** `detect_layout` mede a geometria no próprio PDF; os títulos são achados por linha; a prova da tabela do Inep é escolhida pelo gabarito **e** pela cor do caderno, lida do PDF do gabarito. Gabarito em branco vira "anulada". Se ainda houver ambiguidade entre provas com itens diferentes, a importação para.
+- **Consequência:** 6 anos (2020 a 2025) importam sem ajuste manual: 265 questões, 5 a 12 por habilidade. O texto das alternativas é melhor esforço (2020 e 2021 vêm sem texto); a imagem da questão é a referência.
+
+## D13. Sessão: revisão vencida primeiro; prática por prioridade = lacuna / (1 + já praticado)
+- **Contexto:** rodando a sessão contra o banco real (265 questões), escolher sempre a habilidade de menor domínio prendia o aluno que erra: 150 respostas cobriram só 8 das 30 habilidades (uma delas 43 vezes).
+- **Decisão:** a habilidade é escolhida por `(1 - domínio) / (1 + questões novas já feitas na sessão)`; empate pela ordem da habilidade. Determinístico. Revisões vencidas continuam vindo antes de tudo.
+- **Consequência:** 25 de 30 habilidades cobertas, no máximo 16 questões por habilidade. Em contrapartida, com acerto baixo (~35%) as revisões vencidas dominam a sessão (106 de 150 passos); o limite de revisões por dia fica para a agenda (T017).
+- **Explicação:** o primeiro contato com uma habilidade de domínio baixo mostra o texto da Matriz (citado, com fonte). Textos gerados ficam para a Fatia 5.

@@ -1,37 +1,62 @@
 """Extração de questões e gabaritos dos PDFs oficiais do Inep.
 
 Os cadernos têm duas colunas e uma questão pode começar no fim da coluna
-esquerda e continuar no topo da direita. Gráficos e tabelas saem embaralhados no
-texto, por isso cada questão também vira uma imagem (as colunas são recortadas e
-empilhadas, e o espaço em branco é aparado). O texto serve para busca e para
-separar as alternativas; a imagem é o que o aluno vê.
+esquerda e continuar no topo da direita; algumas páginas (com figuras largas) usam
+uma coluna só. Gráficos e tabelas saem embaralhados no texto, por isso cada questão
+também vira uma imagem (as colunas são recortadas e empilhadas, e o espaço em branco
+é aparado). O texto serve para busca e para separar as alternativas; a imagem é o
+que o aluno vê.
+
+A geometria (topo, rodapé, separador das colunas) muda de um ano para outro, então
+é detectada em cada PDF em vez de fixada no código.
 """
 from __future__ import annotations
 
 import re
+import statistics
+from dataclasses import dataclass
 from pathlib import Path
 
-MID_X = 283.0       # divisa entre as duas colunas, em pontos
-LEFT_COL_X1 = 281.3   # o texto da coluna esquerda termina em 280,5; o separador fica em 282
-RIGHT_COL_X0 = 285.8  # o texto da coluna direita começa em 286,7; o separador fica em 285
-TOP_Y = 61.0        # abaixo da régua do cabeçalho (y = 56,7); o 1º título fica em y = 64,8
-BOTTOM_Y = 737.0    # acima do rodapé (número da página e cabeçalho)
-WIDE_BLOCK = 300.0  # bloco de texto mais largo que isto indica página de coluna única
-_HEADING = re.compile(r"QUESTÃO\s+(\d+)")
+WIDE_BLOCK = 300.0   # bloco de texto mais largo que isto indica página de coluna única
+_HEADING = re.compile(r"(?i)quest[ãa]o\s+(\d+)")
+_HEADING_LINE = re.compile(r"(?i)\s*quest[ãa]o\s+\d+\s*")
+_ALT_LINE = re.compile(r"^([A-E])\t\s*(.*)$")
+_BARE_LETTER = re.compile(r"([A-E])\s*")
 
 
+# ---------------------------------------------------------------- gabarito
 def parse_gabarito_text(text: str) -> dict[int, str]:
-    """Lê pares (número, letra) do texto do gabarito. Anulada vira 'ANULADA'."""
+    """Lê pares (número, letra). Anulada, ou célula em branco, vira 'ANULADA'."""
     toks = [t.strip() for t in text.split("\n") if t.strip()]
     key: dict[int, str] = {}
     for i, tok in enumerate(toks[:-1]):
         nxt = toks[i + 1]
-        if tok.isdigit() and 1 <= int(tok) <= 200:
-            if nxt in ("A", "B", "C", "D", "E"):
-                key[int(tok)] = nxt
-            elif nxt.lower().startswith("anulad"):
-                key[int(tok)] = "ANULADA"
+        if not (tok.isdigit() and 1 <= int(tok) <= 200):
+            continue
+        if nxt in ("A", "B", "C", "D", "E"):
+            key[int(tok)] = nxt
+        elif nxt.lower().startswith("anulad"):
+            key[int(tok)] = "ANULADA"
+        elif nxt.isdigit() and int(nxt) == int(tok) + 1:
+            key[int(tok)] = "ANULADA"  # célula do gabarito em branco (visto em 2020)
     return key
+
+
+_COLORS = ("amarelo", "azul", "branco", "rosa", "cinza", "laranja", "verde")
+
+
+def parse_booklet_color(text: str) -> str | None:
+    """Cor do caderno, escrita no cabeçalho do gabarito (por exemplo, 'Amarelo')."""
+    for word in re.findall(r"[A-Za-zÀ-ÿ]+", text):
+        if word.lower() in _COLORS:
+            return word.lower()
+    return None
+
+
+def read_booklet_color(path: str | Path) -> str | None:
+    import pymupdf
+
+    return parse_booklet_color(pymupdf.open(str(path))[0].get_text())
 
 
 def parse_gabarito_pdf(path: str | Path) -> dict[int, str]:
@@ -41,42 +66,114 @@ def parse_gabarito_pdf(path: str | Path) -> dict[int, str]:
     return parse_gabarito_text("\n".join(p.get_text() for p in doc))
 
 
+# ------------------------------------------------------------------- texto
 def _squash(lines: list[str]) -> str:
     return re.sub(r"\s+", " ", " ".join(lines)).strip()
 
 
 def parse_question_text(text: str) -> tuple[str, dict[str, str]]:
-    """Separa enunciado e alternativas. As alternativas aparecem como duas linhas
-    por letra ("A\\t" e depois "A\\t texto"). Se forem figuras, o texto fica vazio."""
-    lines = [ln.rstrip() for ln in text.replace("\xa0", " ").split("\n")]
-    if lines and _HEADING.match(lines[0].strip()):
-        lines = lines[1:]
+    """Separa enunciado e alternativas (melhor esforço; a imagem é a referência).
 
-    markers: list[tuple[str, int]] = []  # (letra, índice da linha-marcador)
-    for i in range(len(lines) - 1):
-        m = re.fullmatch(r"([A-E])\s*", lines[i].replace("\t", " ").strip())
-        if m and re.match(rf"^{m.group(1)}\t", lines[i + 1]):
-            markers.append((m.group(1), i))
+    Formatos vistos: "A\\t" seguido de "A\\t texto" (2023) e "A\\ttexto" numa linha só
+    (2024). Se as alternativas forem figuras ou vierem num formato não reconhecido,
+    o texto delas fica vazio."""
+    lines = [
+        ln.rstrip()
+        for ln in text.replace("\xa0", " ").split("\n")
+        if not _HEADING_LINE.fullmatch(ln)   # remove a linha do título, onde estiver
+    ]
 
-    # usa a última sequência completa A..E (o enunciado pode ter letras soltas)
+    # (letra, início do bloco do marcador, texto na própria linha, linha do texto)
+    cand: list[tuple[str, int, str, int]] = []
+    pending: int | None = None   # marcador duplicado visto logo antes
+    for i, ln in enumerate(lines):
+        nxt = _ALT_LINE.match(lines[i + 1]) if i + 1 < len(lines) else None
+        bare = _BARE_LETTER.fullmatch(ln)          # "A" (o rstrip tirou o TAB do marcador)
+        if bare and nxt and nxt.group(1) == bare.group(1):
+            pending = i if pending is None else pending
+            continue  # marcador duplicado: vale a linha seguinte
+        m = _ALT_LINE.match(ln)
+        if not m:
+            pending = None
+            continue
+        if not m.group(2).strip() and nxt and nxt.group(1) == m.group(1):
+            pending = i if pending is None else pending
+            continue
+        cand.append((m.group(1), i if pending is None else pending, m.group(2), i))
+        pending = None
+
     start = None
-    for k in range(len(markers)):
-        if [letter for letter, _ in markers[k : k + 5]] == list("ABCDE"):
-            start = k
+    for k in range(len(cand)):
+        if [c[0] for c in cand[k : k + 5]] == list("ABCDE"):
+            start = k  # a última sequência completa A..E (o enunciado pode ter letras soltas)
     if start is None:
         return _squash(lines), {c: "" for c in "ABCDE"}
 
-    chosen = markers[start : start + 5]
+    chosen = cand[start : start + 5]
     stem = _squash(lines[: chosen[0][1]])
     alts: dict[str, str] = {}
-    for n, (letter, idx) in enumerate(chosen):
+    for n, (letter, _start, inline, line_idx) in enumerate(chosen):
         end = chosen[n + 1][1] if n + 1 < len(chosen) else len(lines)
-        body = lines[idx + 1 : end]
-        first = re.sub(rf"^{letter}\t\s*", "", body[0]) if body else ""
-        alts[letter] = _squash([first] + body[1:])
+        alts[letter] = _squash([inline] + lines[line_idx + 1 : end])
     return stem, alts
 
 
+# ---------------------------------------------------------------- geometria
+@dataclass(frozen=True)
+class Layout:
+    top: float        # primeira linha de conteúdo (abaixo do cabeçalho e da régua)
+    bottom: float     # última linha de conteúdo (acima do rodapé)
+    left_x1: float    # limite direito da coluna esquerda
+    right_x0: float   # limite esquerdo da coluna direita
+    mid: float        # metade da página: separa títulos da coluna esquerda e da direita
+
+
+def _heading_blocks(page) -> list[tuple[float, float, int]]:
+    """Títulos 'Questão N' pela linha de texto (em alguns anos o título está fundido
+    num bloco com outro texto, como o cabeçalho da seção)."""
+    out = []
+    for block in page.get_text("dict")["blocks"]:
+        if block.get("type") != 0:
+            continue
+        for line in block["lines"]:
+            text = "".join(sp["text"] for sp in line["spans"])
+            if _HEADING_LINE.fullmatch(text):
+                n = int(_HEADING.search(text).group(1))
+                out.append((line["bbox"][0], line["bbox"][1], n))
+    return out
+
+
+def detect_layout(doc, first: int, last: int) -> Layout:
+    """Mede a geometria no próprio documento, olhando as páginas das questões pedidas."""
+    pages = [p for p in doc if any(first <= n <= last for _, _, n in _heading_blocks(p))]
+    if not pages:
+        raise ValueError("nenhuma questão encontrada no intervalo")
+    mid = pages[0].rect.width / 2.0
+
+    head_y, right_x, rules, vlines, footers = [], [], [], [], []
+    for p in pages:
+        heads = [h for h in _heading_blocks(p) if first <= h[2] <= last]
+        head_y.append(min(y for _, y, _ in heads))
+        right_x += [x for x, _, _ in heads if x >= mid]
+        for dr in p.get_drawings():
+            r = dr["rect"]
+            if r.height < 2 and r.width > 400 and r.y0 < min(head_y) + 5:
+                rules.append(r.y1)                      # régua horizontal do topo
+            if r.width < 2 and r.height > 300 and mid - 40 < r.x0 < mid + 40:
+                vlines.append(r.x0)                     # separador vertical das colunas
+        for b in p.get_text("blocks"):
+            t = b[4].strip().lower()
+            if b[1] > 650 and ("caderno" in t or (t.startswith("enem") and len(t) > 40)):
+                footers.append(b[1])                    # rodapé e marca d'água inferior
+    first_head = min(head_y)
+    top = max(first_head - 4.0, (min(r for r in rules if r < first_head) + 2.0) if any(r < first_head for r in rules) else 0.0)
+    bottom = (statistics.median(footers) if footers else p.rect.height - 40.0) - 2.0
+    right_x0 = (min(right_x) - 1.5) if right_x else mid + 2.0
+    left_x1 = (min(vlines) - 0.8) if vlines else right_x0 - 7.0
+    return Layout(top=top, bottom=bottom, left_x1=left_x1, right_x0=right_x0, mid=mid)
+
+
+# ----------------------------------------------------------------- questões
 def extract_questions(
     pdf_path: str | Path, first: int, last: int, image_dir: str | Path,
     image_prefix: str, zoom: float = 2.0,
@@ -88,22 +185,21 @@ def extract_questions(
     doc = pymupdf.open(str(pdf_path))
     image_dir = Path(image_dir)
     image_dir.mkdir(parents=True, exist_ok=True)
+    lay = detect_layout(doc, first, last)
 
     def full_width(page) -> bool:
         """Algumas páginas (com figuras largas) usam uma coluna só, na largura toda."""
         return any(
-            b[6] == 0 and TOP_Y < b[1] < BOTTOM_Y and (b[2] - b[0]) > WIDE_BLOCK
+            b[6] == 0 and lay.top < b[1] < lay.bottom and (b[2] - b[0]) > WIDE_BLOCK
             for b in page.get_text("blocks")
         )
 
     heads: list[tuple[int, int, float, int]] = []  # (página, coluna, y, número)
     for pno, page in enumerate(doc):
         wide = full_width(page)
-        for b in page.get_text("blocks"):
-            m = _HEADING.match(b[4].strip())
-            if m and first <= int(m.group(1)) <= last:
-                col = 0 if (wide or b[0] < MID_X) else 1
-                heads.append((pno, col, b[1], int(m.group(1))))
+        for x, y, n in _heading_blocks(page):
+            if first <= n <= last:
+                heads.append((pno, 0 if (wide or x < lay.mid) else 1, y, n))
     if not heads:
         raise ValueError("nenhuma questão encontrada no intervalo")
     page_of = {n: p for p, _, _, n in heads}
@@ -120,18 +216,16 @@ def extract_questions(
             if wide:
                 x0, x1 = 20.0, page.rect.width - 20.0
             else:
-                x0, x1 = (
-                    (20.0, LEFT_COL_X1) if col == 0 else (RIGHT_COL_X0, page.rect.width - 20.0)
-                )
+                x0, x1 = (20.0, lay.left_x1) if col == 0 else (lay.right_x0, page.rect.width - 20.0)
             col_heads = sorted((y, n) for p, c, y, n in heads if p == pno and c == col)
-            cursor = TOP_Y
+            cursor = lay.top
             for y, n in col_heads:
                 if current is not None and y - 2 - cursor > 6:
                     segs[current].append((pno, pymupdf.Rect(x0, cursor, x1, y - 2)))
                 current, cursor = n, y - 2
                 segs.setdefault(n, [])
-            if current is not None and BOTTOM_Y - cursor > 6:
-                segs[current].append((pno, pymupdf.Rect(x0, cursor, x1, BOTTOM_Y)))
+            if current is not None and lay.bottom - cursor > 6:
+                segs[current].append((pno, pymupdf.Rect(x0, cursor, x1, lay.bottom)))
 
     out: list[dict] = []
     for n in sorted(segs):

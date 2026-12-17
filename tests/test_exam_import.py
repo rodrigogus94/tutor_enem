@@ -153,3 +153,108 @@ def test_import_exam_end_to_end(tmp_path):
     # item abandonado na calibração fica sem parâmetros, mas com gabarito
     row = conn.execute("SELECT gabarito, nu_param_b FROM items WHERE numero_questao=170").fetchone()
     assert row["gabarito"] == "D" and row["nu_param_b"] is None
+
+
+# ---------- variações de formato entre anos ----------
+def test_parse_question_text_single_line_alternatives():
+    text = ("Questão 140\t\nQual é o valor?\nA\t1,35.\nB\t3,00.\nC\t9,00.\nD\t12,60.\nE\t13,80.\n")
+    stem, alts = pdf_inep.parse_question_text(text)
+    assert stem == "Qual é o valor?"
+    assert alts == {"A": "1,35.", "B": "3,00.", "C": "9,00.", "D": "12,60.", "E": "13,80."}
+
+
+def test_parse_gabarito_blank_cell_is_annulled():
+    # 2020: a célula do gabarito da questão anulada vem em branco
+    text = "QUESTÃO\nGABARITO\n140\nC\n141\n142\nC\n143\nC\n"
+    key = pdf_inep.parse_gabarito_text(text)
+    assert key[140] == "C" and key[141] == "ANULADA" and key[142] == "C" and key[143] == "C"
+
+
+def _csv(tmp_path, rows):
+    header = "CO_POSICAO;SG_AREA;CO_ITEM;TX_GABARITO;CO_HABILIDADE;IN_ITEM_ABAN;TX_MOTIVO_ABAN;NU_PARAM_A;NU_PARAM_B;NU_PARAM_C;TX_COR;CO_PROVA;TP_LINGUA;IN_ITEM_ADAPTADO\n"
+    p = tmp_path / "itens.csv"
+    p.write_text(header + "\n".join(rows) + "\n", encoding="latin-1")
+    return p
+
+
+def test_find_co_prova_accepts_duplicates_with_same_items(tmp_path):
+    """Versões ampliada/Libras/reaplicação repetem as mesmas questões: não é ambiguidade."""
+    rows = [
+        "1;MT;10;A;3;0;;1;1;1;AMARELA;900;;0", "2;MT;11;B;5;0;;1;1;1;AMARELA;900;;0",
+        "1;MT;10;A;3;0;;1;1;1;AMPLIADA;903;;0", "2;MT;11;B;5;0;;1;1;1;AMPLIADA;903;;0",
+    ]
+    assert itens_mod.find_co_prova(_csv(tmp_path, rows), "MT", {1: "A", 2: "B"}) == 900
+
+
+def test_find_co_prova_rejects_same_key_with_different_items(tmp_path):
+    rows = [
+        "1;MT;10;A;3;0;;1;1;1;AMARELA;900;;0", "2;MT;11;B;5;0;;1;1;1;AMARELA;900;;0",
+        "1;MT;20;A;3;0;;1;1;1;AZUL;901;;0", "2;MT;21;B;5;0;;1;1;1;AZUL;901;;0",
+    ]
+    with pytest.raises(ValueError):
+        itens_mod.find_co_prova(_csv(tmp_path, rows), "MT", {1: "A", 2: "B"})
+
+
+def available_years():
+    return [y for y in range(2019, 2027)
+            if all((RAW / n).exists() for n in (
+                f"{y}_PV_impresso_D2_CD5.pdf", f"{y}_GB_impresso_D2_CD5.pdf",
+                f"microdados_{y}/ITENS_PROVA_{y}.csv"))]
+
+
+@pytest.mark.parametrize("year", available_years())
+def test_every_downloaded_year_imports_cleanly(year, tmp_path):
+    """Para cada ano baixado: 45 questões menos as anuladas, imagens grandes o bastante,
+    gabarito idêntico ao oficial e nenhuma questão com texto de outra."""
+    import pymupdf
+    from tutor.ingest.exam import import_exam
+    from tutor.ingest.matriz import import_math_skills
+
+    matriz = RAW / "enem_matriz_de_referencia_v1.pdf"
+    if not matriz.exists():
+        pytest.skip("Matriz não baixada")
+    conn = db.connect(":memory:")
+    db.init_db(conn)
+    import_math_skills(conn, matriz, accessed_at="2026-12-17")
+    rep = import_exam(
+        conn, year=year, day_pdf=RAW / f"{year}_PV_impresso_D2_CD5.pdf",
+        key_pdf=RAW / f"{year}_GB_impresso_D2_CD5.pdf",
+        items_csv=RAW / f"microdados_{year}" / f"ITENS_PROVA_{year}.csv", area="MT",
+        first=136, last=180, image_dir=tmp_path, accessed_at="2026-12-17",
+    )
+    assert rep["importadas"] == 45 - len(rep["anuladas"])
+    assert rep["importadas"] >= 40
+    rows = conn.execute("SELECT numero_questao, imagem_path, enunciado FROM items").fetchall()
+    assert len(rows) == rep["importadas"]
+    for r in rows:
+        pix = pymupdf.Pixmap(str(tmp_path / Path(r["imagem_path"]).name))
+        assert pix.width >= 400 and 150 <= pix.height <= 2300, (year, r["numero_questao"], pix.width, pix.height)
+        assert r["enunciado"].lower().count("questão") == 0, (year, r["numero_questao"])
+
+
+def test_find_co_prova_uses_booklet_color_to_discard_adapted_versions(tmp_path):
+    """Provas adaptadas (por exemplo, Laranja/Braille) podem ter itens diferentes e o mesmo gabarito."""
+    rows = [
+        "1;MT;10;A;3;0;;1;1;1;AMARELA;900;;0", "2;MT;11;B;5;0;;1;1;1;AMARELA;900;;0",
+        "1;MT;10;A;3;0;;1;1;1;AMARELA;903;;0", "2;MT;11;B;5;0;;1;1;1;AMARELA;903;;0",
+        "1;MT;10;A;3;0;;1;1;1;LARANJA;905;;0", "2;MT;99;B;5;0;;1;1;1;LARANJA;905;;0",
+    ]
+    csv_path = _csv(tmp_path, rows)
+    with pytest.raises(ValueError):
+        itens_mod.find_co_prova(csv_path, "MT", {1: "A", 2: "B"})            # sem cor: ambíguo
+    assert itens_mod.find_co_prova(csv_path, "MT", {1: "A", 2: "B"}, color="Amarelo") == 900
+    with pytest.raises(ValueError):
+        itens_mod.find_co_prova(csv_path, "MT", {1: "A", 2: "B"}, color="Azul")
+
+
+def test_booklet_color_is_read_from_the_answer_key_text():
+    assert pdf_inep.parse_booklet_color("2º DIA - CADERNO 5\nGabarito 2020\nAmarelo\nQUESTÃO") == "amarelo"
+    assert pdf_inep.parse_booklet_color("CADERNO 7\nAzul\nGabarito 2023") == "azul"
+    assert pdf_inep.parse_booklet_color("sem cor aqui") is None
+
+
+def test_read_items_accepts_blank_skill_on_abandoned_item(tmp_path):
+    rows = ["1;MT;10;A;3;0;;1;1;1;AMARELA;900;;0", "2;MT;11;X;;1;Exclusão pedagógica;;;;AMARELA;900;;0"]
+    got = itens_mod.read_items(_csv(tmp_path, rows), "MT", 900)
+    assert got[1]["habilidade"] == 3
+    assert got[2]["habilidade"] is None and got[2]["abandonado"] is True
