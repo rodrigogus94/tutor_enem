@@ -1,6 +1,6 @@
 # Pendências do projeto
 
-Lista viva. Atualizada em 18/12/2026 (após a Fatia 5). Cada item diz quem faz, por que importa e o que acontece se ficar sem fazer.
+Lista viva. Atualizada em 17/12/2026 (após a Fatia 5). Cada item diz quem faz, por que importa e o que acontece se ficar sem fazer.
 
 ## Para o Rodrigo fazer
 
@@ -10,7 +10,7 @@ Lista viva. Atualizada em 18/12/2026 (após a Fatia 5). Cada item diz quem faz, 
 | P2 | Conferir o rodapé de licença em uma página do Inep (frase CC BY-ND 3.0) e a ficha técnica dos PDFs de prova | A frase veio de leitura automatizada, não conferida por pessoa | A decisão D4 (repositório só com metadados) segue como está |
 | P3 | Dizer quando fazer a **pesquisa de licença** (você já autorizou a busca na internet) | Define se a demo pública pode mostrar imagens de questões e o que vai para o GitHub | Demo e repositório ficam restritos ao mínimo seguro |
 | P4 | Escolher a **licença do código** (MIT, Apache-2.0, GPL etc.) | Necessária no README e no repositório público | Repositório sai sem licença |
-| P5 | Escolher onde **hospedar a demo** (vou listar planos gratuitos atuais antes, na Fatia 5) | Demo hospedada é uma das quatro entregas | Fica só repositório e vídeo |
+| P5 | Escolher onde **hospedar a demo**. Busca de 17/12/2026 (blogs, **confira nas páginas oficiais**): Render tem plano gratuito para Docker (512 MB, dorme após 15 min parado); Hugging Face Spaces parece exigir plano pago para Docker; Railway e Fly.io têm créditos pequenos ou só teste; uma VM Always Free da Oracle roda sempre. A demo precisa de banco e imagens, então depende de P3 | Demo hospedada é uma das quatro entregas | Fica só repositório e vídeo |
 | P6 | Dizer quais **provedores de API** suportar primeiro (DeepSeek, OpenAI, Anthropic, Ollama) | Fatia 5: interface de provedores e geração na montagem | Implemento só a interface e um provedor local de teste |
 | P7 | Informar a **VRAM** da placa (6 ou 8 GB) | O app só oferece modelo local se couber | Modelo local fica desligado por padrão |
 | P8 | **Revisar por amostragem** as explicações geradas e escrever os comentários autorais das questões mais erradas (níveis 3 e 4 do feedback) | Só o seu "revisada = verdadeiro" libera o texto gerado como confiável | Explicações geradas continuam rotuladas "não revisada" |
@@ -22,6 +22,9 @@ Lista viva. Atualizada em 18/12/2026 (após a Fatia 5). Cada item diz quem faz, 
 | P18 | **Revisar as explicações geradas** (P8 detalhado): ler uma amostra, e para as boas marcar `UPDATE explanations SET revisada=1 WHERE id IN (...)` e o mesmo em `alt_explanations` | A verificação automática só garante concordância com o gabarito, não que o raciocínio esteja certo | Rótulo continua "não revisada" |
 | P19 | **Decidir sobre a nota TRI**: hoje o relatório mostra % de acertos e diz que a nota TRI não é reproduzível. Se quiser uma estimativa, é preciso confirmar a escala dos parâmetros do Inep (A1 e leitura do dicionário de dados) | Evita exibir um número que pareça nota oficial e não seja | Fica só a %, com a ressalva |
 | P20 | **Validar as premissas da prontidão do provão** (70% de cobertura, 3 tentativas, janelas de 20 respostas, 10 pontos) em `limiares.yaml` | Quando o app sugere o provão | Sugere cedo ou tarde demais |
+| P21 | **Escolher e validar o provedor de redação**: definir `TUTOR_ESSAY_PROVIDER`, e montar um arquivo `data/redacao_validacao.yaml` com **10 ou mais** redações de nota oficial **variada** (a Cartilha só tem notas 1.000), depois rodar `scripts/validate_essay_provider.py` (formato no cabeçalho do script). Envia os textos a uma API | Sem validação o app não mostra nota de redação, só feedback | Redação por IA fica sem nota |
+| P22 | **Achar redações com nota oficial por competência e abaixo de 1.000** (outras cartilhas do Inep, por exemplo as de edições anteriores) e checar a licença delas | Conjunto de validação sem notas baixas não detecta avaliador generoso | Validação do provedor não é possível |
+| P23 | **Conferir a estimativa de linhas** (75 caracteres por linha): escreva um texto à mão numa folha de redação e compare com a estimativa do app; ajuste `caracteres_por_linha` | É chute meu | Alertas de "até 7 linhas" imprecisos |
 | P12 | **Seus próprios testes manuais** de tudo o que já foi entregue. Roteiro abaixo | Os testes automáticos só cobrem o que eu previ; a sua conferência pega o resto (a questão 180 foi um exemplo: só apareceu olhando a imagem) | Erros que passaram despercebidos seguem no projeto até a demo |
 | P13 | **Revisar as premissas da agenda** em `config/limiares.yaml` (20 questões/dia, 3 min/questão, 5 min por explicação, revisão 30% com teto de 60%, máximo de 5 por habilidade/dia) e dizer se refletem como você estudaria | São chutes razoáveis, não medidos; mudar é editar uma linha | A agenda funciona, mas pode soar irreal para quem avalia |
 | P10 | Commit e push de cada fatia (mensagens entregues por mim) | Combinado: só você sobe o código | |
@@ -69,3 +72,15 @@ Suba com `python scripts/serve.py --demo` (use o `.venv`). Marque o que passar e
 10. **Celular:** abra a página pelo IP da máquina na mesma rede (com `--host 0.0.0.0`, por sua conta e risco na rede local) ou reduza a janela do navegador a ~360 px: dá para responder e usar o provão?
 11. **Docker (P16).**
 12. **Confira o que eu NÃO fiz:** classificador de tags e roteador (cortados, D20), redação, ablation por componente, taxa de acerto nacional (A1) e nota TRI (P19).
+
+## Roteiro para me testar: habilidade compartilhada e redação
+Com `python scripts/serve.py --demo` (ou sem `--demo` para a redação salvar).
+1. **Redação, camada 1:** aba Redação. Cole um texto próprio de 3 linhas e clique em "Analisar linhas e cópia": deve avisar "Risco de nota zero ... até 7 linhas". Cole um texto longo seu: sem alerta.
+2. **Cópia:** abra "Textos motivadores", cole um parágrafo qualquer de notícia e copie 2 frases dele no seu texto. Deve listar os trechos copiados e dizer que essas linhas não contam. Troque algumas palavras no meio: a cópia some (limite de 6 palavras seguidas; é uma premissa, P23).
+3. **Autoavaliação:** marque os níveis das 5 competências lendo os textos oficiais (são os da Cartilha do Inep): a soma aparece. Tente enviar sem marcar tudo: pede as cinco.
+4. **IA desligada:** sem variáveis de ambiente, o bloco de IA deve dizer que não há provedor. No `--demo`, deve dizer que está desligada.
+5. **IA ligada (P21, se tiver chave ou Ollama):** com um provedor ligado e **não validado**, deve mostrar o feedback por competência e a frase "só feedback, sem nota". Com API, a caixa de consentimento deve ser obrigatória (sem marcar, recusa). Confira se os "possíveis desvios" citados existem mesmo no seu texto e se o aviso "não é a nota do Inep" aparece.
+6. **Validação (P21/P22):** rode o script com um conjunto de 3 redações: deve recusar (mínimo de 10).
+7. **Habilidade compartilhada:** na aba Domínio, depois de responder ~20 questões, as habilidades que você ainda não treinou devem estar por volta de 15% a 25% e as que você acertou, mais altas. Compare no Plano: habilidades em que você errou ganham mais questões.
+8. **Banco antigo:** se você já tinha progresso salvo (sem `student_global`), abra o app: o domínio que você tinha não deve mudar de repente (migração).
+9. **Leia o que mediu:** `eval/results/multi-habilidade.md` (ganho modesto, com os números) e confirme se aceita o peso 0,25.

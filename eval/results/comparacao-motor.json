@@ -171,6 +171,58 @@
             "vies": -63.28492748565252
           }
         },
+        "adaptativo_so_elo": {
+          "tentativas_ate_declarar": {
+            "n": 72,
+            "mean": 52.013888888888886,
+            "median": 53.0,
+            "ci95_low": 50.71096985326581,
+            "ci95_high": 53.31680792451196
+          },
+          "taxa_declarou": 0.24,
+          "precisao_declaracao": 1.0,
+          "tentativas_ate_dominio_real": {
+            "n": 168,
+            "mean": 42.791666666666664,
+            "median": 45.0,
+            "ci95_low": 40.85713170128899,
+            "ci95_high": 44.72620163204434
+          },
+          "taxa_dominio_real": 0.56,
+          "revocacao_declaracao": 0.42857142857142855,
+          "defasagem_vs_dominio_real": {
+            "n": 72,
+            "mean": 18.98611111111111,
+            "median": 19.5,
+            "ci95_low": 16.943320080073534,
+            "ci95_high": 21.028902142148688
+          },
+          "brier_dominio": 0.21079392697121263,
+          "previsao": {
+            "elo": {
+              "auc": 0.538757464985296,
+              "log_loss": 0.6273388852259908
+            },
+            "bkt": {
+              "auc": 0.5798677441017851,
+              "log_loss": 0.6904529169802023
+            }
+          },
+          "previsao_sonda": {
+            "elo": {
+              "auc": 0.7544912994439031,
+              "log_loss": 0.6190014664520286
+            },
+            "bkt": {
+              "auc": 0.6528781600822084,
+              "log_loss": 0.8026716750602937
+            }
+          },
+          "erro_rating_elo_pontos": {
+            "rmse": 168.5082990679543,
+            "vies": -93.44841105011437
+          }
+        },
         "regra_por_nivel": {
           "tentativas_ate_declarar": {
             "n": 182,
@@ -382,6 +434,58 @@
           "erro_rating_elo_pontos": {
             "rmse": 169.02705928346364,
             "vies": -100.3267824930397
+          }
+        },
+        "adaptativo_so_elo": {
+          "tentativas_ate_declarar": {
+            "n": 71,
+            "mean": 53.80281690140845,
+            "median": 55,
+            "ci95_low": 52.62024950892281,
+            "ci95_high": 54.985384293894086
+          },
+          "taxa_declarou": 0.23666666666666666,
+          "precisao_declaracao": 1.0,
+          "tentativas_ate_dominio_real": {
+            "n": 199,
+            "mean": 47.36683417085427,
+            "median": 47,
+            "ci95_low": 46.31394806890744,
+            "ci95_high": 48.419720272801094
+          },
+          "taxa_dominio_real": 0.6633333333333333,
+          "revocacao_declaracao": 0.35678391959798994,
+          "defasagem_vs_dominio_real": {
+            "n": 71,
+            "mean": 12.633802816901408,
+            "median": 13,
+            "ci95_low": 11.476593689007313,
+            "ci95_high": 13.791011944795503
+          },
+          "brier_dominio": 0.23781241675726272,
+          "previsao": {
+            "elo": {
+              "auc": 0.5167556980134766,
+              "log_loss": 0.6324886080525903
+            },
+            "bkt": {
+              "auc": 0.564316444379155,
+              "log_loss": 0.6874185084622688
+            }
+          },
+          "previsao_sonda": {
+            "elo": {
+              "auc": 0.7569658034751031,
+              "log_loss": 0.6084522312101782
+            },
+            "bkt": {
+              "auc": 0.6516426403902102,
+              "log_loss": 0.770186971062759
+            }
+          },
+          "erro_rating_elo_pontos": {
+            "rmse": 152.37091336303763,
+            "vies": -93.23558343268922
           }
         },
         "regra_por_nivel": {

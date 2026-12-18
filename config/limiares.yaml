@@ -6,6 +6,8 @@ elo:
   k_aluno: 32          # [PREMISSA] passo de atualização do aluno
   k_item: 4            # [PREMISSA] passo do item (menor: o Inep já calibrou a dificuldade)
   faixa_alvo: [0.60, 0.70]    # probabilidade de acerto desejada na seleção (prompt, seção 4)
+  peso_habilidade_geral: 0.25 # parte do passo do Elo que vai para o rating geral, vale para todas as habilidades (D22); 0 = independentes
+  encolhimento_habilidade: 0.0 # puxa o desvio de cada habilidade para 0 a cada resposta (não ajudou na calibração)
 
 bkt:
   p_init: 0.20
@@ -44,3 +46,16 @@ provao:
   tentativas_minimas: 3        # [PREMISSA] tentativas por habilidade para contar como coberta
   janela_estabilidade: 20      # [PREMISSA] últimas N respostas vs as N anteriores
   variacao_estavel: 0.10       # [PREMISSA] diferença máxima de acerto entre as duas janelas
+
+redacao:
+  # Vêm da Cartilha do Participante (Inep) [conferido]:
+  linhas_zero_ate: 7             # "extensão de até 7 linhas manuscritas": nota zero
+  linhas_proprias_minimas: 8     # cópia sem ao menos 8 linhas de produção própria: nota zero
+  divergencia_total: 100         # leituras diferem em mais de 100 pontos no total: discrepância
+  divergencia_competencia: 80    # ou mais de 80 pontos em uma competência
+  # Premissas minhas [PREMISSA], a calibrar:
+  caracteres_por_linha: 75       # estimativa de quantos caracteres cabem numa linha manuscrita
+  copia_palavras_seguidas: 6     # trecho com 6+ palavras iguais às dos textos motivadores conta como cópia
+  validacao_minimo_redacoes: 10  # redações oficiais para liberar a nota de um provedor
+  validacao_erro_maximo: 40      # erro médio absoluto máximo por competência (pontos) para liberar a nota
+  validacao_totais_distintos: 3  # o conjunto de validação precisa de pelo menos 3 notas totais diferentes

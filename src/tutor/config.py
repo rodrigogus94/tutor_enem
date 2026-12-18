@@ -19,6 +19,8 @@ class EloCfg:
     k_aluno: float
     k_item: float
     faixa_alvo: tuple[float, float]
+    peso_habilidade_geral: float = 0.0
+    encolhimento_habilidade: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -62,6 +64,19 @@ class ProvaoCfg:
 
 
 @dataclass(frozen=True)
+class RedacaoCfg:
+    linhas_zero_ate: int
+    linhas_proprias_minimas: int
+    divergencia_total: int
+    divergencia_competencia: int
+    caracteres_por_linha: int
+    copia_palavras_seguidas: int
+    validacao_minimo_redacoes: int
+    validacao_erro_maximo: float
+    validacao_totais_distintos: int
+
+
+@dataclass(frozen=True)
 class Thresholds:
     elo: EloCfg
     bkt: Params
@@ -69,6 +84,7 @@ class Thresholds:
     revisao: RevisaoCfg
     agenda: AgendaCfg
     provao: ProvaoCfg
+    redacao: RedacaoCfg
 
 
 def _section(data: dict, name: str, keys: tuple[str, ...]) -> dict:
@@ -127,6 +143,19 @@ def load_thresholds(path: str | Path) -> Thresholds:
     if not (0.0 < provao.cobertura_minima <= 1.0 and 0.0 < provao.variacao_estavel < 1.0):
         raise ConfigError("provao: cobertura_minima em (0,1] e variacao_estavel em (0,1)")
 
+    rd = _section(data, "redacao", (
+        "linhas_zero_ate", "linhas_proprias_minimas", "divergencia_total", "divergencia_competencia",
+        "caracteres_por_linha", "copia_palavras_seguidas", "validacao_minimo_redacoes",
+        "validacao_erro_maximo", "validacao_totais_distintos"))
+    redacao = RedacaoCfg(
+        int(rd["linhas_zero_ate"]), int(rd["linhas_proprias_minimas"]), int(rd["divergencia_total"]),
+        int(rd["divergencia_competencia"]), int(rd["caracteres_por_linha"]), int(rd["copia_palavras_seguidas"]),
+        int(rd["validacao_minimo_redacoes"]), float(rd["validacao_erro_maximo"]),
+        int(rd["validacao_totais_distintos"]))
+    if min(redacao.caracteres_por_linha, redacao.copia_palavras_seguidas, redacao.validacao_minimo_redacoes,
+           redacao.validacao_totais_distintos) < 1 or redacao.validacao_erro_maximo <= 0:
+        raise ConfigError("redacao: valores devem ser positivos")
+
     politica = PoliticaCfg(
         float(p["limiar_explicacao"]), float(p["limiar_dominio"]),
         float(p["limiar_prerequisito"]), _band(p["faixa_alvo_dominada"], "faixa_alvo_dominada"),
@@ -141,11 +170,13 @@ def load_thresholds(path: str | Path) -> Thresholds:
         raise ConfigError(f"bkt: {exc}") from exc
     return Thresholds(
         elo=EloCfg(float(e["rating_inicial"]), float(e["k_aluno"]), float(e["k_item"]),
-                   _band(e["faixa_alvo"], "faixa_alvo")),
+                   _band(e["faixa_alvo"], "faixa_alvo"),
+                   float(e.get("peso_habilidade_geral", 0.0)), float(e.get("encolhimento_habilidade", 0.0))),
         bkt=params,
         politica=politica,
         revisao=RevisaoCfg(float(r["facilidade_inicial"]), float(r["facilidade_minima"]),
                            int(r["qualidade_acerto"]), int(r["qualidade_erro"])),
         agenda=agenda,
         provao=provao,
+        redacao=redacao,
     )

@@ -43,10 +43,21 @@
 - T019: interface web local (FastAPI + HTML/JS puro), modo demonstração em memória com perfil de exemplo, 198 testes (inclui fluxo com rede bloqueada e comparação do arquivo do banco antes e depois da demo).
 - Conferi com o servidor real em modo demo: respostas da API corretas, 41 revisões vencidas no perfil de exemplo, JavaScript sem erro de sintaxe. **Não consegui conferir o visual** (sem navegador disponível): P15.
 
-## 18/12/2026 (Fatia 5)
+## 17/12/2026 (Fatia 5)
 - Edital 2023 lido: 2º dia = 5 h para 90 questões (Matemática + Ciências da Natureza). Cronômetro do provão derivado disso (150 min para 45).
 - Provão pronto (3 modos), com teste de distribuição (distância 0,10 no banco real), relatório por habilidade e ligação com motor/agenda. Decidi **não estimar nota TRI**: a escala dos parâmetros do Inep não está confirmada.
 - Provedores: formatos conferidos na documentação oficial (parte resumida; o que não foi conferido está marcado em FONTES.md). Geração com verificação contra gabarito; nunca rodou com modelo real (não há chave nem modelo escolhido).
 - Busca FTS5 com recusa. Primeira versão aceitava metade das palavras e devolvia lixo para perguntas fora do tema; subi para 60% e adicionei radical por prefixo.
 - Docker: arquivos prontos; o serviço do Docker estava desligado, build não verificado.
 - Erros que os testes pegaram no caminho: validador de metadados exige data (não hora) e lista de trechos; paren faltando no JavaScript (pego por `node --check`); teste com rede bloqueada quebrava o laço de eventos do Windows (precisou liberar só loopback).
+
+## 17/12/2026 (Fatia 6)
+- Ablation novo (só Elo) e avaliação do sistema no banco real (`eval/eval_system.py`). Achados incômodos, registrados no relatório: (1) o BKT não ajuda a declarar domínio neste simulador (só Elo tem precisão 1,00 e revocação maior); (2) o domínio por habilidade quase não diferencia fortes de fracos com ~9 questões por habilidade (a calibração usou 60), então a agenda por lacuna só discrimina bem quando há tempo de revisão contado; (3) o teto de revisões troca ritmo de revisão por conteúdo novo (backlog final 65 contra 16).
+- Relatório final e roteiro de demonstração escritos. Demo hospedada e vídeo ficam bloqueados por licença (P3), hospedagem (P5) e gravação.
+- Busca na web de hospedagem gratuita: fontes são blogs; precisa conferir nas páginas oficiais.
+
+## 17/12/2026 (extensões da Fatia 6: redação e habilidade compartilhada)
+- **Redação:** baixei a Cartilha e os manuais; só a Cartilha foi lida (os manuais e o PDF de nota zero ficaram baixados, sem uso). Achei na Cartilha a licença de reprodução, as regras de nota zero e de discrepância, e extraí por programa os níveis das 5 competências (conferi o texto de C2 nível 0: o parser levava junto a caixa "FICA ATENTO"; corrigido). Camadas 1 e 2 funcionam sem IA. A camada 3 está testada com provedor falso; nenhum modelo real foi chamado.
+- **Achado:** as redações comentadas da Cartilha são todas nota 1.000 (e trazem nomes de pessoas); não servem para validar um provedor sozinhas. O script de validação exige notas variadas por isso.
+- **Habilidade compartilhada:** o passo do Elo agora se divide entre um rating geral e o desvio da habilidade. Com peso 0 a avaliação antiga sai idêntica. Medido em simulação de 30 assuntos: ganho modesto de calibração e de ranking no começo (D22). No banco real simulado, as 30 habilidades passaram a ser cobertas e a agenda deu mais tempo às fracas nos três alunos.
+- 296 testes passam.

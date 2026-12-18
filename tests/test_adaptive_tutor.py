@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from tutor.config import load_thresholds
+from tutor.engine import elo
 from tutor.engine.tutor import AdaptiveTutor
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "limiares.yaml"
@@ -128,3 +129,16 @@ def test_tutor_can_start_from_saved_item_ratings():
     items = {1: ("H1", 1400.0), 2: ("H1", 1500.0)}
     t = AdaptiveTutor(load_thresholds(CONFIG), items)
     assert t.item_rating(1) == 1400.0
+
+
+def test_elo_only_ablation_ignores_the_bkt():
+    items = {1: ("H1", 1400.0), 2: ("H1", 1500.0), 3: ("H1", 1600.0)}
+    full = AdaptiveTutor(load_thresholds(CONFIG), items)
+    elo_only = AdaptiveTutor(load_thresholds(CONFIG), items, use_bkt=False)
+    for t in (full, elo_only):
+        for _ in range(3):
+            t.answer(t.next_item("H1"), correct=True)
+            t.items_seen.clear()
+    assert elo_only.p("H1") == pytest.approx(full.p("H1"))          # o BKT segue sendo atualizado
+    assert elo_only.mastery("H1") == pytest.approx(elo.expected(elo_only.student_rating("H1"), elo_only.reference_rating("H1")))
+    assert full.mastery("H1") <= min(full.p("H1"), elo_only.mastery("H1")) + 1e-9

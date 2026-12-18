@@ -57,13 +57,27 @@ class StudySession:
         for r in c.execute("SELECT skill_id, prereq_id FROM skill_prereqs"):
             if r["skill_id"] in self._key_of and r["prereq_id"] in self._key_of:
                 prereqs.setdefault(self._key_of[r["skill_id"]], []).append(self._key_of[r["prereq_id"]])
-        p0, r0 = {}, {}
-        for r in c.execute("SELECT skill_id, p_domina, elo_aluno FROM student_skill"):
-            if r["skill_id"] in self._key_of:
-                p0[self._key_of[r["skill_id"]]] = r["p_domina"]
-                r0[self._key_of[r["skill_id"]]] = r["elo_aluno"]
+        p0, dev = {}, {}
+        g_row = c.execute("SELECT valor FROM student_global WHERE chave='elo_geral'").fetchone()
+        g = g_row["valor"] if g_row else self.thr.elo.rating_inicial
+        legacy = []
+        for r in c.execute("SELECT skill_id, p_domina, elo_aluno, desvio_elo FROM student_skill"):
+            if r["skill_id"] not in self._key_of:
+                continue
+            key = self._key_of[r["skill_id"]]
+            p0[key] = r["p_domina"]
+            if r["desvio_elo"] is not None:
+                dev[key] = r["desvio_elo"]
+            else:                                  # estado antigo: só havia o rating por habilidade
+                dev[key] = r["elo_aluno"] - g
+                legacy.append((dev[key], r["skill_id"]))
+        if legacy or (g_row is None and p0):       # migra uma vez, para o geral não deslocar os desvios depois
+            c.executemany("UPDATE student_skill SET desvio_elo=? WHERE skill_id=?", legacy)
+            c.execute("INSERT OR IGNORE INTO student_global (chave, valor) VALUES ('elo_geral', ?)", (g,))
+            c.commit()
         seen = {r[0] for r in c.execute("SELECT DISTINCT item_id FROM attempts")}
-        self.tutor = AdaptiveTutor(self.thr, items, prereqs, initial_p=p0, initial_rating=r0, seen=seen)
+        self.tutor = AdaptiveTutor(self.thr, items, prereqs, initial_p=p0, seen=seen,
+                                   initial_general=g, initial_deviation=dev)
 
     # --------------------------------------------------------- revisões
     def _review_state(self, item_id: int) -> ReviewState | None:
@@ -176,10 +190,13 @@ class StudySession:
             (item_id, sid, marked, int(correct), context or ("revisao" if in_review else "sessao"), time_s,
              datetime.combine(self.today, datetime.now().time()).isoformat(timespec="seconds")))
         c.execute(
-            "INSERT INTO student_skill (skill_id, p_domina, elo_aluno, ultima_pratica) VALUES (?,?,?,?)"
-            " ON CONFLICT(skill_id) DO UPDATE SET p_domina=excluded.p_domina,"
-            " elo_aluno=excluded.elo_aluno, ultima_pratica=excluded.ultima_pratica",
-            (sid, self.tutor.p(skill), self.tutor.student_rating(skill), self.today.isoformat()))
+            "INSERT INTO student_skill (skill_id, p_domina, elo_aluno, ultima_pratica, desvio_elo) VALUES (?,?,?,?,?)"
+            " ON CONFLICT(skill_id) DO UPDATE SET p_domina=excluded.p_domina, elo_aluno=excluded.elo_aluno,"
+            " ultima_pratica=excluded.ultima_pratica, desvio_elo=excluded.desvio_elo",
+            (sid, self.tutor.p(skill), self.tutor.student_rating(skill), self.today.isoformat(),
+             self.tutor.skill_deviation(skill)))
+        c.execute("INSERT INTO student_global (chave, valor) VALUES ('elo_geral', ?)"
+                  " ON CONFLICT(chave) DO UPDATE SET valor=excluded.valor", (self.tutor.general_rating(),))
         c.execute("UPDATE items SET elo_dificuldade=? WHERE id=?",
                   (self.tutor.item_rating(item_id), item_id))
         if not correct or in_review is not None:

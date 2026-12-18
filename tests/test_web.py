@@ -254,3 +254,99 @@ def test_feedback_exposes_generated_explanations_with_label(data_dir):
     fb = c.post("/api/responder", json={"item_id": item, "marcada": wrong}).json()
     assert "não revisada" in fb["explicacoes"]["correta"]["rotulo"]
     assert fb["explicacoes"]["marcada"]["alternativa"] == wrong
+
+
+# ---------------------------------------------------------------- redação
+ESSAY = ("A desigualdade no acesso a documentos básicos revela falhas históricas na atuação estatal brasileira. "
+         "Portanto, medidas coordenadas entre governo e sociedade civil precisam ser implementadas com urgência.\n") * 6
+
+
+class _Reader:
+    nome, modelo, tipo = "falso", "m1", "local"
+
+    def __init__(self):
+        import json as _j
+        comp = {str(n): {"nota": 120, "justificativa": "j", "trechos_com_desvios": [], "pontos_fortes": "p", "dicas": "d"}
+                for n in range(1, 6)}
+        self.raw = _j.dumps({"competencias": comp})
+
+    def generate(self, prompt, **kw):
+        return self.raw
+
+
+def essay_client(data_dir, demo=False, factory=None):
+    app = create_app(db_path=data_dir / "db" / "tutor.db", config_path=CONFIG, data_dir=data_dir, demo=demo,
+                     today=TODAY, essay_provider_factory=factory)
+    return TestClient(app)
+
+
+def test_essay_criteria_and_layer_one(data_dir):
+    c = essay_client(data_dir)
+    crit = c.get("/api/redacao/criterios").json()
+    assert len(crit["competencias"]) == 5 and "citada a fonte" in crit["fonte"]["license"]
+    r = c.post("/api/redacao/analisar", json={"texto": ESSAY}).json()
+    assert r["linhas_total"] > 7 and r["alertas"] == []
+    short = c.post("/api/redacao/analisar", json={"texto": "Curto."}).json()
+    assert any("até 7 linhas" in a for a in short["alertas"])
+    assert c.post("/api/redacao/analisar", json={"texto": "  "}).status_code == 400
+    assert c.post("/api/redacao/analisar", json={"texto": "x" * 21000}).status_code == 400
+
+
+def test_self_assessment_is_saved_locally_but_not_in_demo(data_dir):
+    niveis = {"1": 160, "2": 120, "3": 120, "4": 160, "5": 80}
+    c = essay_client(data_dir)
+    r = c.post("/api/redacao/autoavaliar", json={"texto": ESSAY, "niveis": niveis}).json()
+    assert r["total"] == 640 and r["salvo"] is True
+    assert db.connect(str(data_dir / "db" / "tutor.db")).execute("SELECT COUNT(*) FROM essays").fetchone()[0] == 1
+    assert c.post("/api/redacao/autoavaliar", json={"texto": ESSAY, "niveis": {**niveis, "1": 100}}).status_code == 400
+    before = (data_dir / "db" / "tutor.db").read_bytes()
+    d = essay_client(data_dir, demo=True)
+    assert d.post("/api/redacao/autoavaliar", json={"texto": ESSAY, "niveis": niveis}).json()["salvo"] is False
+    assert (data_dir / "db" / "tutor.db").read_bytes() == before
+
+
+def test_ai_is_off_by_default_and_in_demo_and_needs_a_provider(data_dir, monkeypatch):
+    monkeypatch.delenv("TUTOR_ESSAY_PROVIDER", raising=False)
+    c = essay_client(data_dir)
+    assert c.get("/api/redacao/ia/estado").json()["disponivel"] is False
+    assert c.post("/api/redacao/ia", json={"texto": ESSAY}).status_code == 503
+    d = essay_client(data_dir, demo=True, factory=_Reader)
+    assert d.get("/api/redacao/ia/estado").json()["disponivel"] is False
+    assert d.post("/api/redacao/ia", json={"texto": ESSAY}).status_code == 403
+
+
+def test_ai_feedback_without_validation_has_no_grade_and_with_validation_has(data_dir):
+    c = essay_client(data_dir, factory=_Reader)
+    st_ = c.get("/api/redacao/ia/estado").json()
+    assert st_["disponivel"] and st_["validado"] is False and "não é a nota do Inep" in st_["aviso"]
+    r = c.post("/api/redacao/ia", json={"texto": ESSAY}).json()
+    assert r["nota"] is None and r["feedback"]["1"]["dicas"] == ["d", "d"] and "analise" in r
+    conn = db.connect(str(data_dir / "db" / "tutor.db"))
+    conn.execute("INSERT INTO providers (nome, tipo, modelo, validado_redacao) VALUES ('falso','local','m1',1)")
+    conn.commit(); conn.close()
+    r2 = c.post("/api/redacao/ia", json={"texto": ESSAY}).json()
+    assert r2["nota"]["total"] == 600.0 and r2["aviso"].startswith("Nota estimada por IA")
+
+
+def test_ai_over_an_api_requires_consent(data_dir):
+    from tutor.providers import ProviderConfig, build_provider
+    sent = []
+    import json as _j
+    comp = {str(n): {"nota": 120, "justificativa": "j", "trechos_com_desvios": [], "pontos_fortes": "p", "dicas": "d"} for n in range(1, 6)}
+
+    def factory():
+        cfg = ProviderConfig("api1", "api", "openai", "https://x.test", "m", "K")
+        return build_provider(cfg, env={"K": "s"}, enabled=True,
+                              transport=lambda u, h, b, t: sent.append(b) or {"choices": [{"message": {"content": _j.dumps({"competencias": comp})}}]})
+
+    c = essay_client(data_dir, factory=factory)
+    assert c.get("/api/redacao/ia/estado").json()["envia_texto_para_fora"] is True
+    assert c.post("/api/redacao/ia", json={"texto": ESSAY}).status_code == 403 and sent == []
+    assert c.post("/api/redacao/ia", json={"texto": ESSAY, "consentimento": True}).status_code == 200 and len(sent) == 2
+
+
+def test_malformed_model_answer_is_a_clear_error(data_dir):
+    class Bad(_Reader):
+        def generate(self, prompt, **kw):
+            return "não sei"
+    assert essay_client(data_dir, factory=Bad).post("/api/redacao/ia", json={"texto": ESSAY}).status_code == 422

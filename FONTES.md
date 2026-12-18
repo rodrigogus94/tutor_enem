@@ -59,6 +59,22 @@ Nenhum nome de modelo está no código: `config/provedores.yaml` vem com `modelo
 ### Vídeos e fontes didáticas (A3, parcial)
 Busca em 17/12/2026: **nenhuma licença publicada** foi encontrada para os vídeos da UNIVESP e da TV Escola no YouTube; o texto do ProEdu/MEC cita CC BY-SA como padrão para os materiais dele, não para a TV Escola. Candidato anotado (não carregado): "Matemática Básica - Porcentagem - Parte 1", canal UNIVESP, https://www.youtube.com/watch?v=aM0WcERZZ44 (título e canal confirmados pelo oEmbed do YouTube; duração, licença e assunto **não** confirmados).
 
+### Redação (documentos do Inep, baixados em 17/12/2026 para `data/raw/redacao/`, fora do Git)
+| Arquivo | Origem | sha256 |
+|---|---|---|
+| Cartilha do Participante: A Redação do Enem 2022 (**lida**; usada) | https://download.inep.gov.br/download/enem/cartilha_do_participante_enem_2022.pdf | `b57677e13ef4ec28b03a147de0b24f33b63873cc13fc2795c71507a654a1588b` |
+| Manual da Competência 1 (78 pp.) | https://download.inep.gov.br/educacao_basica/enem/downloads/2020/Competencia_1.pdf | `3e7f30eae71bab5fa8b3716d51c7b6b94d5855b8eb4bf072367766d1943bea5b` |
+| Manual da Competência 2 | idem, `Competencia_2.pdf` | `62b9d4f3b766455d04c4f2032703c7094bf63a1f2ff99222429635e920c90e5c` |
+| Manual da Competência 3 | idem, `Competencia_3.pdf` | `d8af8f30f1141aee5b3b9fc380bad2b953993a74992575df2776749dad2399c6` |
+| Manual da Competência 4 | idem, `Competencia_4.pdf` | `83281f7ebab10f7f00c1f5cbaf9d14ff7b47e8c208b1597b81befe443c5bba55` |
+| Manual da Competência 5 | idem, `Competencia_5.pdf` | `362b401f8628716c38bf0d282b926441a1968da03df1ec4cb512750f5b54742e` |
+| Situações de nota zero (125 pp.) | idem, `Situacoes_nota_zero.pdf` | `b3de1934c2182f34e9a8a625663ee27065c89ea936b6e5cfc9abdd94d063e2b0` |
+
+- **Licença da Cartilha [lido]:** "É permitida a reprodução total ou parcial desta publicação, desde que citada a fonte." (ficha técnica, p. 4 do PDF). Por isso `config/redacao_criterios.yaml` reproduz, sem alteração, os níveis das cinco competências (p. 13 a 25 do PDF) e vai para o repositório.
+- **Regras usadas, conferidas no texto da Cartilha:** nota de 0 a 200 por competência, total 1.000, média dos dois avaliadores; discrepância = diferença de mais de 100 pontos no total ou mais de 80 em uma competência (terceiro avaliador); nota zero para texto de até 7 linhas manuscritas e para cópia sem pelo menos 8 linhas de produção própria; linhas com cópia, inteiras ou em parte, não contam. A Cartilha **não** diz quantas linhas a folha tem: o app não afirma um máximo.
+- **Manuais das competências e "situações de nota zero": baixados, NÃO lidos e NÃO usados.** A licença deles não foi verificada (não achei a frase de reprodução nas primeiras páginas). O prompt previa usá-los como base das leituras por IA; hoje a IA recebe só os níveis da Cartilha.
+- **Redações comentadas da Cartilha:** são todas **nota 1.000** (amostra do Enem 2021) e trazem o nome dos participantes. Não foram copiadas para o repositório. Servem só como teto; para validar um provedor é preciso também redações com notas oficiais mais baixas, que ainda não tenho (P22).
+
 ### Páginas oficiais consultadas
 | Página | URL | Situação |
 |---|---|---|

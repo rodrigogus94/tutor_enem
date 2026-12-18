@@ -1,0 +1,146 @@
+{
+  "fontes": {
+    "fontes": 19,
+    "fontes_invalidas": 0,
+    "skills": {
+      "total": 30,
+      "com_fonte": 30
+    },
+    "items": {
+      "total": 265,
+      "com_fonte": 265
+    },
+    "explanations": {
+      "total": 0,
+      "com_fonte": 0
+    },
+    "alt_explanations": {
+      "total": 0,
+      "com_fonte": 0
+    },
+    "videos": {
+      "total": 0,
+      "com_fonte": 0
+    },
+    "questoes_com_licenca_a_confirmar": 265
+  },
+  "agenda": {
+    "dias_simulados": 7,
+    "questoes_por_dia": 20,
+    "resultados": [
+      {
+        "com_teto": {
+          "taxa_acerto_do_aluno": 0.35,
+          "revisoes_feitas": 39,
+          "questoes_novas": 101,
+          "parcela_revisao": 0.279,
+          "habilidades_praticadas": 30,
+          "revisoes_vencidas_ao_fim": 65,
+          "plano_revisoes_vencidas_no_horizonte": 65,
+          "plano_revisoes_com_entrada": 65,
+          "plano_revisoes_adiadas": 0,
+          "habilidades_sem_questao_nova_restante": 4,
+          "correlacao_lacuna_x_tempo_pratica": -0.159,
+          "correlacao_lacuna_x_tempo_total": 0.438
+        },
+        "sem_teto": {
+          "taxa_acerto_do_aluno": 0.35,
+          "revisoes_feitas": 100,
+          "questoes_novas": 40,
+          "parcela_revisao": 0.714,
+          "habilidades_praticadas": 20,
+          "revisoes_vencidas_ao_fim": 16,
+          "plano_revisoes_vencidas_no_horizonte": 23,
+          "plano_revisoes_com_entrada": 23,
+          "plano_revisoes_adiadas": 0,
+          "habilidades_sem_questao_nova_restante": 0,
+          "correlacao_lacuna_x_tempo_pratica": -0.167,
+          "correlacao_lacuna_x_tempo_total": 0.206
+        }
+      },
+      {
+        "com_teto": {
+          "taxa_acerto_do_aluno": 0.55,
+          "revisoes_feitas": 36,
+          "questoes_novas": 104,
+          "parcela_revisao": 0.257,
+          "habilidades_praticadas": 30,
+          "revisoes_vencidas_ao_fim": 40,
+          "plano_revisoes_vencidas_no_horizonte": 44,
+          "plano_revisoes_com_entrada": 44,
+          "plano_revisoes_adiadas": 0,
+          "habilidades_sem_questao_nova_restante": 3,
+          "correlacao_lacuna_x_tempo_pratica": 0.249,
+          "correlacao_lacuna_x_tempo_total": 0.338
+        },
+        "sem_teto": {
+          "taxa_acerto_do_aluno": 0.55,
+          "revisoes_feitas": 80,
+          "questoes_novas": 60,
+          "parcela_revisao": 0.571,
+          "habilidades_praticadas": 30,
+          "revisoes_vencidas_ao_fim": 9,
+          "plano_revisoes_vencidas_no_horizonte": 27,
+          "plano_revisoes_com_entrada": 27,
+          "plano_revisoes_adiadas": 0,
+          "habilidades_sem_questao_nova_restante": 0,
+          "correlacao_lacuna_x_tempo_pratica": 0.424,
+          "correlacao_lacuna_x_tempo_total": 0.467
+        }
+      },
+      {
+        "com_teto": {
+          "taxa_acerto_do_aluno": 0.75,
+          "revisoes_feitas": 35,
+          "questoes_novas": 105,
+          "parcela_revisao": 0.25,
+          "habilidades_praticadas": 30,
+          "revisoes_vencidas_ao_fim": 11,
+          "plano_revisoes_vencidas_no_horizonte": 24,
+          "plano_revisoes_com_entrada": 24,
+          "plano_revisoes_adiadas": 0,
+          "habilidades_sem_questao_nova_restante": 3,
+          "correlacao_lacuna_x_tempo_pratica": 0.154,
+          "correlacao_lacuna_x_tempo_total": 0.392
+        },
+        "sem_teto": {
+          "taxa_acerto_do_aluno": 0.75,
+          "revisoes_feitas": 42,
+          "questoes_novas": 98,
+          "parcela_revisao": 0.3,
+          "habilidades_praticadas": 30,
+          "revisoes_vencidas_ao_fim": 7,
+          "plano_revisoes_vencidas_no_horizonte": 23,
+          "plano_revisoes_com_entrada": 23,
+          "plano_revisoes_adiadas": 0,
+          "habilidades_sem_questao_nova_restante": 3,
+          "correlacao_lacuna_x_tempo_pratica": 0.183,
+          "correlacao_lacuna_x_tempo_total": 0.236
+        }
+      }
+    ]
+  },
+  "provao_montado": {
+    "provoes_testados": 30,
+    "distancia_media": 0.1019,
+    "distancia_maxima": 0.1019,
+    "dispersao_dificuldade_relativa_media": 0.954
+  },
+  "busca": {
+    "perguntas_com_base": 18,
+    "respondidas": 14,
+    "perguntas_sem_base": 15,
+    "recusadas": 13,
+    "respostas_com_fonte_e_trecho": "43/43",
+    "nao_respondidas_com_base": [
+      "volume de sólidos",
+      "razão e proporção",
+      "escala em mapas",
+      "equação do segundo grau"
+    ],
+    "respondidas_sem_base": [
+      "resultado da copa do mundo de 2014",
+      "como funciona o sistema solar"
+    ]
+  }
+}

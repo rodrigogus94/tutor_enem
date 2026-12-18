@@ -57,6 +57,7 @@
     <button role="tab" data-tab="estudar" aria-selected="true">Estudar</button>
     <button role="tab" data-tab="plano" aria-selected="false">Plano</button>
     <button role="tab" data-tab="provao" aria-selected="false">Provão</button>
+    <button role="tab" data-tab="redacao" aria-selected="false">Redação</button>
     <button role="tab" data-tab="buscar" aria-selected="false">Buscar</button>
     <button role="tab" data-tab="dominio" aria-selected="false">Domínio</button>
   </nav>
@@ -68,6 +69,7 @@
   </section>
   <section id="plano" class="hidden"></section>
   <section id="provao" class="hidden"></section>
+  <section id="redacao" class="hidden"></section>
   <section id="buscar" class="hidden"></section>
   <section id="dominio" class="hidden"></section>
 </main>
@@ -100,9 +102,9 @@ addEventListener("offline", () => { netStatus(); if (current) render(current); }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => tab(b.dataset.tab)));
 function tab(name) {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
-  for (const id of ["estudar", "plano", "provao", "buscar", "dominio"]) $("#" + id).classList.toggle("hidden", id !== name);
+  for (const id of ["estudar", "plano", "provao", "redacao", "buscar", "dominio"]) $("#" + id).classList.toggle("hidden", id !== name);
   if (name === "plano") loadPlan(); if (name === "dominio") loadMastery(); if (name === "estudar") loadSummary();
-  if (name === "provao") loadExam(); if (name === "buscar") renderSearch();
+  if (name === "provao") loadExam(); if (name === "buscar") renderSearch(); if (name === "redacao") renderEssay();
 }
 
 function sourceBox(f) {
@@ -206,6 +208,75 @@ async function loadPlan() {
     el("p", {class: "meta"}, "O plano se recalcula a partir do seu desempenho. Habilidades mais fracas recebem mais questões; revisões têm teto diário para não engolir o conteúdo novo."),
     p.adiadas ? el("p", {class: "result bad"}, `${p.adiadas} revisões vencidas passaram do teto e entram nos próximos planos.`) : null,
     el("p", {}, el("button", {class: "btn sec", onclick: async () => { await api("/api/replanejar", {amanha: false}); loadPlan(); }}, "Gravar e recalcular o plano")), ...rows);
+}
+
+// ------------------------------------------------------------------ redação
+async function renderEssay() {
+  if ($("#r-texto")) { refreshAI(); return; }
+  const crit = await api("/api/redacao/criterios");
+  const area = (id, label, rows) => el("label", {for: id, style: "display:block;font-weight:600;margin-top:.6rem"}, label,
+    el("textarea", {id, rows, style: "display:block;width:100%;padding:.6rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"}));
+  const layer1 = el("div", {id: "r-analise", "aria-live": "polite"});
+  const analyze = async () => {
+    try {
+      const r = await api("/api/redacao/analisar", {texto: $("#r-texto").value, motivadores: $("#r-mot").value});
+      layer1.replaceChildren(el("p", {}, `Linhas estimadas: ${r.linhas_total} · com cópia: ${r.linhas_com_copia} · próprias: ${r.linhas_proprias} · palavras copiadas: ${r.palavras_copiadas} de ${r.palavras}`),
+        ...r.alertas.map(a => el("p", {class: "result bad"}, a)),
+        r.trechos_copiados.length ? el("div", {}, el("strong", {}, "Trechos copiados:"), ...r.trechos_copiados.map(t => el("p", {class: "meta"}, "“" + t + "”"))) : null,
+        el("p", {class: "meta"}, r.aviso));
+    } catch (e) { layer1.replaceChildren(el("p", {class: "result bad"}, e.message)); }
+  };
+  const fields = crit.competencias.map(c => el("fieldset", {style: "border:1px solid var(--line);border-radius:8px;margin:.6rem 0"},
+    el("legend", {}, `Competência ${c.numero}: ${c.titulo}`),
+    ...c.niveis.map(n => el("label", {style: "display:block;padding:.2rem 0"}, el("input", {type: "radio", name: "c" + c.numero, value: n.pontos}), ` ${n.pontos} pontos: ${n.texto}`))));
+  const selfOut = el("div", {"aria-live": "polite"});
+  const selfAssess = async () => {
+    const niveis = {};
+    for (const c of crit.competencias) { const v = document.querySelector(`input[name=c${c.numero}]:checked`); if (v) niveis[c.numero] = +v.value; }
+    try {
+      const r = await api("/api/redacao/autoavaliar", {texto: $("#r-texto").value, motivadores: $("#r-mot").value, niveis});
+      selfOut.replaceChildren(el("p", {class: "result ok"}, `Sua autoavaliação: ${r.total} de 1000 pontos.`), el("p", {class: "meta"}, "É a sua leitura dos critérios oficiais, não a nota do Inep. A banca tira a média de dois avaliadores."));
+    } catch (e) { selfOut.replaceChildren(el("p", {class: "result bad"}, e.message.includes("cinco") ? "Marque o nível das cinco competências." : e.message)); }
+  };
+  const aiBox = el("div", {id: "r-ia"});
+  $("#redacao").replaceChildren(
+    el("div", {class: "card"}, el("h2", {}, "Redação"),
+      el("p", {class: "meta"}, `Critérios: ${crit.fonte.document}. ${crit.fonte.license}.`),
+      area("r-texto", "Seu texto", 14),
+      el("details", {}, el("summary", {}, "Textos motivadores (opcional: cole para detectar cópia)"), area("r-mot", "Textos motivadores da proposta", 6)),
+      el("p", {}, el("button", {class: "btn", onclick: analyze}, "Analisar linhas e cópia")), layer1,
+      el("p", {class: "meta"}, "O texto fica só no seu computador (no modo demonstração nada é salvo).")),
+    el("div", {class: "card"}, el("h3", {}, "Autoavaliação com os critérios oficiais"), ...fields,
+      el("p", {}, el("button", {class: "btn", onclick: selfAssess}, "Calcular minha nota")), selfOut),
+    el("div", {class: "card"}, el("h3", {}, "Correção por IA (opcional)"),
+      el("p", {class: "result bad"}, "Nota estimada por IA, não é a nota do Inep; leve a redação a um professor."), aiBox));
+  refreshAI();
+}
+
+async function refreshAI() {
+  const box = $("#r-ia"); if (!box) return;
+  const st = await api("/api/redacao/ia/estado");
+  if (!st.disponivel) { box.replaceChildren(el("p", {class: "meta"}, st.motivo)); return; }
+  const consent = el("input", {type: "checkbox", id: "r-consent"});
+  const out = el("div", {"aria-live": "polite"});
+  const run = async () => {
+    out.replaceChildren(el("p", {}, "Duas leituras independentes em andamento…"));
+    try {
+      const r = await api("/api/redacao/ia", {texto: $("#r-texto").value, motivadores: $("#r-mot").value, consentimento: consent.checked});
+      const n = r.nota;
+      out.replaceChildren(el("p", {class: "result bad"}, r.aviso),
+        n ? el("div", {}, el("p", {}, el("strong", {class: "timer"}, `${Math.round(n.total)} de 1000`), n.faixa ? ` (faixa ${n.faixa[0]} a ${n.faixa[1]}, confiança baixa)` : ` (leituras: ${n.totais_das_leituras.join(" e ")})`),
+          n.aviso_divergencia ? el("p", {class: "result bad"}, n.aviso_divergencia) : null,
+          el("p", {class: "meta"}, Object.entries(n.competencias).map(([k, v]) => `C${k}: ${v}`).join(" · "))) : el("p", {class: "result bad"}, r.aviso_validacao),
+        ...Object.entries(r.feedback).map(([k, f]) => el("div", {class: "card"}, el("strong", {}, `Competência ${k}`),
+          el("p", {}, f.justificativa[0]), f.pontos_fortes[0] ? el("p", {}, "Bem feito: " + f.pontos_fortes[0]) : null,
+          ...[...new Set(f.trechos_com_desvios.flat())].map(t => el("p", {class: "meta"}, "Possível desvio: “" + t + "”")), f.dicas[0] ? el("p", {}, "Dica: " + f.dicas[0]) : null)));
+    } catch (e) { out.replaceChildren(el("p", {class: "result bad"}, e.message)); }
+  };
+  box.replaceChildren(
+    el("p", {class: "meta"}, `Provedor: ${st.provedor} (${st.tipo === "api" ? "API externa" : "local"}) · ${st.validado ? "validado para nota" : "NÃO validado: só feedback, sem nota"}.`),
+    st.envia_texto_para_fora ? el("label", {style: "display:block;margin:.4rem 0"}, consent, " Concordo em enviar o texto desta redação ao provedor acima (ele sai do meu computador).") : null,
+    el("p", {}, el("button", {class: "btn", onclick: run}, "Pedir a leitura por IA")), out);
 }
 
 // ------------------------------------------------------------------ busca

@@ -6,6 +6,7 @@ copiado para a memória, recebe um perfil de exemplo e nada é gravado em disco.
 """
 from __future__ import annotations
 
+import os
 import sqlite3
 import threading
 from datetime import date, datetime, timedelta
@@ -20,8 +21,10 @@ from tutor import db
 from tutor.agenda import build_plan, replan
 from tutor.config import load_thresholds
 from tutor import exam as exam_mod
+from tutor import essay as essay_mod
 from tutor import search as search_mod
 from tutor.demo import seed_demo_profile
+from tutor.providers import ConsentRequired, ProviderError, build_provider, load_provider_configs
 from tutor.session import StudySession
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -41,6 +44,19 @@ class Replan(BaseModel):
 class StartExam(BaseModel):
     modo: str
     ano: int | None = None
+
+
+class EssayIn(BaseModel):
+    texto: str
+    motivadores: str = ""
+
+
+class EssaySelf(EssayIn):
+    niveis: dict[str, int]
+
+
+class EssayAI(EssayIn):
+    consentimento: bool = False
 
 
 class Mark(BaseModel):
@@ -85,11 +101,23 @@ class _State:
 
 def create_app(db_path: str | Path | None = None, config_path: str | Path | None = None,
                data_dir: str | Path | None = None, demo: bool = False,
-               today: date | None = None) -> FastAPI:
+               today: date | None = None, essay_provider_factory=None) -> FastAPI:
     data = Path(data_dir) if data_dir else ROOT / "data"
     st = _State(Path(db_path) if db_path else data / "db" / "tutor.db",
                 Path(config_path) if config_path else ROOT / "config" / "limiares.yaml", demo, today)
     app = FastAPI(title="Tutor Enem", docs_url=None, redoc_url=None)
+    criteria = essay_mod.load_criteria(ROOT / "config" / "redacao_criterios.yaml")
+
+    def default_factory():
+        name = os.environ.get("TUTOR_ESSAY_PROVIDER", "")
+        if not name:
+            raise ProviderError("nenhum provedor escolhido: defina TUTOR_ESSAY_PROVIDER (ver README)")
+        cfgs = load_provider_configs(ROOT / "config" / "provedores.yaml")
+        if name not in cfgs:
+            raise ProviderError(f"provedor desconhecido: {name}")
+        return build_provider(cfgs[name])
+
+    make_provider = essay_provider_factory or default_factory
     images = data / "images"
     if images.is_dir():
         app.mount("/imagens", StaticFiles(directory=str(images)), name="imagens")
@@ -195,6 +223,75 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
     def buscar(q: str = ""):
         with st.lock:
             return search_mod.search(st.conn, q[:300])
+
+    # ---------------------------------------------------------------- redação
+    def essay_guard(texto: str) -> None:
+        if len(texto) > 20000:
+            raise HTTPException(400, "texto longo demais (limite de 20.000 caracteres)")
+
+    @app.get("/api/redacao/criterios")
+    def redacao_criterios():
+        return essay_mod.criteria_view(criteria)
+
+    @app.post("/api/redacao/analisar")
+    def redacao_analisar(e: EssayIn):
+        essay_guard(e.texto + e.motivadores)
+        try:
+            return essay_mod.analyze(e.texto, e.motivadores, st.thr.redacao)
+        except essay_mod.EssayError as ex:
+            raise HTTPException(400, str(ex)) from ex
+
+    @app.post("/api/redacao/autoavaliar")
+    def redacao_autoavaliar(e: EssaySelf):
+        essay_guard(e.texto + e.motivadores)
+        try:
+            result = essay_mod.self_assess(e.niveis)
+            analysis = essay_mod.analyze(e.texto, e.motivadores, st.thr.redacao) if e.texto.strip() else None
+        except essay_mod.EssayError as ex:
+            raise HTTPException(400, str(ex)) from ex
+        if not st.demo and e.texto.strip():          # no modo demonstração nada é gravado
+            with st.lock:
+                essay_mod.save_essay(st.conn, e.texto, st.now(), lines=analysis["linhas_total"],
+                                     copy_detected=analysis["linhas_com_copia"] > 0, self_assessment=result)
+        return {**result, "salvo": bool(not st.demo and e.texto.strip())}
+
+    @app.get("/api/redacao/ia/estado")
+    def redacao_ia_estado():
+        if st.demo:
+            return {"disponivel": False, "motivo": "A correção por IA fica desligada no modo demonstração."}
+        try:
+            prov = make_provider()
+        except ProviderError as ex:
+            return {"disponivel": False, "motivo": str(ex)}
+        with st.lock:
+            validated = essay_mod.provider_validated(st.conn, prov.nome)
+        return {"disponivel": True, "provedor": f"{prov.nome}:{prov.modelo}", "tipo": prov.tipo, "validado": validated,
+                "envia_texto_para_fora": prov.tipo == "api", "aviso": essay_mod.WARNING}
+
+    @app.post("/api/redacao/ia")
+    def redacao_ia(e: EssayAI):
+        if st.demo:
+            raise HTTPException(403, "a correção por IA fica desligada no modo demonstração")
+        essay_guard(e.texto + e.motivadores)
+        try:
+            prov = make_provider()
+        except ProviderError as ex:
+            raise HTTPException(503, str(ex)) from ex
+        try:
+            with st.lock:
+                out = essay_mod.ai_review(st.conn, prov, criteria, e.texto, e.motivadores, st.thr.redacao,
+                                          consent=e.consentimento)
+                analysis = essay_mod.analyze(e.texto, e.motivadores, st.thr.redacao)
+                essay_mod.save_essay(st.conn, e.texto, st.now(), lines=analysis["linhas_total"],
+                                     copy_detected=analysis["linhas_com_copia"] > 0, ai=out)
+        except ConsentRequired as ex:
+            raise HTTPException(403, str(ex)) from ex
+        except essay_mod.EssayError as ex:
+            raise HTTPException(422, f"a resposta do modelo não pôde ser usada: {ex}") from ex
+        except ProviderError as ex:
+            raise HTTPException(502, str(ex)) from ex
+        out["analise"] = analysis
+        return out
 
     # ----------------------------------------------------------------- provão
     def exam_view_public(exam_id: int) -> dict:

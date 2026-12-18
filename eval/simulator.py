@@ -32,7 +32,8 @@ def default_thresholds() -> Thresholds:
     do prompt (0,85). Assim os resultados da avaliação continuam reproduzíveis depois da
     decisão D14 (adotar 0,80): o limiar adotado entra como variante nas comparações."""
     cfg = load_thresholds(ROOT / "config" / "limiares.yaml")
-    return replace(cfg, politica=replace(cfg.politica, limiar_dominio=PROMPT_MASTERY_THRESHOLD))
+    return replace(cfg, politica=replace(cfg.politica, limiar_dominio=PROMPT_MASTERY_THRESHOLD),
+                   elo=replace(cfg.elo, peso_habilidade_geral=0.0, encolhimento_habilidade=0.0))   # habilidades independentes (D22)
 
 
 # ---------- verdade do aluno simulado ----------
@@ -83,11 +84,12 @@ class AdaptivePolicy:
 
     name = "adaptativo"
     elo_gate = True
+    use_bkt = True
 
     def __init__(self, bank: list[dict], thr: Thresholds, seed: int) -> None:
         self.thr = thr
         items = {b["id"]: (SKILL, elo.item_rating_from_irt_b(b["b_known"])) for b in bank}
-        self.tutor = AdaptiveTutor(thr, items, elo_gate=self.elo_gate)
+        self.tutor = AdaptiveTutor(thr, items, elo_gate=self.elo_gate, use_bkt=self.use_bkt)
 
     def choose(self) -> int | None:
         return self.tutor.next_item(SKILL)
@@ -116,6 +118,13 @@ class BktOnlyPolicy(AdaptivePolicy):
 
     name = "adaptativo_so_bkt"
     elo_gate = False
+
+
+class EloOnlyPolicy(AdaptivePolicy):
+    """Ablation: o mesmo motor sem o BKT (domínio = só a P(acerto) do Elo no item típico)."""
+
+    name = "adaptativo_so_elo"
+    use_bkt = False
 
 
 class LevelRulePolicy:
@@ -284,7 +293,7 @@ def run_comparison(n_students: int = 300, horizon: int = 60, seed: int = 2026,
     systems = [("adaptativo", AdaptivePolicy, base)]
     systems += [(lab, AdaptivePolicy, thr) for lab, thr in (adaptive_variants or {}).items()]
     if include_ablation:
-        systems += [("adaptativo_so_bkt", BktOnlyPolicy, base)]
+        systems += [("adaptativo_so_bkt", BktOnlyPolicy, base), ("adaptativo_so_elo", EloOnlyPolicy, base)]
     systems += [("regra_por_nivel", LevelRulePolicy, base)]
     if only is not None:
         systems = [s for s in systems if s[0] in only]

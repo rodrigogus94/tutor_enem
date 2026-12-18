@@ -19,7 +19,7 @@ LETTERS = "ABCDE"
 def seed_demo_profile(conn: sqlite3.Connection, thr: Thresholds, today: date,
                       days: int = 4, hit_rate: float = 0.45, seed: int = 2026) -> int:
     """Responde `days` dias de sessão (terminando na véspera de `today`). Devolve o nº de respostas."""
-    for table in ("attempts", "student_skill", "review_queue", "study_plan"):
+    for table in ("attempts", "student_skill", "student_global", "review_queue", "study_plan"):
         conn.execute(f"DELETE FROM {table}")
     conn.execute("UPDATE items SET elo_dificuldade = NULL")
     conn.commit()

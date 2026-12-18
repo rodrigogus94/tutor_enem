@@ -219,7 +219,7 @@ def test_session_is_deterministic(conn, thr):
         return out
 
     first = run(conn)
-    conn.execute("DELETE FROM attempts"); conn.execute("DELETE FROM student_skill")
+    conn.execute("DELETE FROM attempts"); conn.execute("DELETE FROM student_skill"); conn.execute("DELETE FROM student_global")
     conn.execute("DELETE FROM review_queue"); conn.execute("UPDATE items SET elo_dificuldade=NULL")
     conn.commit()
     assert run(conn) == first

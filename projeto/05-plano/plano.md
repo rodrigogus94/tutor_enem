@@ -55,7 +55,7 @@ Evidência: 127 testes passando.
 - [x] T018 [H4] Explicação com fonte (texto da Matriz, citado) e catálogo de vídeos: carregador validado (`knowledge/videos.py`, `scripts/load_videos.py`), vídeos na explicação e após erro. **Catálogo vazio: depende da curadoria do Rodrigo (P14, D17)**
 - [x] T019 [H4] Interface web local (`src/tutor/web/`, `scripts/serve.py`): estudar, plano, domínio, feedback nível 1, modo demonstração (D16). 198 testes. **Falta conferência visual no navegador (P15)**
 
-## Fatia 5 (feita em 18/12/2026, com ressalvas)
+## Fatia 5 (feita em 17/12/2026, com ressalvas)
 - [x] T020 [H5] Edital 2023 lido (tempo do dia de prova) e registrado em FONTES.md (A2)
 - [x] T021 [H5] Provão (`src/tutor/exam.py`): oficial, montado, diagnóstico; cronômetro; relatório por habilidade; atualiza o motor; replaneja a agenda; sugestão por prontidão. Distância de distribuição medida: 0,10
 - [x] T022 [H5] Interface de provedores (`src/tutor/providers/`, `config/provedores.yaml`) e geração na montagem com verificação (`src/tutor/generation.py`, `scripts/generate_explanations.py`); feedback nível 4 rotulado. **Não executada com modelo real** (D19)
@@ -64,6 +64,20 @@ Evidência: 127 testes passando.
 - [x] T025 [H5] README completo
 - [ ] Cortados (P4, independentes): classificador de tags e roteador, redação, ablation de componentes
 Evidência: 252 testes passando.
+
+## Fatia 6 (17/12/2026, com ressalvas)
+- [x] T026 [H6] Avaliação do sistema no banco real (`eval/eval_system.py`): fontes, agenda com e sem teto, provão montado, busca. Resultado em `eval/results/avaliacao-sistema.md`
+- [x] T027 [H6] Ablation do que o simulador mede: só BKT, só Elo (novo), sem portão. Não medidos (e dito): revisão espaçada, pré-requisitos, explicações geradas
+- [x] T028 [H6] Relatório final (`projeto/08-relatorios/relatorio-final.md`) e roteiro da demonstração
+- [ ] T029 [H6] Demo hospedada: **bloqueada** por P3 (licença) e P5 (hospedagem)
+- [ ] T030 [H6] Vídeo: **depende da gravação sua**; roteiro pronto
+- [ ] Cortada: redação
+Evidência: 253 testes.
+
+## Extensões da Fatia 6 (17/12/2026)
+- [x] T031 Habilidade compartilhada (D22): rating = geral + desvio; peso 0,25 calibrado em `eval/multiskill.py`; persistência com migração; peso 0 reproduz o motor antigo. 12 testes
+- [x] T032 Redação (D23): critérios oficiais extraídos da Cartilha; linhas e cópia; autoavaliação; IA com duas leituras, validação de provedor e aviso fixo; aba na interface. 39 testes. **IA nunca executada com modelo real**
+Evidência: 296 testes.
 
 ## Riscos principais
 | ID | Risco | Mitigação |

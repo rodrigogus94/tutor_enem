@@ -120,8 +120,15 @@ CREATE TABLE IF NOT EXISTS videos (
 CREATE TABLE IF NOT EXISTS student_skill (
     skill_id INTEGER PRIMARY KEY REFERENCES skills(id),
     p_domina REAL NOT NULL CHECK (p_domina BETWEEN 0 AND 1),
-    elo_aluno REAL NOT NULL DEFAULT 1500,
-    ultima_pratica TEXT
+    elo_aluno REAL NOT NULL DEFAULT 1500,   -- rating efetivo (geral + desvio) na última prática
+    ultima_pratica TEXT,
+    desvio_elo REAL                          -- desvio da habilidade em relação ao rating geral
+);
+
+-- Estado do aluno que vale para todas as habilidades (ex.: 'elo_geral').
+CREATE TABLE IF NOT EXISTS student_global (
+    chave TEXT PRIMARY KEY,
+    valor REAL NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS attempts (
@@ -210,6 +217,9 @@ def init_db(conn: sqlite3.Connection) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(study_plan)")}
     if "quantidade" not in cols:
         conn.execute("ALTER TABLE study_plan ADD COLUMN quantidade INTEGER NOT NULL DEFAULT 0")
+    skill_cols = {r[1] for r in conn.execute("PRAGMA table_info(student_skill)")}
+    if "desvio_elo" not in skill_cols:
+        conn.execute("ALTER TABLE student_skill ADD COLUMN desvio_elo REAL")
     mock_cols = {r[1] for r in conn.execute("PRAGMA table_info(mock_exams)")}
     for col, typ in (("ano", "INTEGER"), ("inicio", "TEXT"), ("limite_min", "INTEGER"), ("fim", "TEXT")):
         if col not in mock_cols:

@@ -18,6 +18,7 @@ SYSTEMS = [
     ("adaptativo", "Motor (Elo + BKT, limiar 0,85 do prompt)"),
     ("adaptativo_limiar_0_80", "Motor com limiar de domínio 0,80 (calibrado)"),
     ("adaptativo_so_bkt", "Ablation: motor só com BKT (sem confirmação do Elo)"),
+    ("adaptativo_so_elo", "Ablation: motor só com Elo (sem BKT)"),
     ("regra_por_nivel", "Regra por nível (3 níveis, 3 acertos sobem, 2 erros descem)"),
 ]
 
