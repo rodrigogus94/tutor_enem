@@ -36,7 +36,7 @@ Padrão de link confirmado por HEAD para **2020 a 2025** (cadernos `CD5`, `CD6`,
 | 2024 | `ec4e704ab4017762ffb1eba84c55285a429d3d02ed0e58258c1171315cb34937` | `342edd1d18c0266812b9e379c7b9b2ebfcdd739857445bd03cf3c55951861297` | `6d8e293d1bd59f495feff9deee4aaa9b64fe82fd38a0169e4a06e81e1ade31de` |
 | 2025 | `0a59697676989b55e6f3e40636fad164c1c26868ddba37d04e4fffc101168298` | `4feea3658a94e20fa226028824b22538cb1b7e405a6a6e547d6a7131e5c97c22` | `16688912785563f418773a5c99e562f4b43a95cac79357622f05b3d47c7a35d0` |
 
-Os Leia-me e dicionários de 2020 a 2022, 2024 e 2025 foram baixados mas **não lidos** (só o de 2023 foi lido). Questões anuladas ficam fora do banco: 2020 (141), 2021 (178), 2022 (175), 2023 (177), 2025 (178); 2024 não teve anulada no gabarito.
+Os Leia-me de 2020 a 2025 foram lidos na busca de avisos de licença (nenhum traz) e os seis dicionários de dados confirmam os símbolos das respostas. Questões anuladas ficam fora do banco: 2020 (141), 2021 (178), 2022 (175), 2023 (177), 2025 (178); 2024 não teve anulada no gabarito.
 
 ### Edital do Enem 2023 [lido]
 `Edital_Enem_2023_Impresso.pdf`, extraído do ZIP dos microdados 2023 (leitura parcial, ~2 MB trafegados), sha256 `ea94b7f7d1050b6c119b98badc2c42c026f7cc72d158becd070e5f337f1d13b5`, acesso em 17/12/2026. O que foi usado (conferido no texto):
@@ -88,7 +88,7 @@ Lidos **em fluxo**, direto do ZIP remoto de cada ano (HTTP Range), por `scripts/
 | 2024 | `RESULTADOS_2024.csv` | 4.332.944 | 747.639 (prova 1408) | `bcf51a83d57bd96721770a5492ffffe8c2a9c874b5a020ef4b14e90056619665` |
 | 2025 | `RESULTADOS_2025.csv` (Deflate64) | 4.810.772 | 794.416 (prova 1472) | `6a24654770ba7d04e6af13d15bec69f94e17d0ed0a9912afe056ddff17bc5c75` |
 
-- **Símbolos [lido, Dicionário 2023]:** `A` a `E`; `*` = dupla marcação; `.` = em branco; `TP_PRESENCA_MT = 1` = presente. Verificado só no dicionário de 2023; os outros anos seguem o mesmo layout (conferido pelo cabeçalho e pelo teste de alinhamento abaixo), mas os dicionários de 2020 a 2022, 2024 e 2025 não foram lidos.
+- **Símbolos [lido nos dicionários de 2020 a 2025]:** `A` a `E`; `*` = dupla marcação; `.` = em branco; `TP_PRESENCA_MT = 1` = presente (os seis dicionários trazem o mesmo texto).
 - **Definições:** participante = presente que fez a prova importada (CO_PROVA_MT; as versões adaptadas e a reaplicação ficam de fora); taxa de acerto = acertos ÷ participantes (em branco e dupla marcação contam como erro); "em branco" no banco = em branco + dupla marcação.
 - **Conferência de alinhamento:** a importação para se o gabarito do CSV divergir do banco; e a correlação de Spearman entre a dificuldade oficial `b` e a taxa de acerto é **-0,785** nas 265 questões (`eval/results/avaliacao-sistema.md`).
 - **Licença:** como as provas, "A CONFIRMAR" (o Leia-me não traz licença); só totais agregados foram gravados, mas o dado de origem é do Inep.
@@ -108,18 +108,18 @@ Links citados pelas páginas e ainda não usados: manuais de correção da reda�
 | Material | O que diz | Fonte da informação |
 |---|---|---|
 | **Matriz de Referência** | "É permitida a reprodução total ou parcial desta publicação, desde que citada a fonte." | **[lido]** ficha técnica do PDF, p. 4 |
-| Páginas do portal (todas as lidas) | "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0) | **[resumo]**, não conferido |
-| **Provas e gabaritos (PDFs)** | Os PDFs não trazem aviso de licença que eu tenha lido. Não verifiquei o rodapé nem a ficha técnica deles | **não confirmado** |
-| **Microdados 2023** | O Leia-me (12 pp.) **não menciona licença, direitos nem redistribuição** (busca por esses termos sem resultado) | **[lido]** |
+| Páginas do portal (provas e gabaritos, Enem, microdados, dados abertos) | "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada." Link do rodapé: `https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR` | **[lido]** no HTML das 4 páginas, 17/12/2026 (antes só em resumo) |
+| **Provas e gabaritos (PDFs)** | Nenhum dos 6 cadernos de 2020 a 2025 nem dos 6 gabaritos traz aviso de direitos ou de licença. A frase do portal é sobre "este site"; **não está dito** que cobre os PDFs de `download.inep.gov.br`. As questões contêm textos e imagens de terceiros (créditos no próprio caderno) | **[lido]** (ausência de aviso); aplicação da licença aos PDFs: **desconhecida** |
+| **Microdados (Leia-me 2020 a 2025)** | Nenhum Leia-me menciona licença, direitos nem redistribuição | **[lido]** |
 
 **Ressalvas**
-- A frase CC BY-ND 3.0 precisa ser conferida por uma pessoa em uma das páginas do Inep (rodapé).
+- ~~A frase CC BY-ND 3.0 precisa ser conferida~~ **Conferida em 17/12/2026** no HTML das páginas (ver tabela acima).
 - "Sem Derivações" costuma significar: pode compartilhar **sem modificar**, com atribuição. Recortar, converter em imagem ou extrair texto de uma prova pode ser considerado adaptação. Esta nota não é parecer jurídico.
 - O `Edital_Enem_2023_Impresso.pdf` e os outros documentos técnicos dentro do ZIP não foram lidos.
 
 **Decisão provisória (DECISOES.md, D4):** o repositório público guarda **só metadados, links e scripts**. Os PDFs, as imagens das questões e o banco com os textos ficam em `data/` (ignorado pelo Git). O texto das habilidades da Matriz pode ser reproduzido (citando a fonte), porque a licença da Matriz permite.
 
-**Tarefa para o Rodrigo:** confirmar o rodapé do portal e decidir, com a pesquisa de licença combinada, o que a demo hospedada pode exibir. Cada registro de questão no banco já está marcado com "A CONFIRMAR" no campo de licença.
+**Pesquisa de licença feita em 17/12/2026:** ver `projeto/08-relatorios/pesquisa-licenca.md` (fontes, citações, riscos por uso e opções) e o rascunho de pedido ao Inep em `projeto/08-relatorios/pedido-autorizacao-inep.md`. Falta a decisão do Rodrigo (P3). Cada registro de questão no banco continua marcado com "A CONFIRMAR" no campo de licença.
 
 ## 3. O que o Leia-me e as tabelas de 2023 informam [lido]
 
@@ -134,9 +134,9 @@ TODO: verificar link e licença de cada item antes de usar. Nenhum item delas es
 
 ## 5. Pendências abertas
 
-- [ ] **Rodrigo:** conferir o rodapé de licença do portal do Inep e a ficha técnica dos PDFs de prova.
-- [ ] **Pesquisa de licença** (autorizada pelo Rodrigo): alcance da CC BY-ND 3.0 sobre provas, imagens de questões e uso em demo pública.
-- [ ] Ler os Leia-me de 2020 a 2022, 2024 e 2025 (baixados, não lidos)
+- [x] Rodapé de licença do portal conferido (CC BY-ND 3.0); ficha técnica dos PDFs de prova: não há aviso nenhum.
+- [~] **Pesquisa de licença** feita (`pesquisa-licenca.md`); falta confirmar com o Inep se a licença cobre os PDFs e recortes de questões.
+- [x] Ler os Leia-me de 2020 a 2022, 2024 e 2025 (sem aviso de licença) e conferir os dicionários.
 - [x] Ler o `Edital_Enem_2023_Impresso.pdf` (durações e regras do dia de prova, para o provão) — feito em 17/12/2026, ver seção acima.
 - [x] Taxa de acerto por questão e distribuição das alternativas (arquivo de resultados, leitura em fluxo): feito para 2020 a 2025 em 17/12/2026, ver seção abaixo.
 - [ ] Licença das redações comentadas da cartilha (validação da correção por IA).

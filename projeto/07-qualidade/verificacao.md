@@ -1,6 +1,6 @@
 # Verificação e entrega (Fase 7): Tutor adaptativo para o Enem (MVP)
 
-**Data:** 17/12/2026 · **Versão:** 1.0 (rascunho para o aceite do Rodrigo) · **Estado dos testes:** 326 passam (`python -m pytest -q`)
+**Data:** 17/12/2026 · **Versão:** 1.0 (rascunho para o aceite do Rodrigo) · **Estado dos testes:** 334 passam (`python -m pytest -q`)
 
 > **Portão da fase:** "critérios de aceite do MVP cumpridos **e demonstrados**". Resultado: **cumpridos por teste e medição; NÃO demonstrados**, porque a interface não foi aberta em navegador, o Docker não foi construído e não houve demonstração gravada. O aceite depende do Rodrigo (P15, P16, vídeo). O que falta está na seção 6.
 
@@ -41,8 +41,8 @@ Todos em **alunos simulados**: nenhum aluno real participou.
 - Agenda: teto de revisões reduz a parcela de revisão de 71% para 28%; 30/30 habilidades cobertas em 7 dias; todas as revisões do horizonte entram no plano.
 - Habilidade compartilhada: ganho modesto (D22). Provão montado: distância de distribuição 0,10. Busca: 43/43 resultados com fonte; 13/15 recusas fora do tema.
 
-## 5. Testes por área (326)
-Importação e validador: 33 + 13 + 7 + 6 + 2 + 22 = 83 · Motor e simulador: 14 + 18 + 14 + 14 + 12 = 72 · Sessão, agenda, provão: 12 + 18 + 15 = 45 · Busca, vídeos, geração, provedores: 10 + 13 + 13 + 12 = 48 · Redação: 37 · Interface web: 25 · Higiene do repositório: 10.
+## 5. Testes por área (334)
+Importação e validador: 33 + 13 + 7 + 6 + 2 + 22 = 83 · Motor e simulador: 14 + 18 + 14 + 14 + 12 = 72 · Sessão, agenda, provão: 12 + 18 + 15 = 45 · Busca, vídeos, geração, provedores: 10 + 13 + 13 + 12 = 48 · Redação: 37 · Interface web: 25 · Higiene do repositório: 10 · Demo pública sem imagens: 11.
 
 ## 6. O que NÃO foi verificado (e por quê)
 | Item | Por quê | Quem resolve |
@@ -50,7 +50,7 @@ Importação e validador: 33 + 13 + 7 + 6 + 2 + 22 = 83 · Motor e simulador: 14
 | Aparência e uso real da interface (celular e desktop) | Sem navegador disponível na execução | Rodrigo (P15) |
 | Build e execução do Docker | Serviço desligado na máquina | Rodrigo (P16) |
 | Geração de explicações com modelo real; correção de redação por IA; validação de provedor | Sem chave, sem modelo escolhido, sem redações com notas oficiais variadas | Rodrigo (P17, P21, P22) |
-| Licença das provas do Inep (e, por isso, o que a demo pública pode mostrar) | Pesquisa de licença não feita; frase CC BY-ND 3.0 só por resumo automático | Rodrigo (P2, P3) |
+| Licença das provas do Inep (e, por isso, o que a demo pública pode mostrar) | **Pesquisa feita** (`pesquisa-licenca.md`): CC BY-ND 3.0 confirmada para o site; sem aviso nos PDFs; aplicação a recortes de questões em aberto | Rodrigo (P3, P25) |
 | Aprendizagem de alunos reais | Nenhum piloto | Rodrigo |
 | Imagens das questões dos 6 anos (varredura visual completa) | Conferi uma amostra; a questão 180 só apareceu olhando | Rodrigo (P12) |
 | Revisão espaçada, pré-requisitos e explicações geradas como componentes (ablation) | Simulador sem esquecimento; grafo vazio; nada gerado | Futuro |
@@ -59,7 +59,7 @@ Importação e validador: 33 + 13 + 7 + 6 + 2 + 22 = 83 · Motor e simulador: 14
 
 ## 7. Como reproduzir esta verificação
 ```bash
-python -m pytest -q                 # 326 testes
+python -m pytest -q                 # 334 testes
 python -m eval.run_comparison       # motor contra a regra por nível e ablation (~1 min)
 python -m eval.eval_system          # fontes, agenda, provão e busca no banco real (precisa de data/db/tutor.db)
 python -m eval.multiskill           # habilidade compartilhada (~6 min)

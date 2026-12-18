@@ -379,3 +379,66 @@ def test_ai_answer_carries_zero_situations_and_the_prompt_has_the_guidance(data_
     assert r["situacoes_nota_zero"][0]["numero"] == 2 and r["situacoes_nota_zero"][0]["leituras"] == 2
     assert r["tangencia_tema"] == 2 and len(r["ajustes"]) == 6 and r["nota"] is None
     assert len(seen) == 2 and all("Orientações oficiais da Cartilha" in p for p in seen)
+
+
+# ------------------------------------------------- modo sem imagens de questões (D27)
+LINK = "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD5.pdf"
+
+
+def no_image_client(data_dir, demo=False):
+    conn = db.connect(str(data_dir / "db" / "tutor.db"))
+    src = db.add_source(conn, {"document": "Enem 2023, prova impressa do 2º dia (2023_PV_impresso_D2_CD5.pdf)", "locator": LINK,
+                               "year": 2023, "license": "A CONFIRMAR", "accessed_at": "2026-12-17", "file_hash": "9" * 64})
+    conn.execute("UPDATE items SET source_id=?, enunciado='geladeira com desconto de porcentagem na loja de eletrodomésticos' WHERE id=1", (src,))
+    conn.commit(); conn.close()
+    app = create_app(db_path=data_dir / "db" / "tutor.db", config_path=CONFIG, data_dir=data_dir, demo=demo, today=TODAY, no_images=True)
+    return TestClient(app)
+
+
+def test_no_images_mode_serves_no_image_route_and_gives_the_official_link(data_dir):
+    c = no_image_client(data_dir)
+    assert c.get("/imagens/1.png").status_code == 404
+    assert c.get("/api/hoje").json()["sem_imagens"] is True
+    c.get("/api/proximo"); c.post("/api/continuar")
+    item = c.get("/api/proximo").json()["item"]
+    assert item["imagem"] is None and item["link_prova"] in (LINK, None)
+    row = db.connect(str(data_dir / "db" / "tutor.db")).execute("SELECT source_id FROM items WHERE id=?", (item["id"],)).fetchone()
+    fb = c.post("/api/responder", json={"item_id": item["id"], "marcada": "A"}).json()
+    assert fb["imagem"] is None and fb["explicacoes"] is None
+    assert "distribuicao_pct" in fb                     # as estatísticas continuam
+
+
+def test_no_images_mode_in_the_exam_and_the_normal_mode_still_has_images(data_dir):
+    c = no_image_client(data_dir)
+    ex = c.post("/api/provao/iniciar", json={"modo": "oficial", "ano": 2023}).json()
+    assert all(i["imagem"] is None for i in ex["itens"]) and any(i["link_prova"] == LINK for i in ex["itens"])
+    normal = client(data_dir)
+    assert normal.get("/imagens/2.png").status_code == 200 and normal.get("/api/hoje").json()["sem_imagens"] is False
+
+
+def test_no_images_mode_hides_question_text_from_the_search(data_dir):
+    c = no_image_client(data_dir)
+    assert c.get("/api/buscar", params={"q": "geladeira desconto porcentagem"}).json()["resultados"] == []
+    normal = client(data_dir).get("/api/buscar", params={"q": "geladeira desconto porcentagem"}).json()
+    assert any(r["tipo"] == "questao" for r in normal["resultados"])
+
+
+def test_environment_variable_turns_the_mode_on(data_dir, monkeypatch):
+    monkeypatch.setenv("DEMO_NO_IMAGES", "1")
+    app = create_app(db_path=data_dir / "db" / "tutor.db", config_path=CONFIG, data_dir=data_dir, today=TODAY)
+    assert TestClient(app).get("/imagens/1.png").status_code == 404
+
+
+def test_demo_does_not_inherit_exams_or_essays_from_the_real_database(data_dir):
+    """O modo demonstração promete não expor dado pessoal: um provão aberto ou uma redação salva no banco
+    real não podem aparecer na demonstração."""
+    real = client(data_dir)
+    real.post("/api/provao/iniciar", json={"modo": "diagnostico"})                    # deixa um provão aberto no arquivo
+    real.post("/api/redacao/autoavaliar", json={"texto": ESSAY, "niveis": {"1": 120, "2": 120, "3": 120, "4": 120, "5": 120}})
+    conn = db.connect(str(data_dir / "db" / "tutor.db"))
+    assert conn.execute("SELECT COUNT(*) FROM mock_exams WHERE fim IS NULL").fetchone()[0] == 1
+    assert conn.execute("SELECT COUNT(*) FROM essays").fetchone()[0] == 1
+    conn.close()
+    demo = client(data_dir, demo=True)
+    assert demo.get("/api/provao/estado").json()["aberto"] is None
+    assert demo.post("/api/provao/iniciar", json={"modo": "diagnostico"}).status_code == 200   # não há provão herdado

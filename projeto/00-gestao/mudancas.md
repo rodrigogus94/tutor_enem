@@ -20,3 +20,5 @@ Registro do que mudou em relação ao prompt inicial e ao plano 0.1. Cada linha 
 | 17/12/2026 | Redação entrou (3 camadas), com IA sem nota até validar o provedor | Rodrigo pediu | Rodrigo (D23) |
 | 17/12/2026 | Demo hospedada e vídeo ficam fora do que o assistente entrega | Dependem de licença (P3), hospedagem (P5) e gravação | Aguardando Rodrigo |
 | 17/12/2026 | Manuais dos corretores (Competências 1 a 5 e Situações de nota zero) **não usados**, ao contrário do prompt | Aviso de sigilo da FGV na p. 2 de cada um; redação reforçada só com a Cartilha | Assistente (D24); decisão aberta em P24 |
+| 17/12/2026 | Pesquisa de licença das provas concluída; regra de D26: sem imagens de questões em demo/vídeo públicos até confirmação do Inep | Frase CC BY-ND 3.0 confirmada no HTML; PDFs sem aviso; dúvidas jurídicas em aberto | Assistente (D26); decisão do Rodrigo em P3 e P25 |
+| 18/12/2026 | Playwright instalado só como ferramenta de desenvolvimento (`tools/visual/`, versão fixa) | Rodrigo autorizou, para eu ver as telas e melhorar o visual | Rodrigo |

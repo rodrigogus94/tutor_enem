@@ -1,0 +1,9 @@
+{
+  "name": "tutor-enem-visual",
+  "private": true,
+  "description": "Ferramenta de desenvolvimento: tira prints da interface para conferir o layout. Não faz parte do app nem da imagem Docker.",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

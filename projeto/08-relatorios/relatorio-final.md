@@ -5,7 +5,7 @@
 > Escrito para: avaliadores técnicos da vaga, que querem ver rigor, engenharia e honestidade sobre os limites. Dados de `eval/results/` e `projeto/07-qualidade/`; tudo o que não foi medido está dito.
 
 ## 1. Resumo executivo
-Um tutor de Matemática para o Enem, com 265 questões reais (2020 a 2025), 30 habilidades da Matriz, motor adaptativo (Elo + BKT + SM-2), sessão, agenda de 7 dias, provão cronometrado, busca com fonte e recusa, interface web e modo demonstração, redação com autoavaliação e IA opcional, tudo offline e coberto por 326 testes. **Resultado principal:** em alunos simulados, o motor declara domínio com precisão de 0,88 a 1,00 (a regra por nível mais simples acerta 0,26 a 0,29). **Ressalvas importantes:** nenhum aluno real usou o sistema; o motor foi calibrado com 60 questões por habilidade e o banco real tem ~9 (um modelo de habilidade compartilhada mitigou o problema, com ganho modesto); a correção de redação por IA nunca foi executada com modelo real nem validada; a licença das provas do Inep ainda não foi confirmada (por isso não há demo hospedada); o build do Docker e a geração com modelo real não foram executados. **Recomendação:** confirmar a licença, curar os vídeos, preencher os pré-requisitos e fazer um piloto com alunos reais antes de qualquer afirmação sobre aprendizagem.
+Um tutor de Matemática para o Enem, com 265 questões reais (2020 a 2025), 30 habilidades da Matriz, motor adaptativo (Elo + BKT + SM-2), sessão, agenda de 7 dias, provão cronometrado, busca com fonte e recusa, interface web e modo demonstração, redação com autoavaliação e IA opcional, tudo offline e coberto por 334 testes. **Resultado principal:** em alunos simulados, o motor declara domínio com precisão de 0,88 a 1,00 (a regra por nível mais simples acerta 0,26 a 0,29). **Ressalvas importantes:** nenhum aluno real usou o sistema; o motor foi calibrado com 60 questões por habilidade e o banco real tem ~9 (um modelo de habilidade compartilhada mitigou o problema, com ganho modesto); a correção de redação por IA nunca foi executada com modelo real nem validada; a licença das provas do Inep ainda não foi confirmada (por isso não há demo hospedada); o build do Docker e a geração com modelo real não foram executados. **Recomendação:** confirmar a licença, curar os vídeos, preencher os pré-requisitos e fazer um piloto com alunos reais antes de qualquer afirmação sobre aprendizagem.
 
 ## 2. Objetivo e escopo
 - **Objetivo (ficha):** entregar até 21/12/2026 um MVP de tutor individual, offline, com fonte oficial citada, demonstrável (demo hospedada, repositório público, vídeo) e medido em números.
@@ -54,7 +54,7 @@ Todos os números vêm de **alunos simulados** (300 por cenário, semente de ava
 | Busca: resposta sempre com fonte e trecho | 100% | **43/43** | Sim |
 | Busca: recusa sem base | alta | 13 de 15 recusadas (as 2 restantes acharam questões de prova que de fato falam do assunto) | Sim, com ressalva |
 | Busca: encontra o que existe | — | 14 de 18 consultas com base | Parcial |
-| Testes passando, com e sem rede | todos | **326 passam**, incluindo verificações estáticas do repositório (só 2 módulos usam rede, sem telemetria, sem segredos, versões fixas); sessão, provão e API rodam com rede bloqueada | Sim |
+| Testes passando, com e sem rede | todos | **334 passam**, incluindo verificações estáticas do repositório (só 2 módulos usam rede, sem telemetria, sem segredos, versões fixas); sessão, provão e API rodam com rede bloqueada | Sim |
 | Explicações geradas: aprovação na verificação, por provedor | — | **Não medido** (nenhum provedor executado) | n/d |
 
 **Ablation (um componente por vez), uniforme:** sem a confirmação do Elo (só BKT) o sistema declara domínio em 4 questões com **precisão 0,00**; só Elo (sem BKT) tem precisão 1,00 e revocação 0,43, **melhor que o motor completo** (0,34 com o mesmo limiar de 0,85); isto significa que, neste simulador, o BKT não ajuda a declarar domínio. Não medidos: revisão espaçada (o simulador não modela esquecimento), pré-requisitos (grafo vazio), explicações geradas e busca como componente de aprendizagem. **Teto de revisões:** com o aluno de 35% de acerto, a parcela de revisão cai de 71% para 28% e as questões novas sobem de 40 para 101 em 7 dias, ao custo de 65 revisões vencidas acumuladas ao fim (contra 16).
@@ -84,7 +84,7 @@ Método `projeto-mvp` com desvio registrado (fases 1 a 4 consolidadas no plano e
 ## 8. Próximos passos e recomendações
 | Ação | Responsável | Prioridade |
 |---|---|---|
-| Confirmar a licença do Inep para provas, imagens e demo (P2, P3) | Rodrigo | Alta: bloqueia demo pública e repositório com dados |
+| Decidir a opção da demo e, se quiser imagens de questões, enviar o pedido ao Inep (P3, P25; levantamento em `pesquisa-licenca.md`) | Rodrigo | Alta: bloqueia demo pública e repositório com dados |
 | Piloto com alunos reais e coleta de acertos | Rodrigo | Alta: é a única forma de validar aprendizagem |
 | Conferir a interface num navegador e o Docker (P15, P16) | Rodrigo | Alta |
 | Curar vídeos (P14), preencher pré-requisitos (P1), revisar explicações geradas (P17, P18) | Rodrigo | Média |

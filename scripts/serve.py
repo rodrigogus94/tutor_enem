@@ -19,13 +19,15 @@ def main() -> None:
     from tutor.web.app import create_app
 
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--db", default=str(ROOT / "data/db/tutor.db"))
+    ap.add_argument("--db", default=os.environ.get("TUTOR_DB", str(ROOT / "data/db/tutor.db")))
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--sem-imagens", action="store_true",
+                    help="não serve imagens de questões; mostra o link da prova no site do Inep (ou DEMO_NO_IMAGES=1)")
     args = ap.parse_args()
     demo = args.demo or os.environ.get("DEMO_MODE", "").lower() in ("1", "true", "sim")
-    uvicorn.run(create_app(db_path=args.db, demo=demo), host=args.host, port=args.port)
+    uvicorn.run(create_app(db_path=args.db, demo=demo, no_images=True if args.sem_imagens else None), host=args.host, port=args.port)
 
 
 if __name__ == "__main__":

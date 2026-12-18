@@ -28,3 +28,7 @@ Thumbs.db
 
 # Plano de trabalho temporário (skill planning-files)
 .plano/
+
+# Ferramenta de prints da interface (tools/visual): dependências e capturas ficam fora do Git
+tools/visual/node_modules/
+tools/visual/shots/

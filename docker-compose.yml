@@ -11,6 +11,8 @@ services:
       - "127.0.0.1:8000:8000"       # só a própria máquina acessa
     environment:
       DEMO_MODE: "${DEMO_MODE:-0}"
+      DEMO_NO_IMAGES: "${DEMO_NO_IMAGES:-0}"      # 1 = não serve imagens de questões (link para a prova no Inep)
+      TUTOR_DB: "${TUTOR_DB:-/app/data/db/tutor.db}"   # para a demo pública: /app/data/db/demo.db (scripts/build_demo_db.py)
     volumes:
       - ./data:/app/data
     restart: unless-stopped

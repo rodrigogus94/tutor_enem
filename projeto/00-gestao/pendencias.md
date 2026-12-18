@@ -1,14 +1,14 @@
 # Pendências do projeto
 
-Lista viva. Atualizada em 17/12/2026 (após a Fatia 5). Cada item diz quem faz, por que importa e o que acontece se ficar sem fazer.
+Lista viva. Atualizada em 17/12/2026. **O que fazer amanhã, em ordem: [amanha.md](amanha.md).** Cada item diz quem faz, por que importa e o que acontece se ficar sem fazer.
 
 ## Para o Rodrigo fazer
 
 | # | Pendência | Por que importa | Se não for feito |
 |---|---|---|---|
 | P1 | **Adiada por decisão sua (D14):** as habilidades começam todas liberadas. Na sua execução manual, preencher à mão `config/prerequisitos_mt.yaml` (30 habilidades; seu nome em `revisado_por`) e rodar `python scripts/load_prereqs.py` | Regra do projeto: o grafo é definido e revisado por você, nunca gerado por IA. É o que impede a dificuldade de subir sem a base | O motor roda com tudo liberado; o ablation de "pré-requisitos" fica sem sentido e a agenda não respeita ordem de conteúdo |
-| P2 | Conferir o rodapé de licença em uma página do Inep (frase CC BY-ND 3.0) e a ficha técnica dos PDFs de prova | A frase veio de leitura automatizada, não conferida por pessoa | A decisão D4 (repositório só com metadados) segue como está |
-| P3 | Dizer quando fazer a **pesquisa de licença** (você já autorizou a busca na internet) | Define se a demo pública pode mostrar imagens de questões e o que vai para o GitHub | Demo e repositório ficam restritos ao mínimo seguro |
+| P2 | ~~Conferir o rodapé de licença~~ **Feito por mim (17/12/2026), no HTML das páginas:** é CC BY-ND 3.0. Os PDFs de prova não trazem aviso nenhum. Se quiser, confira você mesmo no rodapé de uma página do Inep | A frase veio de leitura automatizada, não conferida por pessoa | A decisão D4 (repositório só com metadados) segue como está |
+| P3 | **Pesquisa de licença: feita** (`projeto/08-relatorios/pesquisa-licenca.md`). Falta você **decidir**: enviar o pedido ao Inep (rascunho pronto) e escolher a opção da demo (A confirmar, B sem imagens, C, D) | Define se a demo pública pode mostrar imagens de questões e o que vai para o GitHub | Demo e repositório ficam restritos ao mínimo seguro |
 | P4 | Escolher a **licença do código** (MIT, Apache-2.0, GPL etc.) | Necessária no README e no repositório público | Repositório sai sem licença |
 | P5 | Escolher onde **hospedar a demo**. Busca de 17/12/2026 (blogs, **confira nas páginas oficiais**): Render tem plano gratuito para Docker (512 MB, dorme após 15 min parado); Hugging Face Spaces parece exigir plano pago para Docker; Railway e Fly.io têm créditos pequenos ou só teste; uma VM Always Free da Oracle roda sempre. A demo precisa de banco e imagens, então depende de P3 | Demo hospedada é uma das quatro entregas | Fica só repositório e vídeo |
 | P6 | Dizer quais **provedores de API** suportar primeiro (DeepSeek, OpenAI, Anthropic, Ollama) | Fatia 5: interface de provedores e geração na montagem | Implemento só a interface e um provedor local de teste |
@@ -26,6 +26,7 @@ Lista viva. Atualizada em 17/12/2026 (após a Fatia 5). Cada item diz quem faz, 
 | P22 | **Achar redações com nota oficial por competência e abaixo de 1.000** (outras cartilhas do Inep, por exemplo as de edições anteriores) e checar a licença delas | Conjunto de validação sem notas baixas não detecta avaliador generoso | Validação do provedor não é possível |
 | P23 | **Conferir a estimativa de linhas** (75 caracteres por linha): escreva um texto à mão numa folha de redação e compare com a estimativa do app; ajuste `caracteres_por_linha` | É chute meu | Alertas de "até 7 linhas" imprecisos |
 | P24 | **Decidir sobre os manuais dos corretores do Inep** (Competências 1 a 5 e Situações de nota zero): trazem aviso de sigilo da FGV e por isso **não foram usados** (D24). Se quiser usá-los como base da IA, é preciso autorização escrita do Inep/FGV; sem ela, a IA fica só com a Cartilha. Pode apagar os PDFs de `data/raw/redacao/` | Evita copiar, mostrar ou enviar a terceiros um material confidencial | A redação segue só com a Cartilha (já entregue) |
+| P25 | **Revisar e enviar (ou não) o pedido ao Inep** em `projeto/08-relatorios/pedido-autorizacao-inep.md` (rascunho; não enviei nada; você confere o canal oficial) | A resposta define se a demo e o vídeo podem mostrar questões | A demo fica na opção B (sem imagens) ou não sai |
 | P12 | **Seus próprios testes manuais** de tudo o que já foi entregue. Roteiro abaixo | Os testes automáticos só cobrem o que eu previ; a sua conferência pega o resto (a questão 180 foi um exemplo: só apareceu olhando a imagem) | Erros que passaram despercebidos seguem no projeto até a demo |
 | P13 | **Revisar as premissas da agenda** em `config/limiares.yaml` (20 questões/dia, 3 min/questão, 5 min por explicação, revisão 30% com teto de 60%, máximo de 5 por habilidade/dia) e dizer se refletem como você estudaria | São chutes razoáveis, não medidos; mudar é editar uma linha | A agenda funciona, mas pode soar irreal para quem avalia |
 | P10 | Commit e push de cada fatia (mensagens entregues por mim) | Combinado: só você sobe o código | |
@@ -98,3 +99,15 @@ Com `python scripts/serve.py` (aba Redação).
 1. Responda uma questão (aba Estudar): o feedback deve mostrar "Quem fez esta prova no Enem marcou: A: x% ..." e "acerto nacional: y%". Confira em 2 ou 3 questões se os percentuais somam 100% e se o acerto nacional bate com o percentual da alternativa certa.
 2. Faça um provão oficial (aba Provão) e abra o relatório: deve mostrar "Taxa de acerto nacional nestas questões: z%" (≈ 29% a 33% para a Matemática).
 3. Estranhou algum número? O dado vem do arquivo de resultados do Inep (FONTES.md, "A1"); se um percentual parecer absurdo numa questão específica, me diga qual.
+
+## Roteiro para me testar: licença
+1. Abra o rodapé de qualquer página do Inep sobre o Enem e veja se a frase da CC BY-ND 3.0 está lá (eu a li no HTML das 4 páginas).
+2. Leia a seção 5 de `pesquisa-licenca.md` e escolha a opção da demo (A, B, C ou D). Se escolher B, me diga e eu construo o modo "sem imagens de questões".
+3. Releia o rascunho do pedido ao Inep e ajuste os dados pessoais antes de enviar; se tiver advogado de confiança, mostre a ele a seção 3 da pesquisa.
+
+## Roteiro para me testar: demo sem imagens (opção B)
+1. `python scripts/build_demo_db.py` e depois `DEMO_MODE=1 DEMO_NO_IMAGES=1 TUTOR_DB=data/db/demo.db python scripts/serve.py`.
+2. Estudar: cada questão deve aparecer como "Enem ANO, questão N" com o link para a prova no site do Inep (confira se o link abre o PDF certo) e, abaixo, os botões A a E. Responda: o feedback deve mostrar gabarito, habilidade, fonte e a porcentagem por alternativa, **sem imagem nem explicação gerada**.
+3. Buscar: "porcentagem" não deve devolver trechos de questões (só habilidades). Provão: as questões aparecem com o link, sem imagem.
+4. Abra `data/db/demo.db` num visualizador SQLite (por exemplo, DB Browser) e confirme que `items.enunciado` está vazio.
+5. Pergunte-se: essa experiência serve para quem for te avaliar? Se não, a saída é a opção A (pedido ao Inep).

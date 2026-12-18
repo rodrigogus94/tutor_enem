@@ -24,6 +24,7 @@ from tutor import exam as exam_mod
 from tutor import essay as essay_mod
 from tutor import search as search_mod
 from tutor.demo import seed_demo_profile
+from tutor.engine import policy
 from tutor.providers import ConsentRequired, ProviderError, build_provider, load_provider_configs
 from tutor.session import StudySession
 
@@ -103,7 +104,7 @@ class _State:
 
 def create_app(db_path: str | Path | None = None, config_path: str | Path | None = None,
                data_dir: str | Path | None = None, demo: bool = False,
-               today: date | None = None, essay_provider_factory=None) -> FastAPI:
+               today: date | None = None, essay_provider_factory=None, no_images: bool | None = None) -> FastAPI:
     data = Path(data_dir) if data_dir else ROOT / "data"
     st = _State(Path(db_path) if db_path else data / "db" / "tutor.db",
                 Path(config_path) if config_path else ROOT / "config" / "limiares.yaml", demo, today)
@@ -121,12 +122,25 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
         return build_provider(cfgs[name])
 
     make_provider = essay_provider_factory or default_factory
+    if no_images is None:
+        no_images = os.environ.get("DEMO_NO_IMAGES", "").lower() in ("1", "true", "sim")
+    st.no_images = no_images
     images = data / "images"
-    if images.is_dir():
+    if images.is_dir() and not no_images:           # sem imagens de questões, a rota nem existe (D27)
         app.mount("/imagens", StaticFiles(directory=str(images)), name="imagens")
 
     def image_url(path: str | None) -> str | None:
-        return "/imagens/" + Path(path).name if path else None
+        return "/imagens/" + Path(path).name if path and not no_images else None
+
+    exam_links: dict[int, str | None] = {}
+
+    def exam_link(year: int) -> str | None:
+        """Endereço da prova original no site do Inep (a fonte registrada na importação)."""
+        if year not in exam_links:
+            row = st.conn.execute("SELECT locator FROM sources WHERE document LIKE ? AND locator LIKE 'https://%' LIMIT 1",
+                                  (f"Enem {year}, prova impressa%",)).fetchone()
+            exam_links[year] = row["locator"] if row else None
+        return exam_links[year]
 
     def public_step(step: dict) -> dict:
         out = {k: step[k] for k in ("tipo", "skill", "habilidade", "fonte")}
@@ -136,7 +150,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
             r = st.conn.execute("SELECT id, ano, numero_questao, imagem_path FROM items WHERE id=?",
                                 (step["item_id"],)).fetchone()
             out["item"] = {"id": r["id"], "ano": r["ano"], "numero": r["numero_questao"],
-                           "imagem": image_url(r["imagem_path"])}      # sem gabarito
+                           "imagem": image_url(r["imagem_path"]), "link_prova": exam_link(r["ano"])}   # sem gabarito
         return out
 
     @app.get("/")
@@ -147,7 +161,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
     def hoje():
         with st.lock:
             s = st.fresh()
-            return {**s.progress_today(), "demo": st.demo,
+            return {**s.progress_today(), "demo": st.demo, "sem_imagens": no_images,
                     "habilidades_dominadas": sum(
                         1 for k in s.tutor.skills if s.tutor.mastery(k) >= st.thr.politica.limiar_dominio),
                     "habilidades": len(s.tutor.skills)}
@@ -183,6 +197,10 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
                 raise HTTPException(400, str(e)) from e
             st.pending = None
             fb["imagem"] = image_url(fb["imagem"])
+            row = st.conn.execute("SELECT ano FROM items WHERE id=?", (a.item_id,)).fetchone()
+            fb["link_prova"] = exam_link(row["ano"])
+            if no_images:                      # explicações geradas derivam do texto da questão
+                fb["explicacoes"] = None
             return fb
 
     @app.get("/api/dominio")
@@ -191,7 +209,8 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
             s = st.fresh()
             rows = st.conn.execute("SELECT area, codigo, descricao FROM skills ORDER BY id").fetchall()
             return [{"skill": f"{r['area']}-{r['codigo']}", "codigo": r["codigo"], "descricao": r["descricao"],
-                     "dominio": round(s.tutor.mastery(f"{r['area']}-{r['codigo']}"), 3)}
+                     "dominio": round(s.tutor.mastery(f"{r['area']}-{r['codigo']}"), 3),
+                     "estagio": policy.stage(s.tutor.mastery(f"{r['area']}-{r['codigo']}"), st.thr.politica)}
                     for r in rows if f"{r['area']}-{r['codigo']}" in s.tutor.skills]
 
     @app.get("/api/plano")
@@ -225,7 +244,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
     @app.get("/api/buscar")
     def buscar(q: str = ""):
         with st.lock:
-            return search_mod.search(st.conn, q[:300])
+            return search_mod.search(st.conn, q[:300], include_questions=not no_images)
 
     # ---------------------------------------------------------------- redação
     def essay_guard(texto: str) -> None:
@@ -301,6 +320,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
         v = exam_mod.view_exam(st.conn, exam_id, st.now())
         for it in v["itens"]:
             it["imagem"] = image_url(it["imagem"])
+            it["link_prova"] = exam_link(it["ano"])
         return v
 
     @app.get("/api/provao/estado")

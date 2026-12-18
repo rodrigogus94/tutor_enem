@@ -83,7 +83,7 @@ def _snippet(text: str, toks: list[str]) -> str:
     return ("… " if start else "") + piece + (" …" if start + SNIPPET < len(flat) else "")
 
 
-def search(conn: sqlite3.Connection, query: str, limit: int = 5) -> dict:
+def search(conn: sqlite3.Connection, query: str, limit: int = 5, include_questions: bool = True) -> dict:
     toks = tokens(query)
     if not toks:
         return {"resultados": [], "mensagem": "Escreva algumas palavras sobre o que quer encontrar."}
@@ -94,7 +94,7 @@ def search(conn: sqlite3.Connection, query: str, limit: int = 5) -> dict:
     out = []
     for r in conn.execute(
         "SELECT texto, titulo, tipo, ref, fonte_id, rotulo, bm25(search_fts) AS rank FROM search_fts"
-        " WHERE search_fts MATCH ? ORDER BY rank LIMIT 60", (fts_q,)):
+        " WHERE search_fts MATCH ? AND (? OR tipo <> 'questao') ORDER BY rank LIMIT 60", (fts_q, int(include_questions))):
         low = _norm(r["texto"] + " " + r["titulo"])
         words = set(re.findall(r"\w+", low))
         hit = sum(1 for t in stems if any(w.startswith(t) for w in words))

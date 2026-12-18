@@ -2,7 +2,7 @@
 
 Tutor individual de **Matemática** para o Enem. Acompanha o aluno por habilidade da Matriz de Referência, aumenta a dificuldade de forma gradual, organiza uma agenda de 7 dias, aplica provões e só mostra conteúdo com **fonte citada**. Funciona **offline**, sem GPU e sem IA generativa. Recursos de IA e internet são opcionais e ficam desligados por padrão.
 
-> **Estado (Fatia 6 de 6, com pendências suas):** motor, sessão, agenda, provão, busca, interface web, modo demonstração, interface de provedores e geração na montagem estão prontos e testados (326 testes). O relatório final com números está em `projeto/08-relatorios/relatorio-final.md`; faltam a demo hospedada e o vídeo (dependem de licença, hospedagem e gravação). Itens que dependem de pessoa e ainda estão abertos (licença das provas, curadoria de vídeos, pré-requisitos, revisão de textos gerados) estão em `projeto/00-gestao/pendencias.md`. Só a área de Matemática foi construída. A redação tem as três camadas (com os critérios e as orientações da Cartilha do Inep; os manuais dos corretores têm aviso de sigilo e não são usados), mas a correção por IA nunca foi executada com modelo real.
+> **Estado (Fatia 6 de 6, com pendências suas):** motor, sessão, agenda, provão, busca, interface web, modo demonstração, interface de provedores e geração na montagem estão prontos e testados (334 testes). O relatório final com números está em `projeto/08-relatorios/relatorio-final.md`; faltam a demo hospedada e o vídeo (dependem de licença, hospedagem e gravação). Itens que dependem de pessoa e ainda estão abertos (licença das provas, curadoria de vídeos, pré-requisitos, revisão de textos gerados) estão em `projeto/00-gestao/pendencias.md`. Só a área de Matemática foi construída. A redação tem as três camadas (com os critérios e as orientações da Cartilha do Inep; os manuais dos corretores têm aviso de sigilo e não são usados), mas a correção por IA nunca foi executada com modelo real.
 
 **Privacidade:** o app é local e offline. Não há telemetria e nenhum dado sai do seu computador. Provedores de geração só ligam se você mandar (`TUTOR_ENABLE_PROVIDERS=1`), a chave fica só em variável de ambiente e texto do aluno nunca vai a uma API sem o seu consentimento. Há testes que comprovam que a sessão, o provão e a interface funcionam sem acesso à rede.
 
@@ -37,7 +37,7 @@ for ano in 2020 2021 2022 2023 2024 2025; do python scripts/fetch_inep.py --year
 python scripts/serve.py                # http://127.0.0.1:8000
 python scripts/serve.py --demo         # demonstração (ou DEMO_MODE=1)
 python scripts/plan.py --so-mostrar    # agenda de 7 dias no terminal
-pytest                                 # 326 testes
+pytest                                 # 334 testes
 ```
 
 **Docker** (não executei o build nesta máquina: o serviço do Docker estava desligado; veja `projeto/00-gestao/pendencias.md`, P16):
@@ -47,6 +47,14 @@ docker compose up --build              # http://127.0.0.1:8000, lê o banco em .
 DEMO_MODE=1 docker compose up --build  # demonstração
 ```
 O banco e as imagens ficam em `./data` (fora do Git e fora da imagem). A imagem instala só `requirements-web.lock`, sem scripts de instalação do projeto.
+
+### Demo pública sem imagens de questões
+
+```bash
+python scripts/build_demo_db.py                  # data/db/demo.db: sem texto nem imagem de questões
+DEMO_MODE=1 DEMO_NO_IMAGES=1 TUTOR_DB=data/db/demo.db python scripts/serve.py
+```
+Cada questão aparece como "Enem ANO, questão N" com o link da prova no site do Inep. Existe porque a licença das provas ainda não foi confirmada (`projeto/08-relatorios/pesquisa-licenca.md`).
 
 ### Redação com IA (opcional)
 
