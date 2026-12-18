@@ -69,7 +69,8 @@ Evidência: 252 testes passando.
 - [x] T026 [H6] Avaliação do sistema no banco real (`eval/eval_system.py`): fontes, agenda com e sem teto, provão montado, busca. Resultado em `eval/results/avaliacao-sistema.md`
 - [x] T027 [H6] Ablation do que o simulador mede: só BKT, só Elo (novo), sem portão. Não medidos (e dito): revisão espaçada, pré-requisitos, explicações geradas
 - [x] T028 [H6] Relatório final (`projeto/08-relatorios/relatorio-final.md`) e roteiro da demonstração
-- [ ] T029 [H6] Demo hospedada: **bloqueada** por P3 (licença) e P5 (hospedagem)
+- [x] T028b [H7] Verificação (`07-qualidade/verificacao.md`), testes de higiene do repositório, registro de mudanças
+- [ ] T029 [H6] Demo hospedada: **bloqueada** por P3 (licença) e P5 (hospedagem); checklist em `08-relatorios/demo-hospedada.md`
 - [ ] T030 [H6] Vídeo: **depende da gravação sua**; roteiro pronto
 - [ ] Cortada: redação
 Evidência: 253 testes.

@@ -53,6 +53,8 @@ class EssayIn(BaseModel):
 
 class EssaySelf(EssayIn):
     niveis: dict[str, int]
+    situacoes_zero: list[int] = []
+    tangencia: bool = False
 
 
 class EssayAI(EssayIn):
@@ -107,6 +109,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
                 Path(config_path) if config_path else ROOT / "config" / "limiares.yaml", demo, today)
     app = FastAPI(title="Tutor Enem", docs_url=None, redoc_url=None)
     criteria = essay_mod.load_criteria(ROOT / "config" / "redacao_criterios.yaml")
+    guidance = essay_mod.load_guidance(ROOT / "config" / "redacao_orientacoes.yaml")
 
     def default_factory():
         name = os.environ.get("TUTOR_ESSAY_PROVIDER", "")
@@ -231,7 +234,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
 
     @app.get("/api/redacao/criterios")
     def redacao_criterios():
-        return essay_mod.criteria_view(criteria)
+        return {**essay_mod.criteria_view(criteria), "orientacoes": essay_mod.guidance_view(guidance)}
 
     @app.post("/api/redacao/analisar")
     def redacao_analisar(e: EssayIn):
@@ -245,7 +248,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
     def redacao_autoavaliar(e: EssaySelf):
         essay_guard(e.texto + e.motivadores)
         try:
-            result = essay_mod.self_assess(e.niveis)
+            result = essay_mod.self_assess(e.niveis, e.situacoes_zero, e.tangencia)
             analysis = essay_mod.analyze(e.texto, e.motivadores, st.thr.redacao) if e.texto.strip() else None
         except essay_mod.EssayError as ex:
             raise HTTPException(400, str(ex)) from ex
@@ -280,7 +283,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
         try:
             with st.lock:
                 out = essay_mod.ai_review(st.conn, prov, criteria, e.texto, e.motivadores, st.thr.redacao,
-                                          consent=e.consentimento)
+                                          consent=e.consentimento, guidance=guidance)
                 analysis = essay_mod.analyze(e.texto, e.motivadores, st.thr.redacao)
                 essay_mod.save_essay(st.conn, e.texto, st.now(), lines=analysis["linhas_total"],
                                      copy_detected=analysis["linhas_com_copia"] > 0, ai=out)

@@ -350,3 +350,32 @@ def test_malformed_model_answer_is_a_clear_error(data_dir):
         def generate(self, prompt, **kw):
             return "não sei"
     assert essay_client(data_dir, factory=Bad).post("/api/redacao/ia", json={"texto": ESSAY}).status_code == 422
+
+
+def test_essay_endpoints_expose_official_guidance_zero_list_and_tangencial_rule(data_dir):
+    c = essay_client(data_dir)
+    crit = c.get("/api/redacao/criterios").json()
+    o = crit["orientacoes"]
+    assert len(o["situacoes_nota_zero"]) == 12 and o["situacoes_que_a_ia_aponta"] == [1, 2, 7, 8, 9, 10]
+    assert "40 pontos" in o["regra_tangenciamento"] and set(o["competencias"]) == {"1", "2", "3", "4", "5"}
+    niveis = {"1": 160, "2": 160, "3": 120, "4": 160, "5": 120}
+    r = c.post("/api/redacao/autoavaliar", json={"texto": ESSAY, "niveis": niveis, "situacoes_zero": [7], "tangencia": True}).json()
+    assert r["total"] == 440 and len(r["ajustes"]) == 3 and r["possivel_nota_zero"] and r["situacoes_zero"] == [7]
+    assert c.post("/api/redacao/autoavaliar", json={"texto": ESSAY, "niveis": niveis, "situacoes_zero": [40]}).status_code == 400
+
+
+def test_ai_answer_carries_zero_situations_and_the_prompt_has_the_guidance(data_dir):
+    import json as _j
+    seen = []
+
+    class Flagger(_Reader):
+        def generate(self, prompt, **kw):
+            seen.append(prompt)
+            comp = {str(n): {"nota": 120, "justificativa": "j", "trechos_com_desvios": [], "pontos_fortes": "p", "dicas": "d"} for n in range(1, 6)}
+            return _j.dumps({"competencias": comp, "tangencia_tema": True,
+                             "situacoes_nota_zero": [{"numero": 2, "trecho": "", "motivo": "texto narrativo"}]})
+
+    r = essay_client(data_dir, factory=Flagger).post("/api/redacao/ia", json={"texto": ESSAY}).json()
+    assert r["situacoes_nota_zero"][0]["numero"] == 2 and r["situacoes_nota_zero"][0]["leituras"] == 2
+    assert r["tangencia_tema"] == 2 and len(r["ajustes"]) == 6 and r["nota"] is None
+    assert len(seen) == 2 and all("Orientações oficiais da Cartilha" in p for p in seen)

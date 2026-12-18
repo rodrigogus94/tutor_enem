@@ -64,6 +64,60 @@ def criteria_view(c: Criteria) -> dict:
         for n, v in sorted(c.competencias.items())]}
 
 
+# ------------------------------------------------------------- orientações
+# Situações de nota zero que um texto digitado permite apontar (as demais dependem da folha manuscrita,
+# ou são medidas pelo programa: 3 = extensão e 4 = cópia).
+AI_ZERO = (1, 2, 7, 8, 9, 10)
+CAP_TANGENCIAMENTO = (2, 3, 5)      # Cartilha: tangenciamento impede nota acima de 40 nestas competências
+CAP_POINTS = 40
+_KEYWORDS = ("avali", "nível", "níveis", "desvio", "espera", "recomend", "evite", "não ", "deve", "precis")
+
+
+@dataclass(frozen=True)
+class Guidance:
+    fonte: dict
+    situacoes: dict[int, str]               # as 12 razões oficiais de nota zero
+    regras: dict[str, dict]                 # frases oficiais que o app aplica em código
+    competencias: dict[int, list[dict]]     # trechos explicativos por competência: {"pagina_pdf", "texto"}
+
+
+def load_guidance(path: str | Path) -> Guidance:
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    ensure_valid_source(data.get("fonte") or {})
+    situ = {int(s["numero"]): s["texto"] for s in data.get("situacoes_nota_zero") or []}
+    if sorted(situ) != list(range(1, 13)):
+        raise EssayError("a lista oficial de nota zero deve ter as 12 situações")
+    regras = {r["regra"]: r for r in data.get("regras") or []}
+    if not {"tangenciamento", "fuga_tipo", "copia"} <= set(regras):
+        raise EssayError("faltam regras oficiais citadas")
+    comps = {int(k): v for k, v in (data.get("competencias") or {}).items()}
+    if sorted(comps) != list(COMPETENCIES) or not all(comps.values()):
+        raise EssayError("as orientações precisam das competências 1 a 5")
+    return Guidance(data["fonte"], situ, regras, comps)
+
+
+def select_passages(g: Guidance, n: int, budget: int = 2200) -> list[dict]:
+    """Escolhe, de forma determinística, os trechos mais "de critério" (avaliação, desvios, expectativas,
+    recomendações) da competência `n`, até o orçamento de caracteres, mantendo a ordem original."""
+    passages = g.competencias[n]
+    scored = sorted(range(len(passages)), key=lambda i: (-sum(k in passages[i]["texto"].lower() for k in _KEYWORDS), i))
+    chosen, used = [], 0
+    for i in scored:
+        size = len(passages[i]["texto"])
+        if used + size > budget:
+            continue
+        chosen.append(i)
+        used += size
+    return [passages[i] for i in sorted(chosen)]
+
+
+def guidance_view(g: Guidance, budget: int = 1800) -> dict:
+    return {"fonte": g.fonte, "situacoes_nota_zero": [{"numero": k, "texto": v} for k, v in sorted(g.situacoes.items())],
+            "situacoes_que_a_ia_aponta": list(AI_ZERO),
+            "regra_tangenciamento": g.regras["tangenciamento"]["texto"],
+            "competencias": {n: select_passages(g, n, budget) for n in COMPETENCIES}}
+
+
 # ------------------------------------------------------- camada 1: sem IA
 def _norm_word(w: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn")
@@ -150,8 +204,13 @@ def analyze(text: str, motivators: str, cfg: RedacaoCfg) -> dict:
 
 
 # ------------------------------------------------------- camada 2: autoavaliação
-def self_assess(levels: dict) -> dict:
-    """`levels`: {1..5: pontos}. Devolve as notas e o total (máximo 1.000)."""
+def self_assess(levels: dict, zero_situations: list[int] | None = None, tangencia: bool = False) -> dict:
+    """`levels`: {1..5: pontos}. Devolve as notas e o total (máximo 1.000).
+
+    `zero_situations`: números (1 a 12) das razões oficiais de nota zero que o aluno marcou: se houver
+    alguma, o resultado avisa que a banca zeraria a redação (a decisão é dela, não do app).
+    `tangencia`: o aluno marcou que o texto tangencia o tema; pela Cartilha, as Competências 2, 3 e 5
+    não passam de 40 pontos, e o app aplica esse teto."""
     try:
         notes = {int(k): int(v) for k, v in levels.items()}
     except (TypeError, ValueError):
@@ -161,7 +220,22 @@ def self_assess(levels: dict) -> dict:
     bad = {k: v for k, v in notes.items() if v not in SCALE}
     if bad:
         raise EssayError(f"níveis fora da escala {list(SCALE)}: {bad}")
-    return {"competencias": notes, "total": sum(notes.values())}
+    flags = sorted(set(int(z) for z in (zero_situations or [])))
+    if any(z not in range(1, 13) for z in flags):
+        raise EssayError("situação de nota zero inválida (use de 1 a 12)")
+    adjustments = []
+    if tangencia:
+        for n in CAP_TANGENCIAMENTO:
+            if notes[n] > CAP_POINTS:
+                adjustments.append(f"Competência {n} limitada a {CAP_POINTS} pontos: tangenciamento ao tema (regra da Cartilha do Inep).")
+                notes[n] = CAP_POINTS
+    out = {"competencias": notes, "total": sum(notes.values()), "ajustes": adjustments, "situacoes_zero": flags}
+    if flags:
+        out["possivel_nota_zero"] = True
+        out["aviso_zero"] = ("Você marcou uma situação em que a Cartilha diz que a redação recebe nota 0 "
+                             f"(situação {', '.join(map(str, flags))}). Se a banca a confirmar, a nota final é zero, "
+                             "qualquer que seja o resultado acima.")
+    return out
 
 
 # ------------------------------------------------------- camada 3: IA opcional
@@ -169,40 +243,73 @@ SYSTEM = ("Você é um avaliador de redações do Enem. Avalie SOMENTE com os cr
           "sem inventar critérios. Seja específico e cite trechos literais do texto. Responda apenas com JSON.")
 
 
-def build_prompt(criteria: Criteria, text: str, motivators: str, reader: int) -> str:
+def build_prompt(criteria: Criteria, text: str, motivators: str, reader: int, guidance: Guidance | None = None) -> str:
     crit = []
     for n, v in sorted(criteria.competencias.items()):
         crit.append(f"Competência {n}: {v['titulo']}")
         crit += [f"  {p} pontos: {v['niveis'][p]}" for p in sorted(v["niveis"], reverse=True)]
+        if guidance is not None:
+            crit.append("  Orientações oficiais da Cartilha do Participante para esta competência:")
+            crit += [f"   - {p['texto']}" for p in select_passages(guidance, n)]
+    extra, schema_extra = "", ""
+    if guidance is not None:
+        zero = "\n".join(f"  {k}. {guidance.situacoes[k]}" for k in AI_ZERO)
+        extra = ("\n\nRegra oficial: " + guidance.regras["tangenciamento"]["texto"] +
+                 "\n\nSituações em que a Cartilha manda dar nota 0 (aponte só se houver evidência no texto; a decisão final é da banca):\n" + zero)
+        schema_extra = (', "tangencia_tema": <true|false>, "situacoes_nota_zero": '
+                        '[{"numero": <número da lista>, "trecho": "<trecho literal, se houver>", "motivo": "..."}]')
     mot = f"\n\nTextos motivadores (não conte como produção própria o que for copiado deles):\n{motivators}" if motivators.strip() else ""
     return (
         f"Você é o avaliador {reader}. Avalie de forma independente, como se ninguém mais fosse ler.\n\n"
-        f"Critérios oficiais (Inep, escala 0, 40, 80, 120, 160 ou 200 por competência):\n" + "\n".join(crit) + mot +
+        f"Critérios oficiais (Inep, escala 0, 40, 80, 120, 160 ou 200 por competência):\n" + "\n".join(crit) + extra + mot +
         f"\n\nRedação:\n{text}\n\n"
         'Responda com JSON: {"competencias": {"1": {"nota": <0|40|80|120|160|200>, "justificativa": "...", '
-        '"trechos_com_desvios": ["<trecho literal>"], "pontos_fortes": "...", "dicas": "..."}, "2": {...}, ..., "5": {...}}}')
+        '"trechos_com_desvios": ["<trecho literal>"], "pontos_fortes": "...", "dicas": "..."}, "2": {...}, ..., "5": {...}}'
+        + schema_extra + "}")
 
 
 def parse_reading(raw: str, text: str) -> dict:
+    """Valida uma leitura. Devolve {"c": {1..5: {...}}, "tangencia": bool, "zero": [...], "ajustes": [...]}.
+
+    Regras aplicadas em código, e não pedidas ao modelo: nota fora da escala é erro; citação que não está
+    no texto é descartada; situação de nota zero fora da lista oficial (ou que o texto digitado não permite
+    apontar) é ignorada; se o modelo apontar tangenciamento, as Competências 2, 3 e 5 ficam em no máximo 40."""
     s, e = raw.find("{"), raw.rfind("}")
     if s < 0 or e <= s:
         raise EssayError("a resposta do modelo não contém JSON")
     try:
-        data = json.loads(raw[s:e + 1])["competencias"]
+        root = json.loads(raw[s:e + 1])
+        data = root["competencias"]
     except (json.JSONDecodeError, KeyError, TypeError):
         raise EssayError("JSON fora do formato esperado") from None
+    if not isinstance(root, dict) or not isinstance(data, dict):
+        raise EssayError("JSON fora do formato esperado")
     flat = re.sub(r"\s+", " ", text)
+    inside = lambda q: isinstance(q, str) and bool(q.strip()) and re.sub(r"\s+", " ", q).strip() in flat
     out = {}
     for n in COMPETENCIES:
         c = data.get(str(n))
         if not isinstance(c, dict) or c.get("nota") not in SCALE or isinstance(c.get("nota"), bool):
             raise EssayError(f"competência {n}: nota ausente ou fora da escala")
-        quotes = [q for q in (c.get("trechos_com_desvios") or []) if isinstance(q, str) and q.strip()
-                  and re.sub(r"\s+", " ", q).strip() in flat]          # descarta citação inventada
+        quotes = [q for q in (c.get("trechos_com_desvios") or []) if inside(q)]          # descarta citação inventada
         out[n] = {"nota": c["nota"], "justificativa": str(c.get("justificativa", "")).strip(),
                   "trechos_com_desvios": quotes, "pontos_fortes": str(c.get("pontos_fortes", "")).strip(),
                   "dicas": str(c.get("dicas", "")).strip()}
-    return out
+    adjustments = []
+    tangent = root.get("tangencia_tema") is True
+    if tangent:
+        for n in CAP_TANGENCIAMENTO:
+            if out[n]["nota"] > CAP_POINTS:
+                adjustments.append(f"Competência {n}: de {out[n]['nota']} para {CAP_POINTS} (tangenciamento ao tema, regra da Cartilha).")
+                out[n]["nota"] = CAP_POINTS
+    zero = []
+    for item in root.get("situacoes_nota_zero") or []:
+        num = item.get("numero") if isinstance(item, dict) else None
+        if isinstance(num, int) and not isinstance(num, bool) and num in AI_ZERO:
+            quote = item.get("trecho")
+            zero.append({"numero": num, "trecho": quote.strip() if inside(quote) else "",
+                         "motivo": str(item.get("motivo", "")).strip()})
+    return {"c": out, "tangencia": tangent, "zero": zero, "ajustes": adjustments}
 
 
 def combine(readings: list[dict], cfg: RedacaoCfg) -> dict:
@@ -226,22 +333,40 @@ def provider_validated(conn: sqlite3.Connection, name: str) -> bool:
     return bool(row and row["validado_redacao"])
 
 
+def merge_zero(readings: list[dict], guidance: Guidance | None) -> list[dict]:
+    """Junta as situações de nota zero apontadas pelas duas leituras, com quantas leituras apontaram cada uma."""
+    merged: dict[int, dict] = {}
+    for r in readings:
+        for z in r["zero"]:
+            m = merged.setdefault(z["numero"], {"numero": z["numero"], "leituras": 0, "trechos": [], "motivos": []})
+            m["leituras"] += 1
+            if z["trecho"] and z["trecho"] not in m["trechos"]:
+                m["trechos"].append(z["trecho"])
+            if z["motivo"] and z["motivo"] not in m["motivos"]:
+                m["motivos"].append(z["motivo"])
+    for m in merged.values():
+        m["situacao"] = guidance.situacoes[m["numero"]] if guidance else ""
+        m["aviso"] = "Possível situação de nota zero apontada pela IA; só a banca decide, confira com um professor."
+    return sorted(merged.values(), key=lambda m: m["numero"])
+
+
 def ai_review(conn: sqlite3.Connection, provider: Provider, criteria: Criteria, text: str, motivators: str,
-              cfg: RedacaoCfg, *, consent: bool) -> dict:
+              cfg: RedacaoCfg, *, consent: bool, guidance: Guidance | None = None) -> dict:
     """Duas leituras independentes. Sem provedor validado, devolve só o feedback (sem notas)."""
     if not text.strip():
         raise EssayError("escreva o texto da redação")
     readings = []
     for reader in (1, 2):
-        raw = provider.generate(build_prompt(criteria, text, motivators, reader), system=SYSTEM,
-                                max_tokens=3000, student_text=True, consent=consent)
+        raw = provider.generate(build_prompt(criteria, text, motivators, reader, guidance), system=SYSTEM,
+                                max_tokens=3500, student_text=True, consent=consent)
         readings.append(parse_reading(raw, text))
     validated = provider_validated(conn, provider.nome)
-    combined = combine(readings, cfg)
-    feedback = {n: {k: [r[n][k] for r in readings] for k in ("justificativa", "trechos_com_desvios", "pontos_fortes", "dicas")}
+    combined = combine([r["c"] for r in readings], cfg)
+    feedback = {n: {k: [r["c"][n][k] for r in readings] for k in ("justificativa", "trechos_com_desvios", "pontos_fortes", "dicas")}
                 for n in COMPETENCIES}
     out = {"aviso": WARNING, "provedor": f"{provider.nome}:{provider.modelo}", "validado": validated,
-           "feedback": feedback, "leituras": 2}
+           "feedback": feedback, "leituras": 2, "situacoes_nota_zero": merge_zero(readings, guidance),
+           "tangencia_tema": sum(1 for r in readings if r["tangencia"]), "ajustes": [a for r in readings for a in r["ajustes"]]}
     if validated:
         out["nota"] = combined
     else:
@@ -253,7 +378,7 @@ def ai_review(conn: sqlite3.Connection, provider: Provider, criteria: Criteria, 
 
 # ----------------------------------------------------------- validação do provedor
 def validate_provider(conn: sqlite3.Connection, provider: Provider, criteria: Criteria,
-                      dataset: list[dict], cfg: RedacaoCfg, *, consent: bool) -> dict:
+                      dataset: list[dict], cfg: RedacaoCfg, *, consent: bool, guidance: Guidance | None = None) -> dict:
     """Mede a diferença entre a nota da IA e a nota oficial. `dataset`: [{"texto", "notas": {1..5}}].
     Só marca `validado_redacao=1` se houver redações suficientes, notas variadas e erro dentro do limite."""
     dataset = [{**d, "notas": {int(k): int(v) for k, v in d["notas"].items()}} for d in dataset]
@@ -269,9 +394,9 @@ def validate_provider(conn: sqlite3.Connection, provider: Provider, criteria: Cr
     for d in dataset:
         readings = []
         for reader in (1, 2):
-            raw = provider.generate(build_prompt(criteria, d["texto"], d.get("motivadores", ""), reader),
-                                    system=SYSTEM, max_tokens=3000, student_text=True, consent=consent)
-            readings.append(parse_reading(raw, d["texto"]))
+            raw = provider.generate(build_prompt(criteria, d["texto"], d.get("motivadores", ""), reader, guidance),
+                                    system=SYSTEM, max_tokens=3500, student_text=True, consent=consent)
+            readings.append(parse_reading(raw, d["texto"])["c"])
         comb = combine(readings, cfg)
         for n in COMPETENCIES:
             errs[n].append(comb["competencias"][n] - d["notas"][n])
@@ -309,5 +434,6 @@ def save_essay(conn: sqlite3.Connection, text: str, now: datetime, *, lines: int
     return int(cur.lastrowid)
 
 
-__all__ = ["Criteria", "load_criteria", "criteria_view", "analyze", "self_assess", "ai_review", "combine",
-           "validate_provider", "save_essay", "provider_validated", "EssayError", "WARNING"]
+__all__ = ["Criteria", "Guidance", "load_criteria", "load_guidance", "criteria_view", "guidance_view", "select_passages",
+           "analyze", "self_assess", "ai_review", "combine", "validate_provider", "save_essay", "provider_validated",
+           "EssayError", "WARNING"]

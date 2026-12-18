@@ -113,3 +113,119 @@ def read_pdf_pages(path: str | Path) -> list[str]:
     import pymupdf
 
     return [p.get_text() for p in pymupdf.open(str(path))]
+
+
+# ------------------------------------------------------------------ orientações
+_BULLET = re.compile(r"^[•·]\s*")
+_SENT_END = re.compile(r"(?<=[.!?:;])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ•])")
+MAX_PASSAGE = 700
+
+
+def _is_noise(line: str) -> bool:
+    return bool(_NOISE.match(line)) or line.startswith(("=== ",))
+
+
+def parse_zero_situations(pages: list[str]) -> list[dict]:
+    """A lista oficial de razões para nota 0 (cada marcador da Cartilha vira um item)."""
+    for pno, page in enumerate(pages, 1):
+        if "QUAIS AS RAZÕES PARA SE ATRIBUIR NOTA 0" not in page:
+            continue
+        lines = page.split("\n")
+        start = next(i for i, ln in enumerate(lines) if "QUAIS AS RAZÕES PARA SE ATRIBUIR NOTA 0" in ln)
+        items: list[str] = []
+        for raw in lines[start + 2:]:
+            line = _clean(raw).strip()
+            if line.startswith("IMPORTANTE"):
+                break
+            if _is_noise(line) or not line:
+                continue
+            if _BULLET.match(line):
+                items.append(_BULLET.sub("", line))
+            elif items:
+                items[-1] += " " + line
+        if len(items) >= 8:
+            return [{"numero": i, "texto": re.sub(r"\s+", " ", t).strip(), "pagina_pdf": pno}
+                    for i, t in enumerate(items, 1)]
+    raise CriteriaError("lista de situações de nota zero não encontrada")
+
+
+def parse_guidance(pages: list[str], levels: dict[int, dict]) -> dict[int, list[dict]]:
+    """Texto explicativo de cada competência (seções 1.1 a 1.5), em trechos de até ~700 caracteres,
+    sem os quadros de níveis (que já estão em `criterios`). Cada trecho guarda a página do PDF."""
+    sections: dict[int, list[tuple[int, str]]] = {}
+    section: int | None = None
+    for pno, page in enumerate(pages, 1):
+        for raw in page.split("\n"):
+            line = _clean(raw).strip()
+            m = _SECTION.match(line)
+            if m:
+                section = int(m.group(2))
+                sections.setdefault(section, [])
+                continue
+            if section is None:
+                continue
+            if re.match(r"^1\.6\s", line):
+                section = None
+                continue
+            if line and not _is_noise(line) and not _LEVEL.match(line):
+                sections[section].append((pno, line))
+    out: dict[int, list[dict]] = {}
+    for n, lines in sections.items():
+        text = ""
+        marks: list[tuple[int, int]] = []          # (posição no texto, página)
+        for pno, line in lines:
+            marks.append((len(text), pno))
+            text += line + " "
+        text = re.sub(r"\s+", " ", text)
+        # (as posições mudam ao normalizar; recalculamos pela proporção só para a página aproximada)
+        for desc in levels.get(n, {}).get("niveis", {}).values():
+            text = text.replace(desc, " ")
+        text = re.sub(r"\b(?:200|160|120|80|40) pontos\b|\b0 ponto\b", " ", text)
+        text = re.sub(r"\s+", " ", text).strip()
+        sentences = [s.strip() for s in _SENT_END.split(text) if s.strip()]
+        passages, cur = [], ""
+        for s in sentences:
+            if cur and len(cur) + len(s) + 1 > MAX_PASSAGE:
+                passages.append(cur)
+                cur = s
+            else:
+                cur = (cur + " " + s).strip()
+        if cur:
+            passages.append(cur)
+        total = max(1, len(text))
+        first_page, last_page = lines[0][0], lines[-1][0]
+        pos = 0
+        out[n] = []
+        for p in passages:
+            page_est = first_page + round((last_page - first_page) * pos / total)
+            out[n].append({"pagina_pdf": page_est, "texto": p})
+            pos += len(p) + 1
+    return out
+
+
+def find_rules(pages: list[str]) -> list[dict]:
+    """Frases oficiais com regras que o app aplica em código (para citar a origem)."""
+    wanted = {
+        "tangenciamento": "impedindo que a redação receba nota acima de 40 pontos em todas essas competências",
+        "fuga_tipo": "ela não será avaliada em nenhuma das competências",
+        "copia": "linhas com cópia aquelas compostas, integral ou parcialmente",
+    }
+    out = []
+    flat = []
+    for pno, page in enumerate(pages, 1):
+        kept = [ln for ln in (_clean(x).strip() for x in page.split(chr(10))) if ln and not _is_noise(ln)]
+        flat.append((pno, re.sub(r"\s+", " ", " ".join(kept))))
+    for key, needle in wanted.items():
+        for pno, text in flat:
+            i = text.find(needle)
+            if i >= 0:
+                prev = text.rfind(". ", 0, i)
+                start = prev + 2 if prev >= 0 else 0
+                end = text.find(". ", i)
+                sentence = text[start:(end + 1 if end > 0 else len(text))].strip()
+                sentence = re.sub(r"^(?:IMPORTANTE!|FICA ATENTO!)\s*", "", sentence)
+                out.append({"regra": key, "pagina_pdf": pno, "texto": sentence})
+                break
+        else:
+            raise CriteriaError(f"regra não encontrada na Cartilha: {key}")
+    return out

@@ -57,7 +57,11 @@
 - Busca na web de hospedagem gratuita: fontes são blogs; precisa conferir nas páginas oficiais.
 
 ## 17/12/2026 (extensões da Fatia 6: redação e habilidade compartilhada)
-- **Redação:** baixei a Cartilha e os manuais; só a Cartilha foi lida (os manuais e o PDF de nota zero ficaram baixados, sem uso). Achei na Cartilha a licença de reprodução, as regras de nota zero e de discrepância, e extraí por programa os níveis das 5 competências (conferi o texto de C2 nível 0: o parser levava junto a caixa "FICA ATENTO"; corrigido). Camadas 1 e 2 funcionam sem IA. A camada 3 está testada com provedor falso; nenhum modelo real foi chamado.
+- **Redação:** baixei a Cartilha e os manuais; só a Cartilha foi lida nesta etapa (depois, na etapa de reforço, li os manuais só até achar o aviso de sigilo). Achei na Cartilha a licença de reprodução, as regras de nota zero e de discrepância, e extraí por programa os níveis das 5 competências (conferi o texto de C2 nível 0: o parser levava junto a caixa "FICA ATENTO"; corrigido). Camadas 1 e 2 funcionam sem IA. A camada 3 está testada com provedor falso; nenhum modelo real foi chamado.
 - **Achado:** as redações comentadas da Cartilha são todas nota 1.000 (e trazem nomes de pessoas); não servem para validar um provedor sozinhas. O script de validação exige notas variadas por isso.
 - **Habilidade compartilhada:** o passo do Elo agora se divide entre um rating geral e o desvio da habilidade. Com peso 0 a avaliação antiga sai idêntica. Medido em simulação de 30 assuntos: ganho modesto de calibração e de ranking no começo (D22). No banco real simulado, as 30 habilidades passaram a ser cobertas e a agenda deu mais tempo às fracas nos três alunos.
 - 296 testes passam.
+
+## 17/12/2026 (reforço da redação)
+- Li os manuais das competências e o de situações de nota zero até encontrar, na p. 2 de **todos**, o aviso de sigilo da FGV (material de capacitação de corretores: "não pode ser divulgado, distribuído, impresso ou utilizado" fora do curso). Parei aí: não extraí nem guardei conteúdo deles, apaguei os textos que tinha lido e não os usei (D24). Isso contraria o plano do prompt e fica como decisão sua (P24).
+- Reforcei a redação só com a Cartilha (licença de reprodução): orientações por competência (prompt e tela), as 12 situações de nota zero (checklist do aluno e alertas da IA, só as que um texto digitado permite avaliar) e a regra do tangenciamento aplicada em código. Teste de higiene proíbe o produto de referenciar os manuais.

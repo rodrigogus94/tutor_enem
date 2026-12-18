@@ -253,3 +253,116 @@ def test_save_essay_stores_layers_and_never_a_key(conn):
     row = conn.execute("SELECT * FROM essays WHERE id=?", (eid,)).fetchone()
     assert row["linhas"] == 12 and row["copia_detectada"] == 0 and json.loads(row["autoavaliacao"])["total"] == 120
     assert row["nota_ia"] is None and row["provedor"] is None
+
+
+# ------------------------------------------------------ orientações da Cartilha
+from tutor.essay import AI_ZERO, CAP_POINTS, build_prompt, guidance_view, load_guidance, parse_reading, select_passages
+from tutor.ingest.redacao import find_rules, parse_guidance, parse_zero_situations
+
+GUIDANCE = ROOT / "config" / "redacao_orientacoes.yaml"
+
+
+@pytest.fixture()
+def guidance():
+    return load_guidance(GUIDANCE)
+
+
+def test_guidance_file_is_complete_and_cites_the_cartilha(guidance):
+    assert sorted(guidance.situacoes) == list(range(1, 13)) and guidance.situacoes[1].startswith("fuga total ao tema")
+    assert "citada a fonte" in guidance.fonte["license"] and "cartilha" in guidance.fonte["locator"].lower()
+    assert "nota acima de 40 pontos" in guidance.regras["tangenciamento"]["texto"]
+    assert not guidance.regras["tangenciamento"]["texto"].startswith(("IMPORTANTE", "REDAÇÃO"))
+    assert all(len(v) >= 5 for v in guidance.competencias.values())
+
+
+def test_passage_selection_is_deterministic_ordered_and_within_budget(guidance):
+    a, b = select_passages(guidance, 5), select_passages(guidance, 5)
+    assert a == b and sum(len(p["texto"]) for p in a) <= 2200
+    pages = [p["pagina_pdf"] for p in a]
+    assert pages == sorted(pages)
+    assert select_passages(guidance, 1, budget=300) == [p for p in select_passages(guidance, 1, budget=300)]
+    view = guidance_view(guidance)
+    assert view["situacoes_que_a_ia_aponta"] == list(AI_ZERO) and len(view["competencias"]) == 5
+
+
+def test_parsers_read_the_zero_list_and_rules_even_with_page_noise():
+    page = "\n".join(["QUAIS AS RAZÕES PARA SE ATRIBUIR NOTA 0 (ZERO) A UMA REDAÇÃO?", "A redação receberá nota 0 se apresentar:"]
+                     + [f"•\t item {i} da lista" + (" que continua" if i == 2 else "") + (";" if i < 9 else ".") for i in range(1, 10)]
+                     + ["7", "REDAÇÃO DO ENEM 2022 ", "CARTILHA DO PARTICIPANTE", "IMPORTANTE!", "texto depois"])
+    items = parse_zero_situations([page])
+    assert len(items) == 9 and items[1]["texto"] == "item 2 da lista que continua;" and items[0]["numero"] == 1
+    pages = ["IMPORTANTE! Conforme previsto, o tangenciamento afeta o resto, impedindo que a redação receba nota acima de 40 pontos em todas essas competências. Fim.",
+             "FICA ATENTO! Se sua redação apresentar fuga, ela não será avaliada em nenhuma das competências, e a nota será zero.",
+             "São consideradas linhas com cópia aquelas compostas, integral ou parcialmente, por trechos de cópia."]
+    rules = {r["regra"]: r for r in find_rules(pages)}
+    assert rules["tangenciamento"]["texto"].startswith("Conforme previsto") and rules["fuga_tipo"]["pagina_pdf"] == 2
+
+
+@pytest.mark.skipif(not CARTILHA.exists(), reason="cartilha não baixada (data/raw)")
+def test_real_booklet_matches_the_committed_guidance_file(guidance):
+    pages = read_pdf_pages(CARTILHA)
+    assert {s["numero"]: s["texto"] for s in parse_zero_situations(pages)} == guidance.situacoes
+    fresh = parse_guidance(pages, parse_levels(pages))
+    assert {n: [p["texto"] for p in v] for n, v in fresh.items()} == {n: [p["texto"] for p in v] for n, v in guidance.competencias.items()}
+    assert {r["regra"]: r["texto"] for r in find_rules(pages)} == {k: v["texto"] for k, v in guidance.regras.items()}
+
+
+def test_self_assessment_zero_situations_and_tangencial_cap():
+    levels = {1: 160, 2: 160, 3: 120, 4: 160, 5: 120}
+    plain = self_assess(levels)
+    assert plain["total"] == 720 and plain["ajustes"] == [] and "possivel_nota_zero" not in plain
+    zero = self_assess(levels, zero_situations=[1, 7, 1])
+    assert zero["possivel_nota_zero"] and zero["situacoes_zero"] == [1, 7] and "nota 0" in zero["aviso_zero"] and zero["total"] == 720
+    tang = self_assess(levels, tangencia=True)
+    assert tang["competencias"] == {1: 160, 2: CAP_POINTS, 3: CAP_POINTS, 4: 160, 5: CAP_POINTS} and tang["total"] == 440
+    assert len(tang["ajustes"]) == 3
+    with pytest.raises(EssayError, match="1 a 12"):
+        self_assess(levels, zero_situations=[13])
+
+
+def test_prompt_carries_official_guidance_rule_and_only_assessable_zero_situations(guidance, criteria):
+    p = build_prompt(criteria, own_text(), "", 1, guidance)
+    assert "Orientações oficiais da Cartilha" in p and "impedindo que a redação receba nota acima de 40" in p
+    assert guidance.situacoes[1] in p and guidance.situacoes[10] in p
+    assert guidance.situacoes[3] not in p and guidance.situacoes[11] not in p      # extensão, cópia e folha em branco não são do modelo
+    assert "tangencia_tema" in p
+    assert "Orientações oficiais" not in build_prompt(criteria, own_text(), "", 1)  # sem orientações, o prompt antigo
+
+
+def reading_json(notes, **extra):
+    comp = {str(n): {"nota": notes[n - 1], "justificativa": "j", "trechos_com_desvios": [], "pontos_fortes": "p", "dicas": "d"} for n in range(1, 6)}
+    return json.dumps({"competencias": comp, **extra}, ensure_ascii=False)
+
+
+def test_tangencial_flag_caps_competencies_2_3_5_in_code_not_by_trusting_the_model():
+    r = parse_reading(reading_json([160, 160, 160, 160, 160], tangencia_tema=True), own_text())
+    assert [r["c"][n]["nota"] for n in range(1, 6)] == [160, 40, 40, 160, 40] and len(r["ajustes"]) == 3 and r["tangencia"]
+    ok = parse_reading(reading_json([160] * 5, tangencia_tema=False), own_text())
+    assert ok["ajustes"] == [] and ok["c"][2]["nota"] == 160
+    low = parse_reading(reading_json([160, 40, 0, 160, 40], tangencia_tema=True), own_text())
+    assert low["ajustes"] == []                                      # nada acima de 40: nada a limitar
+
+
+def test_zero_situations_from_the_model_are_filtered_to_the_official_assessable_list():
+    quote = "A desigualdade no acesso a documentos básicos"
+    raw = reading_json([120] * 5, situacoes_nota_zero=[
+        {"numero": 1, "trecho": quote, "motivo": "fuga"},
+        {"numero": 3, "trecho": "x", "motivo": "extensão: não é função do modelo"},
+        {"numero": 99, "trecho": "x", "motivo": "inexistente"},
+        {"numero": "2", "motivo": "tipo errado de dado"},
+        {"numero": 8, "trecho": "frase que não existe no texto", "motivo": "ofensa"},
+        "lixo"])
+    z = parse_reading(raw, own_text())["zero"]
+    assert [(x["numero"], x["trecho"]) for x in z] == [(1, quote), (8, "")]      # citação inventada é removida, a situação fica sem trecho
+
+
+def test_ai_review_merges_zero_flags_and_reports_adjustments(conn, guidance, criteria):
+    quote = "A desigualdade no acesso a documentos básicos"
+    r1 = reading_json([120] * 5, tangencia_tema=True, situacoes_nota_zero=[{"numero": 1, "trecho": quote, "motivo": "a"}])
+    r2 = reading_json([120] * 5, tangencia_tema=False, situacoes_nota_zero=[{"numero": 1, "trecho": quote, "motivo": "b"}, {"numero": 7, "trecho": "", "motivo": "c"}])
+    out = ai_review(conn, Reader([r1, r2]), criteria, own_text(), "", CFG, consent=False, guidance=guidance)
+    zero = {z["numero"]: z for z in out["situacoes_nota_zero"]}
+    assert zero[1]["leituras"] == 2 and zero[1]["motivos"] == ["a", "b"] and zero[1]["trechos"] == [quote]
+    assert zero[7]["leituras"] == 1 and zero[1]["situacao"].startswith("fuga total ao tema") and "só a banca decide" in zero[1]["aviso"]
+    assert out["tangencia_tema"] == 1 and len(out["ajustes"]) == 3          # só a leitura 1 apontou; ajustou C2, C3 e C5
+    assert out["nota"] is None                                              # não validado: sem nota, mesmo com os alertas

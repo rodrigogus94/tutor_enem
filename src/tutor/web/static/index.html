@@ -228,14 +228,24 @@ async function renderEssay() {
   };
   const fields = crit.competencias.map(c => el("fieldset", {style: "border:1px solid var(--line);border-radius:8px;margin:.6rem 0"},
     el("legend", {}, `Competência ${c.numero}: ${c.titulo}`),
+    el("details", {}, el("summary", {}, "Pontos de atenção (Cartilha do Participante)"),
+      ...(crit.orientacoes.competencias[c.numero] || []).map(p => el("p", {class: "meta"}, p.texto + ` (PDF p. ${p.pagina_pdf})`))),
     ...c.niveis.map(n => el("label", {style: "display:block;padding:.2rem 0"}, el("input", {type: "radio", name: "c" + c.numero, value: n.pontos}), ` ${n.pontos} pontos: ${n.texto}`))));
+  const o = crit.orientacoes;
+  const zeroBox = el("fieldset", {style: "border:1px solid var(--line);border-radius:8px;margin:.6rem 0"},
+    el("legend", {}, "Situações de nota zero (Cartilha do Inep): alguma se aplica ao seu texto?"),
+    ...o.situacoes_nota_zero.map(z => el("label", {style: "display:block;padding:.15rem 0"}, el("input", {type: "checkbox", name: "zero", value: z.numero}), ` ${z.numero}. ${z.texto}`)),
+    el("label", {style: "display:block;padding:.4rem 0"}, el("input", {type: "checkbox", id: "r-tang"}), " Meu texto tangencia o tema (trata só do assunto mais amplo). ",
+      el("span", {class: "meta"}, o.regra_tangenciamento)));
   const selfOut = el("div", {"aria-live": "polite"});
   const selfAssess = async () => {
     const niveis = {};
     for (const c of crit.competencias) { const v = document.querySelector(`input[name=c${c.numero}]:checked`); if (v) niveis[c.numero] = +v.value; }
     try {
-      const r = await api("/api/redacao/autoavaliar", {texto: $("#r-texto").value, motivadores: $("#r-mot").value, niveis});
-      selfOut.replaceChildren(el("p", {class: "result ok"}, `Sua autoavaliação: ${r.total} de 1000 pontos.`), el("p", {class: "meta"}, "É a sua leitura dos critérios oficiais, não a nota do Inep. A banca tira a média de dois avaliadores."));
+      const zeros = [...document.querySelectorAll("input[name=zero]:checked")].map(x => +x.value);
+      const r = await api("/api/redacao/autoavaliar", {texto: $("#r-texto").value, motivadores: $("#r-mot").value, niveis, situacoes_zero: zeros, tangencia: $("#r-tang").checked});
+      selfOut.replaceChildren(el("p", {class: "result ok"}, `Sua autoavaliação: ${r.total} de 1000 pontos.`),
+        ...r.ajustes.map(a => el("p", {class: "result bad"}, a)), r.aviso_zero ? el("p", {class: "result bad"}, r.aviso_zero) : null, el("p", {class: "meta"}, "É a sua leitura dos critérios oficiais, não a nota do Inep. A banca tira a média de dois avaliadores."));
     } catch (e) { selfOut.replaceChildren(el("p", {class: "result bad"}, e.message.includes("cinco") ? "Marque o nível das cinco competências." : e.message)); }
   };
   const aiBox = el("div", {id: "r-ia"});
@@ -246,7 +256,7 @@ async function renderEssay() {
       el("details", {}, el("summary", {}, "Textos motivadores (opcional: cole para detectar cópia)"), area("r-mot", "Textos motivadores da proposta", 6)),
       el("p", {}, el("button", {class: "btn", onclick: analyze}, "Analisar linhas e cópia")), layer1,
       el("p", {class: "meta"}, "O texto fica só no seu computador (no modo demonstração nada é salvo).")),
-    el("div", {class: "card"}, el("h3", {}, "Autoavaliação com os critérios oficiais"), ...fields,
+    el("div", {class: "card"}, el("h3", {}, "Autoavaliação com os critérios oficiais"), ...fields, zeroBox,
       el("p", {}, el("button", {class: "btn", onclick: selfAssess}, "Calcular minha nota")), selfOut),
     el("div", {class: "card"}, el("h3", {}, "Correção por IA (opcional)"),
       el("p", {class: "result bad"}, "Nota estimada por IA, não é a nota do Inep; leve a redação a um professor."), aiBox));
@@ -265,6 +275,8 @@ async function refreshAI() {
       const r = await api("/api/redacao/ia", {texto: $("#r-texto").value, motivadores: $("#r-mot").value, consentimento: consent.checked});
       const n = r.nota;
       out.replaceChildren(el("p", {class: "result bad"}, r.aviso),
+        ...(r.situacoes_nota_zero || []).map(z => el("p", {class: "result bad"}, `Possível situação de nota zero (${z.numero}): ${z.situacao} Apontada em ${z.leituras} de 2 leituras. ${z.motivos.join(" ")} ${z.trechos.map(t => "“" + t + "”").join(" ")} ${z.aviso}`)),
+        r.tangencia_tema ? el("p", {class: "result bad"}, `A IA apontou tangenciamento ao tema em ${r.tangencia_tema} de 2 leituras: pela Cartilha, as Competências 2, 3 e 5 não passam de 40 pontos.`) : null,
         n ? el("div", {}, el("p", {}, el("strong", {class: "timer"}, `${Math.round(n.total)} de 1000`), n.faixa ? ` (faixa ${n.faixa[0]} a ${n.faixa[1]}, confiança baixa)` : ` (leituras: ${n.totais_das_leituras.join(" e ")})`),
           n.aviso_divergencia ? el("p", {class: "result bad"}, n.aviso_divergencia) : null,
           el("p", {class: "meta"}, Object.entries(n.competencias).map(([k, v]) => `C${k}: ${v}`).join(" · "))) : el("p", {class: "result bad"}, r.aviso_validacao),

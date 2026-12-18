@@ -24,7 +24,7 @@ import yaml
 
 from tutor import db
 from tutor.config import load_thresholds
-from tutor.essay import load_criteria, validate_provider
+from tutor.essay import load_criteria, load_guidance, validate_provider
 from tutor.providers import ProviderError, build_provider, load_provider_configs
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,7 +53,8 @@ def main() -> None:
     db.init_db(conn)
     thr = load_thresholds(ROOT / "config/limiares.yaml")
     result = validate_provider(conn, provider, load_criteria(ROOT / "config/redacao_criterios.yaml"),
-                               dataset, thr.redacao, consent=args.confirmo_envio)
+                               dataset, thr.redacao, consent=args.confirmo_envio,
+                               guidance=load_guidance(ROOT / "config/redacao_orientacoes.yaml"))
     print(json.dumps(result, ensure_ascii=False, indent=2))
     print("\nProvedor VALIDADO para nota." if result["aprovado"] else "\nProvedor NÃO validado: só feedback, sem nota.")
 
