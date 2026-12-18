@@ -153,7 +153,7 @@ def test_finish_builds_the_report_and_feeds_the_engine(conn, thr):
     assert rep["nota_pct"] == 50.0 and rep["duracao_min"] == 30.0
     assert sum(s["questoes"] for s in rep["por_habilidade"]) == 12
     assert rep["mais_fracas"] and rep["mais_fracas"][0]["taxa"] <= rep["mais_fracas"][-1]["taxa"]
-    assert rep["taxa_nacional"] is None and "A1" in rep["taxa_nacional_nota"]
+    assert rep["taxa_nacional"] is None and "fetch_results" in rep["taxa_nacional_nota"]
     assert "não" in rep["nota_tri"]
     # o motor aprendeu com as 10 respostas, não com as 2 em branco
     ctx = conn.execute("SELECT contexto, COUNT(*) n FROM attempts GROUP BY contexto").fetchall()

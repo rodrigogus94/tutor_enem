@@ -1,6 +1,6 @@
 {
   "fontes": {
-    "fontes": 19,
+    "fontes": 25,
     "fontes_invalidas": 0,
     "skills": {
       "total": 30,
@@ -142,5 +142,26 @@
       "resultado da copa do mundo de 2014",
       "como funciona o sistema solar"
     ]
+  },
+  "dados_nacionais": {
+    "questoes_com_taxa": 265,
+    "anos": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "taxa_media_por_ano": {
+      "2020": 0.293,
+      "2021": 0.296,
+      "2022": 0.296,
+      "2023": 0.326,
+      "2024": 0.288,
+      "2025": 0.321
+    },
+    "correlacao_b_oficial_x_taxa": -0.785,
+    "gabarito_e_a_mais_marcada": "151/265"
   }
 }

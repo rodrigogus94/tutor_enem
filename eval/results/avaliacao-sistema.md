@@ -4,7 +4,7 @@ Banco real (265 questões de Matemática, 2020 a 2025), cópia em memória, alun
 
 ## 1. Fontes
 
-- Fontes registradas: 19; inválidas pelo validador: **0**.
+- Fontes registradas: 25; inválidas pelo validador: **0**.
 - Registros com fonte: skills 30/30; items 265/265; explanations 0/0; alt_explanations 0/0; videos 0/0.
 - Questões cuja licença ainda está "A CONFIRMAR": **265 de 265**.
 
@@ -26,7 +26,14 @@ Aluno simulado, 7 dias, 20 questões por dia, mesma semente.
 - 30 provões de 45 questões (sementes diferentes): distância de distribuição de habilidades média **0.1019**, máxima 0.1019 (0 = igual às provas).
 - Dispersão de dificuldade do montado em relação ao banco inteiro: **0.954** (1 = igual).
 
-## 4. Busca nas fontes
+## 4. Dados nacionais (microdados do Inep)
+
+- Questões com taxa de acerto nacional e distribuição das alternativas: **265** (anos 2020, 2021, 2022, 2023, 2024, 2025).
+- Taxa média de acerto por ano: 2020: 29.3%; 2021: 29.6%; 2022: 29.6%; 2023: 32.6%; 2024: 28.8%; 2025: 32.1%.
+- Correlação de Spearman entre a dificuldade oficial (b) e a taxa de acerto: **-0.785** (negativa e forte confirma que as posições e os totais estão alinhados).
+- Questões em que a alternativa mais marcada é o gabarito: 151/265.
+
+## 5. Busca nas fontes
 
 - Perguntas com base no conteúdo: 14/18 respondidas. Sem resultado: volume de sólidos, razão e proporção, escala em mapas, equação do segundo grau.
 - Perguntas fora do tema: 13/15 recusadas. Responderam: resultado da copa do mundo de 2014, como funciona o sistema solar (achou questões de prova que de fato tratam do assunto; não há resposta inventada).

@@ -35,7 +35,7 @@ Lista viva. Atualizada em 17/12/2026 (após a Fatia 5). Cada item diz quem faz, 
 
 | # | Pendência | Quando |
 |---|---|---|
-| A1 | Taxa de acerto por item e distribuição das alternativas (arquivo de resultados de 1,7 GB, leitura em fluxo) | Depois do motor; Elo inicial usa o parâmetro `b` do Inep até lá |
+| A1 | ~~Taxa de acerto por item e distribuição das alternativas~~ **Feito: 2020 a 2025, 265 questões (D25)** | Concluída em 17/12/2026 |
 | A2 | Ler o Edital 2023 (durações e regras do dia de prova) | Fatia 5 (provão) |
 | A3 | Verificar link e licença das fontes didáticas candidatas (MEC RED, PNLD, TV Escola, Univesp). **Parcial (17/12):** busca na web não achou licença publicada para os vídeos da UNIVESP nem da TV Escola; MEC RED/PNLD não verificados | Fatia 4 (explicações com fonte e vídeos) |
 | A4 | Licença das redações comentadas da cartilha | Fatia 5 (redação com IA) |
@@ -72,7 +72,7 @@ Suba com `python scripts/serve.py --demo` (use o `.venv`). Marque o que passar e
 9. **Gerar explicações (P17, se tiver chave ou Ollama):** rode o script com `--limit 5` e leia o que foi gravado e o que foi rejeitado (o script lista os motivos). Depois responda errado uma questão que ganhou explicação e veja o bloco "Por que a X está certa/errada" com o rótulo "gerada por IA… ainda não revisada".
 10. **Celular:** abra a página pelo IP da máquina na mesma rede (com `--host 0.0.0.0`, por sua conta e risco na rede local) ou reduza a janela do navegador a ~360 px: dá para responder e usar o provão?
 11. **Docker (P16).**
-12. **Confira o que eu NÃO fiz:** classificador de tags e roteador (cortados, D20), redação, ablation por componente, taxa de acerto nacional (A1) e nota TRI (P19).
+12. **Confira o que eu NÃO fiz:** classificador de tags e roteador (cortados, D20), redação, ablation por componente, nota TRI (P19).
 
 ## Roteiro para me testar: habilidade compartilhada e redação
 Com `python scripts/serve.py --demo` (ou sem `--demo` para a redação salvar).
@@ -93,3 +93,8 @@ Com `python scripts/serve.py` (aba Redação).
 3. **Tangenciamento:** marque o campo e dê 160 em todas as competências: C2, C3 e C5 devem cair para 40, com a explicação.
 4. **IA (P21, se tiver provedor):** nas respostas, procure o bloco "Possível situação de nota zero": só devem aparecer as situações 1, 2, 7, 8, 9 ou 10, com o aviso de que só a banca decide. Escreva de propósito um texto narrativo (sem argumentação) e veja se a IA aponta a situação 2 e se aplica o teto do tangenciamento quando disser que há.
 5. **Decisão P24:** diga se quer pedir autorização ao Inep para usar os manuais dos corretores. Sem isso, nada deles entra no projeto. Se quiser, apague `data/raw/redacao/Competencia_*.pdf` e `Situacoes_nota_zero.pdf`.
+
+## Roteiro para me testar: dados nacionais (A1)
+1. Responda uma questão (aba Estudar): o feedback deve mostrar "Quem fez esta prova no Enem marcou: A: x% ..." e "acerto nacional: y%". Confira em 2 ou 3 questões se os percentuais somam 100% e se o acerto nacional bate com o percentual da alternativa certa.
+2. Faça um provão oficial (aba Provão) e abra o relatório: deve mostrar "Taxa de acerto nacional nestas questões: z%" (≈ 29% a 33% para a Matemática).
+3. Estranhou algum número? O dado vem do arquivo de resultados do Inep (FONTES.md, "A1"); se um percentual parecer absurdo numa questão específica, me diga qual.

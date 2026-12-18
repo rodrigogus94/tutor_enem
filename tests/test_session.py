@@ -160,7 +160,9 @@ def test_feedback_level_1_content(conn, thr):
     assert fb["distribuicao"] is None                      # ainda sem dados dos microdados
     conn.execute("INSERT INTO item_alt_stats VALUES (?,?,?,1)", (item, "A", 10))
     conn.execute("INSERT INTO item_alt_stats VALUES (?,?,?,1)", (item, "B", 30))
-    assert make(conn, thr).answer(item, "A")["distribuicao"] == {"A": 10, "B": 30}
+    fb2 = make(conn, thr).answer(item, "A")
+    assert fb2["distribuicao"] == {"A": 10, "B": 30} and fb2["distribuicao_pct"] == {"A": 25.0, "B": 75.0}
+    assert fb["taxa_acerto_nacional"] is None and fb["distribuicao_pct"] is None
 
 
 def test_invalid_answers_are_rejected(conn, thr):

@@ -76,6 +76,23 @@ Busca em 17/12/2026: **nenhuma licença publicada** foi encontrada para os víde
 - **Orientações da Cartilha usadas no lugar deles:** `config/redacao_orientacoes.yaml` (gerado de `scripts/import_redacao_criterios.py`) guarda, sem alteração, o texto explicativo de cada competência (seções 1.1 a 1.5, p. 13 a 25 do PDF), as 12 razões de nota zero (p. 8) e as frases das regras que o código aplica (tangenciamento, p. 17; fuga ao tema e tipo textual, p. 18; linhas com cópia, p. 9). Mesma licença da Cartilha.
 - **Redações comentadas da Cartilha:** são todas **nota 1.000** (amostra do Enem 2021) e trazem o nome dos participantes. Não foram copiadas para o repositório. Servem só como teto; para validar um provedor é preciso também redações com notas oficiais mais baixas, que ainda não tenho (P22).
 
+### Resultados dos participantes: taxa de acerto e distribuição das alternativas (A1)
+Lidos **em fluxo**, direto do ZIP remoto de cada ano (HTTP Range), por `scripts/fetch_results.py`. O arquivo de resultados (1,4 a 2,0 GB) **não foi salvo**: só os totais por prova e questão ficam em `data/raw/resultados_ANO.json` (sem dado de participante). Baixados ~0,4 GB por ano (~2,5 GB no total), acesso em 17/12/2026.
+
+| Ano | Arquivo lido no ZIP | Linhas | Participantes da prova importada | sha256 do resumo |
+|---|---|---|---|---|
+| 2020 | `MICRODADOS_ENEM_2020.csv` | 5.783.109 | 625.032 (prova 588) | `101b4b75ea52ca9447e1479a7f29d4c25eba744bb6b8a86ecc25aa403d09bc7d` |
+| 2021 | `MICRODADOS_ENEM_2021.csv` | 3.389.832 | 540.520 (prova 900) | `a5929e7a4dd263b75ea69c54bf452d5fd15b3f1e6e6a1c5d539de146442ad3ad` |
+| 2022 | `MICRODADOS_ENEM_2022.csv` | 3.476.105 | 578.696 (prova 1076) | `762ba8a2cb486780f06a930f3e079a2ce970fc1c92024cb1f1353db5b12f318b` |
+| 2023 | `MICRODADOS_ENEM_2023.csv` | 3.933.955 | 668.909 (prova 1212) | `46e675f693559c1600a4acc49d7fad3ea34a405fa8b1f780aa397a1f6fa6e147` |
+| 2024 | `RESULTADOS_2024.csv` | 4.332.944 | 747.639 (prova 1408) | `bcf51a83d57bd96721770a5492ffffe8c2a9c874b5a020ef4b14e90056619665` |
+| 2025 | `RESULTADOS_2025.csv` (Deflate64) | 4.810.772 | 794.416 (prova 1472) | `6a24654770ba7d04e6af13d15bec69f94e17d0ed0a9912afe056ddff17bc5c75` |
+
+- **Símbolos [lido, Dicionário 2023]:** `A` a `E`; `*` = dupla marcação; `.` = em branco; `TP_PRESENCA_MT = 1` = presente. Verificado só no dicionário de 2023; os outros anos seguem o mesmo layout (conferido pelo cabeçalho e pelo teste de alinhamento abaixo), mas os dicionários de 2020 a 2022, 2024 e 2025 não foram lidos.
+- **Definições:** participante = presente que fez a prova importada (CO_PROVA_MT; as versões adaptadas e a reaplicação ficam de fora); taxa de acerto = acertos ÷ participantes (em branco e dupla marcação contam como erro); "em branco" no banco = em branco + dupla marcação.
+- **Conferência de alinhamento:** a importação para se o gabarito do CSV divergir do banco; e a correlação de Spearman entre a dificuldade oficial `b` e a taxa de acerto é **-0,785** nas 265 questões (`eval/results/avaliacao-sistema.md`).
+- **Licença:** como as provas, "A CONFIRMAR" (o Leia-me não traz licença); só totais agregados foram gravados, mas o dado de origem é do Inep.
+
 ### Páginas oficiais consultadas
 | Página | URL | Situação |
 |---|---|---|
@@ -121,7 +138,7 @@ TODO: verificar link e licença de cada item antes de usar. Nenhum item delas es
 - [ ] **Pesquisa de licença** (autorizada pelo Rodrigo): alcance da CC BY-ND 3.0 sobre provas, imagens de questões e uso em demo pública.
 - [ ] Ler os Leia-me de 2020 a 2022, 2024 e 2025 (baixados, não lidos)
 - [x] Ler o `Edital_Enem_2023_Impresso.pdf` (durações e regras do dia de prova, para o provão) — feito em 17/12/2026, ver seção acima.
-- [ ] Baixar o arquivo de resultados (1,7 GB, leitura em fluxo) para calcular **taxa de acerto por item** e a **distribuição das alternativas marcadas** (`TX_RESPOSTAS_MT`). Isso alimenta o Elo inicial e o feedback nível 1.
+- [x] Taxa de acerto por questão e distribuição das alternativas (arquivo de resultados, leitura em fluxo): feito para 2020 a 2025 em 17/12/2026, ver seção abaixo.
 - [ ] Licença das redações comentadas da cartilha (validação da correção por IA).
 - [x] Baixar a Matriz, calcular o hash e registrá-la como fonte.
 - [x] Encontrar links diretos dos PDFs de provas e gabaritos.

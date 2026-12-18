@@ -10,6 +10,7 @@ h11==0.16.0
 httpcore==1.0.9
 httpx==0.29.0
 idna==3.22
+inflate64==1.0.4
 iniconfig==2.3.1
 networkx==3.7
 numpy==2.5.5
@@ -29,7 +30,7 @@ pytest==9.2.0
 PyYAML==6.0.5
 starlette==1.10.0
 tabulate==0.10.0
--e git+https://github.com/rodrigogus94/tutor_enem.git@bddc8ea3c5e49ef8154b77ccc5e38d03048e36c6#egg=tutor_enem
+-e git+https://github.com/rodrigogus94/tutor_enem.git@0199fda7137219a76741f14c906eea2e82cb5fdb#egg=tutor_enem
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 uvicorn==0.58.0

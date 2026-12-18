@@ -11,6 +11,7 @@ dependencies = [
 # Só para importar PDFs (montagem do banco). O app em si não precisa disto.
 ingest = [
     "pymupdf==2.2",
+    "inflate64==1.0.4",   # só para ler o ZIP dos resultados de 2025 (Deflate64)
 ]
 # Interface web local (`scripts/serve.py`).
 web = [

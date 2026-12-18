@@ -211,6 +211,12 @@ class StudySession:
         c.commit()
         return self._feedback(row, marked, correct, skill)
 
+    @staticmethod
+    def _percent(dist: dict[str, int]) -> dict[str, float] | None:
+        """Porcentagem de participantes por alternativa (BRANCO = em branco ou dupla marcação)."""
+        total = sum(dist.values())
+        return {k: round(100.0 * v / total, 1) for k, v in dist.items()} if total else None
+
     def _feedback(self, row: sqlite3.Row, marked: str, correct: bool, skill: str) -> dict:
         """Feedback nível 1: sem gerar nada. Gabarito, marcada, habilidade e distribuição."""
         hab, fonte = self._skill_info(skill)
@@ -219,6 +225,7 @@ class StudySession:
             "SELECT alternativa, n FROM item_alt_stats WHERE item_id=? ORDER BY alternativa", (row["id"],))}
         return {"item_id": row["id"], "correta": correct, "marcada": marked,
                 "gabarito": row["gabarito"], "habilidade": hab, "imagem": row["imagem_path"],
-                "distribuicao": dist or None, "dominio": self.tutor.mastery(skill),
+                "distribuicao": dist or None, "distribuicao_pct": self._percent(dist),
+                "taxa_acerto_nacional": row["taxa_acerto_inep"], "dominio": self.tutor.mastery(skill),
                 "videos": [] if correct else self.videos_for(skill),
                 "explicacoes": explanations_for_feedback(self.conn, row["id"], marked, row["gabarito"])}

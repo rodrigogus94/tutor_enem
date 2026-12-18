@@ -246,7 +246,7 @@ def finish_exam(conn: sqlite3.Connection, thr: Thresholds, exam_id: int, now: da
         "em_branco": blank, "nota_pct": round(100 * hits / total, 1) if total else 0.0,
         "taxa_nacional": nacional,
         "taxa_nacional_nota": None if nacional is not None else
-            "indisponível: a taxa de acerto dos participantes ainda não foi carregada dos microdados (A1)",
+            "indisponível para estas questões: a taxa de acerto dos participantes não foi carregada (scripts/fetch_results.py)",
         "mais_fracas": [s for s in skills if s["taxa"] < 1.0][:5],
         "por_habilidade": skills,
         "alternativas_erradas_mais_marcadas": dict(wrong_marks.most_common(3)),

@@ -175,7 +175,9 @@ async function send(L) {
     const fb = await api("/api/responder", {item_id: it.id, marcada: L, tempo_s: Math.round((performance.now() - startedAt) / 100) / 10});
     document.querySelector(`#alts [data-l="${fb.gabarito}"]`).classList.add("ok");
     if (!fb.correta) document.querySelector(`#alts [data-l="${L}"]`).classList.add("bad");
-    const dist = fb.distribuicao ? el("p", {class: "meta"}, "Alternativas marcadas por quem fez a prova: " + Object.entries(fb.distribuicao).map(([k, v]) => `${k}: ${v}`).join(" · ")) : null;
+    const pct = fb.distribuicao_pct;
+    const dist = pct ? el("p", {class: "meta"}, "Quem fez esta prova no Enem marcou: " + Object.entries(pct).map(([k, v]) => `${k === "BRANCO" ? "em branco ou dupla marcação" : k}: ${v}%`).join(" · ") +
+      (fb.taxa_acerto_nacional ? ` · acerto nacional: ${Math.round(fb.taxa_acerto_nacional * 100)}%` : "")) : null;
     $("#fb").replaceChildren(
       el("div", {class: "result " + (fb.correta ? "ok" : "bad"), role: "status"}, fb.correta ? `Correto! O gabarito é ${fb.gabarito}.` : `Você marcou ${fb.marcada}; o gabarito é ${fb.gabarito}.`),
       el("p", {}, `Habilidade avaliada: ${fb.habilidade.area}-${fb.habilidade.codigo}. ${fb.habilidade.descricao}`),

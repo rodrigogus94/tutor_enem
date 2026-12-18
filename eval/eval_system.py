@@ -40,6 +40,11 @@ OUT_OF_SCOPE = ["quem descobriu o Brasil", "capital da França", "resultado da c
                 "como cozinhar arroz soltinho", "linguagem de programação Python", "quem foi Napoleão"]
 
 
+def load_stats_copy() -> sqlite3.Connection:
+    """Cópia do banco COM os totais dos microdados (load_copy limpa só o estado do aluno, então serve também)."""
+    return load_copy()
+
+
 def load_copy() -> sqlite3.Connection:
     src = sqlite3.connect(str(DB))
     conn = db.connect(":memory:")
@@ -172,6 +177,28 @@ def evaluate_mock(conn: sqlite3.Connection) -> dict:
             "dispersao_dificuldade_relativa_media": round(statistics.mean(spread), 3)}
 
 
+# ------------------------------------------------------------ dados nacionais
+def evaluate_national(conn: sqlite3.Connection) -> dict:
+    """Confere os totais dos microdados contra a dificuldade oficial (b): quanto maior o b, menor o acerto."""
+    rows = conn.execute("SELECT i.id, i.ano, i.gabarito, i.nu_param_b b, i.taxa_acerto_inep t FROM items i"
+                        " WHERE i.taxa_acerto_inep IS NOT NULL").fetchall()
+    if not rows:
+        return {"questoes_com_taxa": 0}
+    by_year: dict[int, list[float]] = {}
+    for r in rows:
+        by_year.setdefault(r["ano"], []).append(r["t"])
+    both = [r for r in rows if r["b"] is not None]
+    top_correct = 0
+    for r in rows:
+        dist = {x["alternativa"]: x["n"] for x in conn.execute(
+            "SELECT alternativa, n FROM item_alt_stats WHERE item_id=? AND alternativa <> 'BRANCO'", (r["id"],))}
+        top_correct += int(bool(dist) and max(dist, key=dist.get) == r["gabarito"])
+    return {"questoes_com_taxa": len(rows), "anos": sorted(by_year),
+            "taxa_media_por_ano": {str(y): round(statistics.mean(v), 3) for y, v in sorted(by_year.items())},
+            "correlacao_b_oficial_x_taxa": round(_spearman([r["b"] for r in both], [r["t"] for r in both]), 3) if len(both) > 2 else None,
+            "gabarito_e_a_mais_marcada": f"{top_correct}/{len(rows)}"}
+
+
 # ------------------------------------------------------------------- busca
 def evaluate_search(conn: sqlite3.Connection) -> dict:
     hits = [search.search(conn, q) for q in IN_SCOPE]
@@ -183,6 +210,15 @@ def evaluate_search(conn: sqlite3.Connection) -> dict:
             "respostas_com_fonte_e_trecho": f"{sum(1 for x in every if x['fonte'] and x['trecho'])}/{len(every)}",
             "nao_respondidas_com_base": [q for q, r in zip(IN_SCOPE, hits) if not r["resultados"]],
             "respondidas_sem_base": [q for q, r in zip(OUT_OF_SCOPE, refusals) if r["resultados"]]}
+
+
+def national_lines(d: dict) -> list[str]:
+    if not d.get("questoes_com_taxa"):
+        return ["- Ainda não carregados (`python scripts/fetch_results.py --year ANO`)."]
+    return [f"- Questões com taxa de acerto nacional e distribuição das alternativas: **{d['questoes_com_taxa']}** (anos {', '.join(map(str, d['anos']))}).",
+            "- Taxa média de acerto por ano: " + "; ".join(f"{y}: {v:.1%}" for y, v in d["taxa_media_por_ano"].items()) + ".",
+            f"- Correlação de Spearman entre a dificuldade oficial (b) e a taxa de acerto: **{d['correlacao_b_oficial_x_taxa']}** (negativa e forte confirma que as posições e os totais estão alinhados).",
+            f"- Questões em que a alternativa mais marcada é o gabarito: {d['gabarito_e_a_mais_marcada']}."]
 
 
 def render_markdown(r: dict) -> str:
@@ -210,7 +246,8 @@ def render_markdown(r: dict) -> str:
             f"- {pm['provoes_testados']} provões de 45 questões (sementes diferentes): distância de distribuição de habilidades "
             f"média **{pm['distancia_media']}**, máxima {pm['distancia_maxima']} (0 = igual às provas).",
             f"- Dispersão de dificuldade do montado em relação ao banco inteiro: **{pm['dispersao_dificuldade_relativa_media']}** (1 = igual).", "",
-            "## 4. Busca nas fontes", "",
+            "## 4. Dados nacionais (microdados do Inep)", "", *national_lines(r["dados_nacionais"]), "",
+            "## 5. Busca nas fontes", "",
             f"- Perguntas com base no conteúdo: {bu['respondidas']}/{bu['perguntas_com_base']} respondidas. Sem resultado: {', '.join(bu['nao_respondidas_com_base']) or 'nenhuma'}.",
             f"- Perguntas fora do tema: {bu['recusadas']}/{bu['perguntas_sem_base']} recusadas. Responderam: {', '.join(bu['respondidas_sem_base']) or 'nenhuma'} "
             "(achou questões de prova que de fato tratam do assunto; não há resposta inventada).",
@@ -222,7 +259,8 @@ def main() -> None:
     thr = load_thresholds(ROOT / "config" / "limiares.yaml")
     conn = load_copy()
     result = {"fontes": audit_sources(conn), "agenda": evaluate_agenda(thr),
-              "provao_montado": evaluate_mock(conn), "busca": evaluate_search(conn)}
+              "provao_montado": evaluate_mock(conn), "busca": evaluate_search(conn),
+              "dados_nacionais": evaluate_national(load_stats_copy())}
     OUT.mkdir(exist_ok=True)
     (OUT / "avaliacao-sistema.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "avaliacao-sistema.md").write_text(render_markdown(result), encoding="utf-8")
