@@ -10,6 +10,7 @@ Quem decide é o código; o modelo só redige a resposta a partir dos trechos re
 """
 from __future__ import annotations
 
+import datetime as dt
 import logging
 import re
 from collections import Counter
@@ -19,6 +20,7 @@ from typing import Callable
 
 import yaml
 
+from tutor.ai import planner as pl
 from tutor.ai import specialist as sp
 from tutor.ai.corpus import AREA_NAMES, Corpus, Topic
 from tutor.ai.guardrails import guard_output, sanitize_history, scan_input, strip_hidden
@@ -40,7 +42,8 @@ LABEL_BLOCKED = "Pedido bloqueado pela segurança"
 
 
 def label_generated(model: str) -> str:
-    return f"Gerada por IA ({model}), não revisada por um professor"
+    """O aluno não precisa saber qual modelo respondeu (o nome do modelo vai só no campo `modelo`, para o registro interno)."""
+    return "Gerada por inteligência artificial, não revisada por um professor. Para dúvidas aprofundadas, procure um professor."
 
 
 @dataclass(frozen=True)
@@ -244,7 +247,7 @@ class Orchestrator:
             return {"tipo": "erro", "erro": "Você acertou esta questão."}
         if len(statement.strip()) < 30:
             return {"tipo": "erro", "erro": "Este banco não tem o texto da questão (só a imagem), então não dá para gerar a explicação."}
-        cands = self.corpus.topics_by_skill(skill_code) or [t for t in self.corpus.topics if t.area == area]
+        cands = [t for t in self.corpus.topics_by_skill(skill_code) if t.area == area] or [t for t in self.corpus.topics if t.area == area]
         ranking = [r for r in self.router.rank(statement + " " + skill_text) if any(r[0] == c.area and r[1] == c.slug for c in cands)]
         a, t = (ranking[0][0], ranking[0][1]) if ranking else (cands[0].area, cands[0].slug)
         info = self._topic_info(a, t)
@@ -294,6 +297,71 @@ class Orchestrator:
         return {**base, "tipo": "resposta", "id": rid, "resposta": text, "fontes": sources, "citadas": sp.cited(text),
                 "origem": "gerada", "rotulo": label_generated(prov.modelo), "modelo": prov.modelo,
                 "tokens_in": gen.tokens_in, "tokens_out": gen.tokens_out, "custo_usd": cost}
+
+    # ----------------------------------------------------------- cronograma
+    def make_plan(self, *, start: str, end: str, weekdays: list[int], minutes: int, goal: str = "", done: list[str] | None = None,
+                  consent: bool = False, user_key: str | None = None) -> dict:
+        """Cronograma até o Enem. O código monta as datas (`planner.build_plan`); a IA, só com o aceite e um objetivo escrito,
+        decide as prioridades (peso por área e assuntos a reforçar), e o que ela devolve é validado antes de valer."""
+        try:
+            d0, d1 = dt.date.fromisoformat(str(start)), dt.date.fromisoformat(str(end))
+            wd = tuple(sorted({int(x) for x in weekdays}))
+            mins = int(minutes)
+        except (ValueError, TypeError):
+            return {"tipo": "erro", "erro": "Datas, dias da semana ou tempo por dia inválidos."}
+        err = pl.validate_request(d0, d1, wd, mins)
+        if err:
+            return {"tipo": "erro", "erro": err}
+        goal = re.sub(r"\s+", " ", strip_hidden(goal or "")).strip()
+        if len(goal) > 300:
+            return {"tipo": "erro", "erro": "O objetivo pode ter até 300 caracteres."}
+        if goal:
+            verdict = scan_input(goal, self.rules)
+            if verdict.blocked:
+                self._event("entrada_bloqueada", categorias=",".join(verdict.categories), padroes=",".join(verdict.ids), pontos=verdict.score, onde="cronograma")
+                return {"tipo": "bloqueada", "origem": "bloqueada", "rotulo": LABEL_BLOCKED,
+                        "resposta": "Não posso seguir esse tipo de pedido. Escreva só o seu objetivo de estudo, por exemplo: \"quero medicina e tenho dificuldade em Matemática\"."}
+        topics = [pl.PlanTopic(t.area, t.slug, t.name) for t in self.corpus.topics]
+        known = {t.slug for t in topics}
+        weights, priority = dict(pl.DEFAULT_WEIGHTS), ()
+        summary, tips, origin, note = "", list(pl.DEFAULT_TIPS), "padrao", ""
+        need_consent = False
+        if goal and not consent:
+            need_consent = True
+            note = "Para a IA considerar o seu objetivo preciso do seu aceite para enviar o texto ao provedor; este cronograma usa o padrão."
+        elif goal and self.over_budget():
+            note = "O limite de uso da IA de hoje foi atingido; este cronograma usa o padrão."
+        elif goal:
+            nonce = sp.new_nonce()
+            system = pl.SYSTEM_PLAN.format(nonce=nonce, canary=sp.CANARY)
+            try:
+                prov = self._provider(user_key)
+                gen = prov.generate_with_usage(pl.plan_prompt(topics, goal, (d1 - d0).days / 7, nonce), system=system, max_tokens=700,
+                                               student_text=True, consent=True)
+                store = next(iter(self.stores.values()))
+                store.record_usage(prov.nome, prov.modelo, gen.tokens_in, gen.tokens_out, self.cost(prov.modelo, gen.tokens_in, gen.tokens_out))
+                parsed = pl.parse_priorities(gen.text, topics, sp.CANARY)
+                weights, priority, summary, tips = parsed["pesos"], parsed["prioridade"], parsed["resumo"], parsed["dicas"] or tips
+                origin = "ia"
+                self._event("plano_ia")
+            except ProviderError as e:
+                note = f"A IA não está disponível agora ({_short(e)}); este cronograma usa o padrão."
+            except ValueError as e:
+                self._event("plano_ia_invalido", motivo=str(e))
+                note = "A IA devolveu prioridades que não passaram na conferência; este cronograma usa o padrão."
+        if origin == "padrao":
+            self._event("plano_padrao")
+        plan = pl.build_plan(topics, pl.PlanRequest(d0, d1, wd, mins, weights, priority, frozenset(s for s in (done or []) if s in known)))
+        names = {t.slug: t.name for t in topics}
+        out = {"tipo": "cronograma", "inicio": d0.isoformat(), "fim": d1.isoformat(), "dias": plan["dias"], "avisos": plan["avisos"] + ([note] if note else []),
+               "estatisticas": plan["estatisticas"], "origem": origin,
+               "resumo": summary or pl.default_summary(plan["estatisticas"], d0, d1), "dicas": tips[:4],
+               "prioridades": {"pesos": {a: round(w * 3, 1) for a, w in weights.items()},
+                               "assuntos": [{"slug": s, "nome": names[s]} for s in priority]},
+               "precisa_consentimento": need_consent,
+               "rotulo": ("Prioridades definidas por inteligência artificial a partir do seu objetivo; as datas e a distribuição são calculadas pelo sistema. "
+                          "Não revisado por um professor.") if origin == "ia" else "Cronograma padrão, calculado pelo sistema (sem IA)."}
+        return out
 
     def rate(self, area: str, answer_id: int, useful: bool) -> bool:
         store = self.stores.get(area)

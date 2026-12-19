@@ -1,6 +1,6 @@
 # Verificação e entrega (Fase 7): Tutor adaptativo para o Enem (MVP)
 
-**Data:** 17/12/2026 · **Versão:** 1.0 (rascunho para o aceite do Rodrigo) · **Estado dos testes:** 622 passam (`python -m pytest -q`)
+**Data:** 17/12/2026 · **Versão:** 1.0 (rascunho para o aceite do Rodrigo) · **Estado dos testes:** 663 passam (`python -m pytest -q`)
 
 > **Portão da fase:** "critérios de aceite do MVP cumpridos **e demonstrados**". Resultado: **cumpridos por teste e medição; NÃO demonstrados**, porque a interface não foi aberta em navegador, o Docker não foi construído e não houve demonstração gravada. O aceite depende do Rodrigo (P15, P16, vídeo). O que falta está na seção 6.
 

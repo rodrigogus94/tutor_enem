@@ -1,6 +1,6 @@
 # Tutor adaptativo para o Enem (MVP)
 
-Tutor individual de **Matemática** para o Enem. Acompanha o aluno por habilidade da Matriz de Referência, aumenta a dificuldade de forma gradual, organiza uma agenda de 7 dias, aplica provões e só mostra conteúdo com **fonte citada**. Funciona **offline**, sem GPU e sem IA generativa. Recursos de IA e internet são opcionais e ficam desligados por padrão.
+Tutor individual para o Enem, com questões oficiais de **Linguagens, Ciências Humanas, Ciências da Natureza e Matemática** (2020 a 2025). Acompanha o aluno por habilidade da Matriz de Referência, aumenta a dificuldade de forma gradual, organiza uma agenda de 7 dias, aplica provões e só mostra conteúdo com **fonte citada**. Funciona **offline**, sem GPU e sem IA generativa. Recursos de IA e internet são opcionais e ficam desligados por padrão.
 
 > **Estado (Fatia 6 de 6, com pendências suas):** motor, sessão, agenda, provão, busca, interface web, modo demonstração, interface de provedores e geração na montagem estão prontos e testados (588 testes). O relatório final com números está em `projeto/08-relatorios/relatorio-final.md`; faltam a demo hospedada e o vídeo (dependem de licença, hospedagem e gravação). Itens que dependem de pessoa e ainda estão abertos (licença das provas, curadoria de vídeos, pré-requisitos, revisão de textos gerados) estão em `projeto/00-gestao/pendencias.md`. Só a área de Matemática foi construída. A redação tem as três camadas (com os critérios e as orientações da Cartilha do Inep; os manuais dos corretores têm aviso de sigilo e não são usados), mas a correção por IA nunca foi executada com modelo real.
 
@@ -33,7 +33,7 @@ Tutor individual de **Matemática** para o Enem. Acompanha o aluno por habilidad
 | De onde vem cada dado e o que sei sobre a licença | [FONTES.md](FONTES.md) e a [pesquisa de licença](projeto/08-relatorios/pesquisa-licenca.md) |
 | O motor contra uma regra simples, com ablation | [comparação do motor](eval/results/comparacao-motor.md) e [avaliação do sistema](eval/results/avaliacao-sistema.md) |
 | O app funcionando | as telas abaixo, ou `python scripts/serve.py --demo` |
-| Os testes | `pytest` (622, incluindo sessão, provão, API com a rede bloqueada e o site de aulas) |
+| Os testes | `pytest` (663, incluindo sessão, provão, API com a rede bloqueada e o site de aulas) |
 
 ## Arquitetura
 
@@ -62,12 +62,13 @@ pip install -e ".[web,ingest,dev]"
 
 # montar o banco local (baixa provas e tabelas do Inep; leva alguns minutos)
 python scripts/import_matriz.py
-for ano in 2020 2021 2022 2023 2024 2025; do python scripts/fetch_inep.py --year $ano; python scripts/import_exam.py --year $ano; done
+for ano in 2020 2021 2022 2023 2024 2025; do python scripts/fetch_inep.py --year $ano --dia1-caderno CD2; done
+python scripts/import_exam.py --year todos --area todas      # Linguagens, Humanas, Natureza e Matemática
 
 python scripts/serve.py                # http://127.0.0.1:8000
 python scripts/serve.py --demo         # demonstração (ou DEMO_MODE=1)
 python scripts/plan.py --so-mostrar    # agenda de 7 dias no terminal
-pytest                                 # 622 testes
+pytest                                 # 663 testes
 ```
 
 **Docker** (não executei o build nesta máquina: o serviço do Docker estava desligado; veja `projeto/00-gestao/pendencias.md`, P16):
@@ -85,6 +86,9 @@ python scripts/build_demo_db.py                  # data/db/demo.db: sem texto ne
 DEMO_MODE=1 DEMO_NO_IMAGES=1 TUTOR_DB=data/db/demo.db python scripts/serve.py
 ```
 Cada questão aparece como "Enem ANO, questão N" com o link da prova no site do Inep. Existe porque a licença das provas ainda não foi confirmada (`projeto/08-relatorios/pesquisa-licenca.md`).
+
+### Cronograma até o Enem (opcional, D40)
+Na página **Cronograma** do site (conta + IA ligada), o aluno escolhe desde quando estuda, o dia do Enem, os dias da semana e o tempo por dia; o sistema distribui os 36 assuntos com revisões, simulados e dois provões completos, e a IA (só com o aceite) ajusta as prioridades a partir do objetivo escrito. As datas são calculadas pelo código (`src/tutor/ai/planner.py`); o plano aparece também no calendário e no `.ics`. A data do Enem de 2027 no formulário é uma **estimativa** (7/11/2027).
 
 ### Chat de dúvidas e feedback com IA (opcional, D37)
 ```bash
@@ -132,11 +136,11 @@ Isto envia o texto de questões do Inep ao provedor (nenhum dado do aluno); com 
 - `config/`: `limiares.yaml` (todos os limiares), `redacao_criterios.yaml` (texto oficial do Inep), `provedores.yaml`, `prerequisitos_mt.yaml` e `videos_mt.yaml` (a preencher por você)
 - `eval/`: simulador de alunos e comparação com a regra por nível (`python -m eval.run_comparison`) e avaliação do sistema no banco real (`python -m eval.eval_system`) e `python -m eval.multiskill` (habilidade compartilhada)
 - `scripts/`: baixar e importar dados, servir, planejar, gerar explicações
-- `FONTES.md` (fontes, licenças e pendências), `DECISOES.md` (D1 a D39), `projeto/` (plano, diário, avaliação)
+- `FONTES.md` (fontes, licenças e pendências), `DECISOES.md` (D1 a D41), `projeto/` (plano, diário, avaliação)
 
 ## Limitações honestas
 
-- Só Matemática. O "dia de prova" é a prova de Matemática (45 questões, 150 min, proporcional ao Edital 2023).
+- Quatro áreas de questões (D41), mas **pré-requisitos, vídeos curados, taxa de acerto nacional e distribuição das alternativas só existem para Matemática**; em Linguagens ficam de fora as 5 questões de língua estrangeira de cada ano. O provão é de **uma área por vez** (45 questões, 150 min, proporcional ao Edital 2023), não um dia inteiro.
 - A nota do provão é a porcentagem de acertos; a nota TRI do Inep não é reproduzível e não é estimada.
 - A nota de redação por IA só aparece para provedor validado contra redações com nota oficial, e nenhum foi validado.
 - A licença das provas do Inep está "A CONFIRMAR": o repositório público não deve conter PDFs, imagens nem o banco.

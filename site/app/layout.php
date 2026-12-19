@@ -13,6 +13,7 @@ require_once __DIR__ . '/google.php';
 require_once __DIR__ . '/contas.php';
 require_once __DIR__ . '/cadastro.php';
 require_once __DIR__ . '/ia.php';
+require_once __DIR__ . '/cronograma.php';
 
 // Erros nunca aparecem para o visitante; ficam no registro do servidor.
 ini_set('display_errors', '0');
@@ -88,8 +89,13 @@ function abrir_publico(string $titulo): void
     cabeca($titulo, true);
     $entrar = h(u('painel.php'));
     $tema = botao_tema();
-    $google = contas_ativas() && usuario_atual() === null
-        ? '<a class="btn btn--secundario" href="' . h(u('entrar.php')) . '">Entrar</a> ' : '';
+    $logado = usuario_atual();
+    if ($logado !== null) {    // quem já entrou vê o próprio nome (com atalho para a conta) e o botão de sair, em vez de "Entrar"
+        $google = '<span class="usuario" id="logado"><span class="usuario__rotulo">Você entrou como</span> <a href="' . h(u('conta.php')) . '">' . h((string) $logado['nome']) . '</a>'
+                . '<form method="post" action="' . h(u('admin/sair.php')) . '">' . csrf_campo() . '<button type="submit" class="btn btn--sutil">Sair</button></form></span> ';
+    } else {
+        $google = contas_ativas() ? '<a class="btn btn--secundario" href="' . h(u('entrar.php')) . '">Entrar</a> ' : '';
+    }
     echo '<header class="topo-publico"><div class="container topo-publico__in">' . logo() . <<<HTML
 
   <nav aria-label="Principal" class="topo-publico__nav">
@@ -131,12 +137,19 @@ function abrir_app(string $titulo, string $ativo): void
     cabeca($titulo);
     $continuar = aula_para_continuar();
     $itens = [
+        'inicio'     => [u('index.php'), 'Página inicial'],
         'painel'     => [u('painel.php'), 'Painel'],
         'calendario' => [u('calendario.php'), 'Calendário'],
         'biblioteca' => [u('biblioteca.php'), 'Biblioteca de aulas'],
     ];
+    if (aluno_unico() && trim((string) config('app_url')) !== '') {          // só no uso local: na hospedagem pública o app de questões não está no ar
+        $itens['questoes'] = [(string) config('app_url'), 'Questões (app)'];
+    }
     if ($continuar !== null) {
         $itens['aula'] = [u('aula.php?id=' . (int) $continuar['id']), 'Continuar estudando'];
+    }
+    if (cron_disponivel()) {
+        $itens['cronograma'] = [u('cronograma.php'), 'Cronograma'];
     }
     $usuario = usuario_atual();
     if ($usuario !== null && $usuario['papel'] === 'admin') {

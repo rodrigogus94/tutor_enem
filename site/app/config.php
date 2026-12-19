@@ -26,6 +26,7 @@ function config(string $chave, mixed $padrao = null): mixed
             // Um aluno por instalação (uso local, como o app de questões). Em hospedagem pública, defina
             // TUTOR_ALUNO_UNICO=0: o progresso compartilhado e o painel pessoal ficam desligados.
             'aluno_unico'          => true,
+            'cronograma_data_enem' => '2027-11-07',   // ESTIMATIVA (primeiro domingo de novembro): o aluno troca quando o Inep publicar o edital
             // Endereço do app de questões (Python) e o banco dele, lido só para leitura no painel.
             'app_url'              => 'http://127.0.0.1:8000/',
             'app_db'               => dirname(__DIR__, 2) . '/data/db/tutor.db',
@@ -55,7 +56,6 @@ function config(string $chave, mixed $padrao = null): mixed
             // IA do site (D37): o serviço Python (scripts/serve_ai.py) responde as dúvidas. Sem ia_url e ia_token, o chat não aparece.
             'ia_url'               => '',            // ex.: http://127.0.0.1:8788
             'ia_token'             => '',            // o mesmo segredo de TUTOR_AI_TOKEN do serviço
-            'ia_provedor_nome'     => 'DeepSeek',    // só para mostrar ao aluno quem recebe a pergunta
             'ia_limite_perguntas'  => 20,            // por pessoa, dentro da janela
             'ia_janela_seg'        => 900,
             // "Usar a minha conta" (OpenRouter, OAuth com PKCE): desligado por padrão. Precisa de um segredo para cifrar a chave do aluno.
@@ -86,7 +86,7 @@ function config(string $chave, mixed $padrao = null): mixed
             'contato_email' => 'TUTOR_CONTATO_EMAIL', 'ca_bundle' => 'TUTOR_CA_BUNDLE',
             'smtp_host' => 'TUTOR_SMTP_HOST', 'smtp_usuario' => 'TUTOR_SMTP_USUARIO', 'smtp_senha' => 'TUTOR_SMTP_SENHA',
             'smtp_seguranca' => 'TUTOR_SMTP_SEGURANCA', 'smtp_remetente' => 'TUTOR_SMTP_REMETENTE',
-            'ia_url' => 'TUTOR_IA_URL', 'ia_token' => 'TUTOR_IA_TOKEN', 'ia_provedor_nome' => 'TUTOR_IA_PROVEDOR_NOME',
+            'ia_url' => 'TUTOR_IA_URL', 'ia_token' => 'TUTOR_IA_TOKEN', 'cronograma_data_enem' => 'TUTOR_DATA_ENEM',
             'ia_cofre_segredo' => 'TUTOR_IA_COFRE', 'openrouter_auth_url' => 'TUTOR_OPENROUTER_AUTH_URL',
             'openrouter_keys_url' => 'TUTOR_OPENROUTER_KEYS_URL',
         ];

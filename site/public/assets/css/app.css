@@ -242,6 +242,7 @@ progress::-moz-progress-bar { background: var(--marca-600); border-radius: 999px
 .cal__ev--revisao { background: var(--aviso-100); color: var(--aviso-700); }
 .cal__ev--aula { background: var(--ok-bg); color: var(--ok-tx); }
 .cal__ev--provao { background: var(--tinta-900); color: var(--branco); }
+.cal__ev--cron { background: var(--info-bg); color: var(--info-tx); border: 1px dashed currentColor; }
 .cal__ev--feito { text-decoration: line-through; opacity: .8; }
 .cal__legenda .cal__ev { display: inline-block; }
 .cal__mais { font-size: .72rem; color: var(--tinta-700); padding-inline: 6px; }
@@ -265,6 +266,7 @@ progress::-moz-progress-bar { background: var(--marca-600); border-radius: 999px
 .dados dt { font-weight: 700; color: var(--tinta-700); }
 .dados dd { margin: 0; overflow-wrap: anywhere; }
 .usuario a { font-weight: 600; }
+@media (max-width: 40rem) { .usuario__rotulo { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
 /* ---- entrar e criar conta ---- */
 .btn--google { display: flex; justify-content: center; inline-size: 100%; background: var(--branco); color: var(--tinta-900); border: 2px solid var(--borda-controle); }
@@ -338,3 +340,18 @@ html[data-tema="escuro"] .tema-btn .tema-btn__lua { display: none; }
 .chat__form .btn { align-self: flex-end; }
 .chat__msg ul { margin: 0 0 var(--esp-2); padding-inline-start: var(--esp-4); }
 .chat__msg li { margin-block-end: var(--esp-1); }
+
+/* Cronograma até o Enem (D40) */
+.cron__linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.cron__dia { display: inline-flex; align-items: center; gap: .4rem; margin-inline-end: 1rem; font-weight: 500; }
+.cron__numeros { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; margin: 1rem 0; }
+.cron__rotulo { font-style: italic; }
+.cron__mes { border-top: 1px solid var(--borda); padding: .6rem 0; }
+.cron__mes > summary { cursor: pointer; font-weight: 700; padding: .3rem 0; }
+.cron__dias { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .6rem; }
+.cron__dia-item { border-inline-start: 4px solid var(--borda); padding: .2rem 0 .2rem .8rem; }
+.cron__dia-item--hoje { border-inline-start-color: var(--destaque-400); }
+.cron__dia-item ul { list-style: none; padding: 0; margin: .2rem 0 0; }
+.cron__dia-item li { margin: .25rem 0; }
+.cron__data { margin: 0; font-weight: 600; }
+.cron__tipo { display: inline-block; margin-inline-end: .35rem; }

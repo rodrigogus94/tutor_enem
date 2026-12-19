@@ -46,7 +46,7 @@ abrir_app('Calendário', 'calendario');
 <?php if (aluno_unico()): ?>
 <p class="meta">Mostra o plano gravado no app de questões, as aulas que você concluiu e os provões. O arquivo .ics serve para o Google Agenda, o Outlook e o calendário do celular.</p>
 <?php else: ?>
-<p class="meta">Mostra as aulas que você concluiu, dia a dia.</p>
+<p class="meta">Mostra as aulas que você concluiu, dia a dia, e o seu <a href="<?= h(u('cronograma.php')) ?>">cronograma até o Enem</a>, quando você gerar um.</p>
 <?php endif; ?>
 <?php if (aluno_unico() && app_db() === null): ?>
   <div class="aviso" role="status"><p>O banco do app de questões não foi encontrado, então o plano de estudo e os provões não aparecem. As aulas concluídas continuam aqui.</p></div>
@@ -64,6 +64,7 @@ abrir_app('Calendário', 'calendario');
   <li><span class="cal__ev cal__ev--revisao">Revisão</span> caderno de erros</li>
   <li><span class="cal__ev cal__ev--aula">Aula</span> aula concluída</li>
   <li><span class="cal__ev cal__ev--provao">Provão</span> provão feito</li>
+  <li><span class="cal__ev cal__ev--cron">Cronograma</span> atividade do seu <a href="<?= h(u('cronograma.php')) ?>">cronograma até o Enem</a></li>
 </ul>
 
 <div class="cal" role="region" aria-labelledby="t-cal">

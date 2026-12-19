@@ -181,7 +181,7 @@ def test_ask_generates_once_then_serves_the_saved_answer(orch, prov):
     q = dict(area="matematica", topic="porcentagem-juros", consent=True)
     first = orch.ask("Como calculo juros compostos?", **q)
     assert first["origem"] == "gerada" and prov.calls == 1 and first["modelo"] == "dublê-1" and first["id"]
-    assert "não revisada" in first["rotulo"] and first["citadas"] == [1]
+    assert "não revisada" in first["rotulo"] and "dublê" not in first["rotulo"] and "procure um professor" in first["rotulo"] and first["citadas"] == [1]
     again = orch.ask("como calcular juros compostos", **q)
     assert prov.calls == 1 and again["origem"] == "salva" and again["id"] == first["id"] and again["custo_usd"] == 0.0
     assert orch.stores["matematica"].stats()["reaproveitadas"] == 1

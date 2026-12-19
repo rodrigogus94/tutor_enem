@@ -61,9 +61,26 @@ class Replan(BaseModel):
     amanha: bool = False
 
 
+AREAS = {  # código do banco -> (nome, nome curto, slug do site de estudos)
+    "LC": ("Linguagens, Códigos e suas Tecnologias", "Linguagens", "linguagens"),
+    "CH": ("Ciências Humanas e suas Tecnologias", "Ciências Humanas", "humanas"),
+    "CN": ("Ciências da Natureza e suas Tecnologias", "Ciências da Natureza", "natureza"),
+    "MT": ("Matemática e suas Tecnologias", "Matemática", "matematica"),
+}
+
+
+def valid_area(area: str | None) -> str | None:
+    if area in (None, "", "todas"):
+        return None
+    if area not in AREAS:
+        raise HTTPException(400, "área inválida")
+    return area
+
+
 class StartExam(BaseModel):
     modo: str
     ano: int | None = None
+    area: str = "MT"
 
 
 class EssayIn(BaseModel):
@@ -197,9 +214,9 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
         if step["tipo"] == "explicacao":
             out["videos"] = step.get("videos", [])
         else:
-            r = st.conn.execute("SELECT id, ano, numero_questao, imagem_path FROM items WHERE id=?",
+            r = st.conn.execute("SELECT id, area, ano, numero_questao, imagem_path FROM items WHERE id=?",
                                 (step["item_id"],)).fetchone()
-            out["item"] = {"id": r["id"], "ano": r["ano"], "numero": r["numero_questao"],
+            out["item"] = {"id": r["id"], "area": r["area"], "ano": r["ano"], "numero": r["numero_questao"],
                            "imagem": image_url(r["imagem_path"]), "link_prova": exam_link(r["ano"])}   # sem gabarito
         return out
 
@@ -216,12 +233,29 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
                         1 for k in s.tutor.skills if s.tutor.mastery(k) >= st.thr.politica.limiar_dominio),
                     "habilidades": len(s.tutor.skills)}
 
+    @app.get("/api/areas")
+    def areas():
+        """As quatro áreas com questões importadas, para o seletor da interface."""
+        with st.lock:
+            out = []
+            for code, (nome, curto, slug) in AREAS.items():
+                n = st.conn.execute("SELECT COUNT(*) FROM items WHERE area=?", (code,)).fetchone()[0]
+                if n == 0:
+                    continue
+                years = [r[0] for r in st.conn.execute("SELECT DISTINCT ano FROM items WHERE area=? ORDER BY ano", (code,))]
+                out.append({"codigo": code, "nome": nome, "curto": curto, "questoes": n, "anos": years,
+                            "habilidades": st.conn.execute("SELECT COUNT(*) FROM skills WHERE area=?", (code,)).fetchone()[0]})
+            return {"areas": out, "site_url": os.environ.get("TUTOR_SITE_URL", "").strip() or None}
+
     @app.get("/api/proximo")
-    def proximo():
+    def proximo(area: str | None = None):
+        area = valid_area(area)
         with st.lock:
             s = st.fresh()
+            if st.pending is not None and area and not str(st.pending.get("skill", "")).startswith(area + "-"):
+                st.pending = None                      # trocou de área: o passo em aberto era de outra
             if st.pending is None:
-                step = s.next_step()
+                step = s.next_step(area)
                 if step is None:
                     return {"tipo": "fim"}
                 st.pending = step
@@ -257,8 +291,8 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
     def dominio():
         with st.lock:
             s = st.fresh()
-            rows = st.conn.execute("SELECT area, codigo, descricao FROM skills ORDER BY id").fetchall()
-            return [{"skill": f"{r['area']}-{r['codigo']}", "codigo": r["codigo"], "descricao": r["descricao"],
+            rows = st.conn.execute("SELECT area, codigo, competencia, descricao FROM skills ORDER BY id").fetchall()
+            return [{"skill": f"{r['area']}-{r['codigo']}", "area": r["area"], "competencia": r["competencia"], "codigo": r["codigo"], "descricao": r["descricao"],
                      "dominio": round(s.tutor.mastery(f"{r['area']}-{r['codigo']}"), 3),
                      "estagio": policy.stage(s.tutor.mastery(f"{r['area']}-{r['codigo']}"), st.thr.politica)}
                     for r in rows if f"{r['area']}-{r['codigo']}" in s.tutor.skills]
@@ -305,7 +339,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
             from tutor.ai.orchestrator import AIConfig, build_orchestrator
             from tutor.ai.service import make_provider_factory
             cfg = AIConfig.load(ROOT / "config" / "ai.yaml")
-            skills = {r["codigo"]: r["descricao"] for r in st.conn.execute("SELECT codigo, descricao FROM skills WHERE area='MT'")}
+            skills = {r["codigo"]: r["descricao"] for r in st.conn.execute("SELECT codigo, descricao FROM skills WHERE area='MT'")}   # só os assuntos de Matemática do site citam habilidades
             ai_holder["orch"] = build_orchestrator(ROOT, cfg=cfg, provider_factory=make_provider_factory(ROOT, cfg), skills_text=skills)
         return ai_holder["orch"]
 
@@ -334,7 +368,8 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
             dist = {r["alternativa"]: r["n"] for r in st.conn.execute("SELECT alternativa, n FROM item_alt_stats WHERE item_id=?", (a.item_id,))}
             pct = StudySession._percent(dist)
             args = dict(item_id=row["id"], statement=row["enunciado"], alternatives=alts, correct=row["gabarito"], marked=a.marcada,
-                        skill_code=row["codigo"], skill_text=row["hab"], distribution=pct, consent=a.consentimento)
+                        skill_code=row["codigo"], skill_text=row["hab"], distribution=pct, consent=a.consentimento,
+                        area=AREAS[row["area"]][2])
         out = ai_get().explain_error(**args)
         if out.get("tipo") == "erro":
             raise HTTPException(400, out["erro"])
@@ -423,12 +458,13 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
         return v
 
     @app.get("/api/provao/estado")
-    def provao_estado():
+    def provao_estado(area: str = "MT"):
+        area = valid_area(area) or "MT"
         with st.lock:
             open_row = exam_mod.open_exam(st.conn)
-            years = [r[0] for r in st.conn.execute("SELECT DISTINCT ano FROM items WHERE area='MT' ORDER BY ano")]
-            return {"aberto": exam_view_public(open_row["id"]) if open_row else None,
-                    "prontidao": exam_mod.readiness(st.conn, st.thr), "historico": exam_mod.history(st.conn),
+            years = [r[0] for r in st.conn.execute("SELECT DISTINCT ano FROM items WHERE area=? ORDER BY ano", (area,))]
+            return {"aberto": exam_view_public(open_row["id"]) if open_row else None, "area": area,
+                    "prontidao": exam_mod.readiness(st.conn, st.thr, area), "historico": exam_mod.history(st.conn),
                     "anos": years, "questoes_montado": st.thr.provao.questoes_montado,
                     "questoes_diagnostico": st.thr.provao.questoes_diagnostico,
                     "minutos_por_questao": st.thr.provao.dia_minutos / st.thr.provao.dia_questoes}
@@ -437,7 +473,7 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
     def provao_iniciar(r: StartExam):
         with st.lock:
             try:
-                ex = exam_mod.start_exam(st.conn, st.thr, r.modo, st.now(), year=r.ano)
+                ex = exam_mod.start_exam(st.conn, st.thr, r.modo, st.now(), year=r.ano, area=valid_area(r.area) or "MT")
             except exam_mod.ExamError as e:
                 raise HTTPException(400, str(e)) from e
             return {**exam_view_public(ex["id"]), "repetidas": ex.get("repetidas", 0),

@@ -113,6 +113,22 @@ CREATE TABLE IF NOT EXISTS login_tentativas (
     KEY idx_login_tentativas (chave, criado_em)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Cronograma de estudo até o Enem (D40): um por aluno (gerar de novo substitui). usuario_id 0 = aluno local.
+CREATE TABLE IF NOT EXISTS cronogramas (
+    usuario_id   INT UNSIGNED NOT NULL PRIMARY KEY,
+    criado_em    INT UNSIGNED NOT NULL,
+    inicio       CHAR(10)     NOT NULL,
+    fim          CHAR(10)     NOT NULL,
+    config       TEXT         NOT NULL,
+    origem       VARCHAR(10)  NOT NULL,
+    rotulo       VARCHAR(300) NULL,
+    resumo       TEXT         NULL,
+    dicas        TEXT         NULL,
+    avisos       TEXT         NULL,
+    estatisticas TEXT         NULL,
+    dias         MEDIUMTEXT   NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Histórico do chat de dúvidas por assunto. usuario_id 0 = aluno local (uso em um só computador).
 CREATE TABLE IF NOT EXISTS chat_mensagens (
     id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,

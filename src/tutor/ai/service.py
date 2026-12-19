@@ -30,6 +30,16 @@ class Ask(BaseModel):
     historico: list[Turn] = Field(default_factory=list, max_length=2)
 
 
+class PlanAsk(BaseModel):
+    inicio: str = Field(max_length=10)
+    fim: str = Field(max_length=10)
+    dias_semana: list[int] = Field(min_length=1, max_length=7)
+    minutos: int
+    objetivo: str = Field(default="", max_length=400)
+    concluidos: list[str] = Field(default_factory=list, max_length=80)
+    consentimento: bool = False
+
+
 class Rate(BaseModel):
     area: str = Field(max_length=40)
     id: int
@@ -81,6 +91,12 @@ def create_ai_app(orch: Orchestrator, token: str) -> FastAPI:
         history = [t.model_dump() for t in body.historico] or None
         return orch.ask(body.pergunta, area=body.area, topic=body.assunto, consent=body.consentimento,
                         user_key=(x_ai_user_key or None), history=history)
+
+    @app.post("/ai/cronograma")
+    def cronograma(body: PlanAsk, x_ai_token: str | None = Header(default=None), x_ai_user_key: str | None = Header(default=None)):
+        guard(x_ai_token)
+        return orch.make_plan(start=body.inicio, end=body.fim, weekdays=body.dias_semana, minutes=body.minutos, goal=body.objetivo,
+                              done=[s[:80] for s in body.concluidos], consent=body.consentimento, user_key=(x_ai_user_key or None))
 
     @app.post("/ai/util")
     def util(body: Rate, x_ai_token: str | None = Header(default=None)):

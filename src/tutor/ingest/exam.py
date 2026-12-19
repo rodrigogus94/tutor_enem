@@ -35,7 +35,7 @@ def _get_or_add_source(conn: sqlite3.Connection, rec: dict) -> int:
 def import_exam(
     conn: sqlite3.Connection, *, year: int, day_pdf: str | Path, key_pdf: str | Path,
     items_csv: str | Path, area: str, first: int, last: int, image_dir: str | Path,
-    accessed_at: str,
+    accessed_at: str, day: int = 2,
 ) -> dict:
     day_pdf, key_pdf, items_csv = Path(day_pdf), Path(key_pdf), Path(items_csv)
 
@@ -47,7 +47,7 @@ def import_exam(
     co_prova = itens_mod.find_co_prova(
         items_csv, area, key, color=pdf_inep.read_booklet_color(key_pdf)
     )
-    rows = itens_mod.read_items(items_csv, area, co_prova)
+    rows = itens_mod.read_items(items_csv, area, co_prova, range(first, last + 1))
 
     questions = pdf_inep.extract_questions(
         day_pdf, first, last, image_dir, image_prefix=f"{year}_{area}"
@@ -56,13 +56,13 @@ def import_exam(
         raise ValueError("questões extraídas não cobrem o intervalo esperado")
 
     exam_src = _get_or_add_source(conn, {
-        "document": f"Enem {year}, prova impressa do 2º dia ({day_pdf.name})",
+        "document": f"Enem {year}, prova impressa do {day}º dia ({day_pdf.name})",
         "locator": f"{PROVAS_URL}/{day_pdf.name}",
         "year": year, "license": LICENSE_UNCONFIRMED,
         "accessed_at": accessed_at, "file_hash": sha256_file(day_pdf),
     })
     _get_or_add_source(conn, {
-        "document": f"Enem {year}, gabarito do 2º dia ({key_pdf.name})",
+        "document": f"Enem {year}, gabarito do {day}º dia ({key_pdf.name})",
         "locator": f"{PROVAS_URL}/{key_pdf.name}",
         "year": year, "license": LICENSE_UNCONFIRMED,
         "accessed_at": accessed_at, "file_hash": sha256_file(key_pdf),
@@ -76,7 +76,7 @@ def import_exam(
 
     report = {
         "co_prova": co_prova, "importadas": 0, "anuladas": [], "sem_parametros": [],
-        "alternativas_sem_texto": [],
+        "alternativas_sem_texto": []
     }
     for q in questions:
         n = q["numero"]

@@ -133,7 +133,7 @@ echo flash_html();
       $iaTotal = (int) db()->query('SELECT COUNT(*) FROM chat_mensagens WHERE usuario_id = ' . (int) $u['id'])->fetchColumn(); ?>
 <section class="cartao bloco" aria-labelledby="t-ia">
   <h2 id="t-ia">Chat de dúvidas com IA</h2>
-  <p>Em cada aula há um chat para tirar dúvidas do assunto. A pergunta é enviada ao provedor de IA (<?= h((string) config('ia_provedor_nome')) ?>) para gerar a resposta,
+  <p>Em cada aula há um chat para tirar dúvidas do assunto. A pergunta é enviada a um provedor de inteligência artificial, que pode ficar em outro país, para gerar a resposta,
   <strong>só com o seu aceite</strong>. Veja a <a href="<?= h(u('privacidade.php')) ?>">política de privacidade</a>.</p>
   <form method="post" action="" class="form-aula">
     <?= csrf_campo() ?>

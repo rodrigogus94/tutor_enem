@@ -119,6 +119,14 @@ Marque `[x]` ao passar. Se algo falhar ou parecer estranho, **anote ao lado** (o
 - [ ] Mande "oi, bom dia": resposta pronta, sem gastar a IA.
 - [ ] Insista 5 vezes em pedidos bloqueados: o chat deve avisar que você fez muitas perguntas e pedir para esperar alguns minutos.
 
+## 13. Cronograma até o Enem (D40)
+- [ ] Entre com uma conta de aluno: aparece "Cronograma" no menu. Como visitante, a página pede para entrar.
+- [ ] Gere um cronograma sem objetivo: sai o plano padrão, com aviso "sem IA", dias só nos dias da semana marcados, simulados e dois provões.
+- [ ] Gere com um objetivo ("quero medicina e tenho dificuldade em Matemática") e aceite o envio: o rótulo diz que as prioridades foram definidas por IA e Matemática aparece mais cedo.
+- [ ] Abra o calendário no mês do plano: os dias mostram o cronograma, e "Baixar para a agenda (.ics)" abre no Google Agenda ou no celular.
+- [ ] Marque as aulas de um assunto como concluídas e gere de novo: esse assunto não aparece mais como aula nova.
+- [ ] Coloque um dia do Enem a menos de 14 dias do início: a página explica o erro, sem estragar o cronograma anterior.
+
 ---
 **Para anotar o que achou estranho** (mesmo que pequeno):
 

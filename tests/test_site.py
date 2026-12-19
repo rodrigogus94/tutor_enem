@@ -160,6 +160,13 @@ def test_aula_mostra_video_no_assunto_e_esconde_o_estado_da_revisao_do_aluno(ser
     assert "Habilidades da Matriz" in html
 
 
+def test_menu_lateral_leva_de_volta_a_pagina_inicial(servidor):
+    _, html = _get(servidor + "/painel.php")
+    lateral = html[html.index('class="app__lateral"'):html.index("</nav>", html.index('class="app__lateral"'))]
+    assert lateral.index("Página inicial") < lateral.index("Painel") and 'href="' in lateral
+    assert re.search(r'<a href="[^"]*index\.php">Página inicial</a>', lateral)
+
+
 def test_ids_invalidos_dao_404(servidor):
     for q in ("id=99999", "id=abc", "id=1%20OR%201=1", "id=-1"):
         assert _get(f"{servidor}/aula.php?{q}")[0] == 404

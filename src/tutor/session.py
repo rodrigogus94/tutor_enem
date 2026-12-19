@@ -144,11 +144,15 @@ class StudySession:
         hab, fonte = self._skill_info(skill)
         return {"tipo": "revisao", "skill": skill, "item_id": item, "habilidade": hab, "fonte": fonte}
 
-    def next_step(self) -> dict | None:
-        due = self.due_reviews()
+    def next_step(self, area: str | None = None) -> dict | None:
+        """Próximo passo. `area` ("LC", "CH", "CN", "MT") restringe a sessão a uma área; sem ela, o motor escolhe entre todas."""
+        def mine(skill: str) -> bool:
+            return area is None or skill.startswith(area + "-")
+
+        due = [i for i in self.due_reviews() if mine(self._item_skill[i])]
         if due and self.review_quota_left() > 0:
             return self._review_step(due[0])
-        candidates = [s for s in self.tutor.available_skills() if self.tutor.next_item(s) is not None]
+        candidates = [s for s in self.tutor.available_skills() if mine(s) and self.tutor.next_item(s) is not None]
         if not candidates:
             # sem conteúdo novo para oferecer: vale revisar além da cota do dia
             return self._review_step(due[0]) if due else None

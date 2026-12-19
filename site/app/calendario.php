@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/progresso.php';
 require_once __DIR__ . '/integracao.php';
+require_once __DIR__ . '/cronograma.php';
 
 /**
  * Calendário de estudo: junta, por dia, o plano gravado no app de questões, as aulas concluídas e os provões.
@@ -87,6 +88,11 @@ function eventos_do_periodo(string $de, string $ate): array
                               'detalhe' => $pv['acertos'] . ' de ' . $pv['questoes'] . ' acertos' . ($pv['em_branco'] > 0 ? ' (' . $pv['em_branco'] . ' em branco)' : ''),
                               'minutos' => null, 'feito' => true, 'link' => null];
     }
+    foreach (cron_eventos($de, $ate) as $dia => $lista) {          // cronograma até o Enem (D40)
+        foreach ($lista as $e) {
+            $ev[$dia][] = $e;
+        }
+    }
     ksort($ev);
     return $ev;
 }
@@ -94,7 +100,7 @@ function eventos_do_periodo(string $de, string $ate): array
 /** Rótulo curto do tipo de evento (o tipo nunca é indicado só pela cor). */
 function tipo_evento_rotulo(string $tipo): string
 {
-    return ['plano' => 'Plano', 'revisao' => 'Revisão', 'aula' => 'Aula', 'provao' => 'Provão'][$tipo] ?? $tipo;
+    return ['plano' => 'Plano', 'revisao' => 'Revisão', 'aula' => 'Aula', 'provao' => 'Provão', 'cron' => 'Cronograma'][$tipo] ?? $tipo;
 }
 
 /**
@@ -106,7 +112,7 @@ function resumo_para_agenda(string $dia, array $eventos): ?array
     $linhas = [];
     $min = 0;
     foreach ($eventos as $e) {
-        if (!in_array($e['tipo'], ['plano', 'revisao'], true)) {
+        if (!in_array($e['tipo'], ['plano', 'revisao', 'cron'], true)) {
             continue;
         }
         $linhas[] = '- ' . $e['rotulo'] . ': ' . $e['detalhe'] . ($e['minutos'] ? ' (' . $e['minutos'] . ' min)' : '');

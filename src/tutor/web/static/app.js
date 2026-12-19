@@ -29,12 +29,34 @@ function netStatus() {
 addEventListener("online", () => { netStatus(); if (current) render(current); });
 addEventListener("offline", () => { netStatus(); if (current) render(current); });
 
-document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => tab(b.dataset.tab)));
+const TABS = [["estudar", "Estudar"], ["plano", "Plano"], ["provao", "Provão"], ["redacao", "Redação"], ["buscar", "Buscar"], ["dominio", "Domínio"]];
+let AREAS = [], areaSel = (() => { try { return localStorage.getItem("area") || ""; } catch { return ""; } })();
+const areaNome = code => (AREAS.find(a => a.codigo === code) || {}).curto || code;
+const saveArea = v => { areaSel = v; try { localStorage.setItem("area", v); } catch { /* sem armazenamento: vale só nesta página */ } };
+
+function buildMenu(siteUrl) {
+  const item = (label, attrs) => el("li", {}, el("a", attrs, label));
+  for (const ul of [$("#menu-lateral"), $("#menu-movel")]) {
+    const rows = [];
+    if (siteUrl) rows.push(item("Página inicial", {href: siteUrl}), item("Aulas e vídeos", {href: siteUrl.replace(/\/?$/, "/") + "biblioteca.php"}),
+      el("li", {class: "separador", "aria-hidden": "true"}));
+    rows.push(...TABS.map(([id, label]) => item(label, {href: "#" + id, "data-tab": id})));
+    ul.replaceChildren(...rows);
+  }
+  $("#rodape-site").replaceChildren(siteUrl ? el("a", {href: siteUrl}, "Voltar ao site de estudos") : null);
+  document.querySelectorAll("a[data-tab]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); tab(a.dataset.tab); }));
+}
 function tab(name) {
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
-  for (const id of ["estudar", "plano", "provao", "redacao", "buscar", "dominio"]) $("#" + id).classList.toggle("hidden", id !== name);
-  if (name === "plano") loadPlan(); if (name === "dominio") loadMastery(); if (name === "estudar") loadSummary();
+  document.querySelectorAll("a[data-tab]").forEach(a => { if (a.classList.contains("logo")) return; if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  for (const [id] of TABS) $("#" + id).classList.toggle("hidden", id !== name);
+  const d = document.querySelector(".menu-movel"); if (d) d.open = false;
+  if (name === "plano") loadPlan(); if (name === "dominio") loadMastery(); if (name === "estudar") { renderAreaFilter(); loadSummary(); }
   if (name === "provao") loadExam(); if (name === "buscar") renderSearch(); if (name === "redacao") renderEssay();
+}
+function renderAreaFilter() {
+  const opts = [["", "Todas as áreas"], ...AREAS.map(a => [a.codigo, a.curto])];
+  $("#filtro-area").replaceChildren(el("div", {class: "filtro-area", role: "group", "aria-label": "Área das questões"},
+    ...opts.map(([v, label]) => el("button", {type: "button", "aria-pressed": String(areaSel === v), onclick: () => { if (areaSel !== v) { saveArea(v); renderAreaFilter(); next(); } }}, label))));
 }
 
 function sourceBox(f) {
@@ -51,7 +73,7 @@ function videoList(videos) {
 // Com imagens: mostra o recorte. Sem imagens (demonstração pública, licença das provas em aberto): link para a prova no Inep.
 function questionView(it, alt) {
   if (it.imagem) return el("img", {class: "q", src: it.imagem, alt});
-  if (it.link_prova) return el("div", {class: "src"}, el("p", {}, el("strong", {}, `Enem ${it.ano}, questão ${it.numero} (Matemática)`)),
+  if (it.link_prova) return el("div", {class: "src"}, el("p", {}, el("strong", {}, `Enem ${it.ano}, questão ${it.numero} (${areaNome(it.area)})`)),
     el("p", {}, "Esta demonstração não exibe imagens de questões (a licença das provas ainda está em confirmação com o Inep). Abra a prova original no site do Inep, leia a questão e escolha a alternativa abaixo."),
     el("p", {}, el("a", {href: it.link_prova, target: "_blank", rel: "noopener noreferrer"}, "Abrir a prova original (PDF no site do Inep)")));
   return el("p", {}, "Imagem indisponível.");
@@ -77,7 +99,7 @@ async function loadSummary() {
 
 async function next() {
   await loadSummary();
-  current = await api("/api/proximo");
+  current = await api("/api/proximo" + (areaSel ? "?area=" + encodeURIComponent(areaSel) : ""));
   render(current);
 }
 
@@ -85,7 +107,8 @@ function render(step) {
   const box = $("#passo"); answered = false;
   if (step.tipo === "fim") {
     box.replaceChildren(el("div", {class: "card"}, el("h2", {}, "Acabaram as questões disponíveis"),
-      el("p", {}, "Você respondeu tudo o que o banco tem para as habilidades liberadas. Volte amanhã para as revisões.")));
+      el("p", {}, areaSel ? "Você respondeu tudo o que o banco tem desta área para as habilidades liberadas. Escolha outra área acima ou volte amanhã para as revisões."
+        : "Você respondeu tudo o que o banco tem para as habilidades liberadas. Volte amanhã para as revisões.")));
     return;
   }
   const h = step.habilidade;
@@ -99,7 +122,7 @@ function render(step) {
   const it = step.item;
   const buttons = [..."ABCDE"].map(L => el("button", {"data-l": L, "aria-label": `Alternativa ${L}`, onclick: () => send(L)}, L));
   box.replaceChildren(el("div", {class: "card"}, head,
-    el("p", {class: "meta"}, `Enem ${it.ano}, questão ${it.numero}`),
+    el("p", {class: "meta"}, `Enem ${it.ano}, questão ${it.numero} · ${areaNome(it.area)}`),
     questionView(it, `Enunciado e alternativas da questão ${it.numero} do Enem ${it.ano}`),
     el("div", {class: "alts", id: "alts"}, ...buttons),
     el("p", {class: "meta"}, "Atalho: teclas ", el("kbd", {}, "A"), " a ", el("kbd", {}, "E")),
@@ -179,7 +202,7 @@ async function loadPlan() {
       d.n_revisoes ? el("div", {class: "plan-row"}, el("div", {class: "plan-main"}, el("strong", {}, "Revisão"), el("span", {class: "meta"}, "caderno de erros")),
         el("div", {class: "plan-chips"}, chip("", `${d.n_revisoes} q`))) : null,
       ...[...bySkill.values()].map(r => el("div", {class: "plan-row"},
-        el("div", {class: "plan-main"}, el("strong", {}, r.skill.replace("MT-", "")), el("span", {class: "meta"}, r.descricao)),
+        el("div", {class: "plan-main"}, el("strong", {}, r.skill), el("span", {class: "meta"}, r.descricao)),
         el("div", {class: "plan-chips"}, ...r.chips))));
   });
   $("#plano").replaceChildren(
@@ -295,24 +318,28 @@ function renderSearch() {
 let exam = null, examIdx = 0, tick = null, left = 0;
 const fmt = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
+let examArea = (() => { try { return localStorage.getItem("area-provao") || ""; } catch { return ""; } })();
 async function loadExam() {
   clearInterval(tick);
-  const st = await api("/api/provao/estado");
+  if (!AREAS.some(a => a.codigo === examArea)) examArea = (AREAS.find(a => a.codigo === areaSel) || AREAS.find(a => a.codigo === "MT") || AREAS[0] || {}).codigo || "MT";
+  const st = await api("/api/provao/estado?area=" + examArea);
   if (st.aberto) { exam = st.aberto; examIdx = Math.max(0, exam.itens.findIndex(i => !i.marcada)); left = exam.segundos_restantes; return renderExam(); }
   const pr = st.prontidao;
   const yearSel = el("select", {id: "ano", "aria-label": "Ano da prova oficial"}, ...st.anos.map(a => el("option", {value: a}, a)));
-  const start = (modo, ano) => async () => { try { exam = await api("/api/provao/iniciar", {modo, ano}); examIdx = 0; left = exam.segundos_restantes; renderExam(); } catch (e) { alert(e.message); } };
+  const areaSelect = el("select", {id: "area-provao", class: "compacto", "aria-label": "Área do provão", onchange: e => { examArea = e.target.value; try { localStorage.setItem("area-provao", examArea); } catch { /* ok */ } loadExam(); }},
+    ...AREAS.map(a => el("option", Object.assign({value: a.codigo}, a.codigo === examArea ? {selected: ""} : {}), a.curto)));
+  const start = (modo, ano) => async () => { try { exam = await api("/api/provao/iniciar", {modo, ano, area: examArea}); examIdx = 0; left = exam.segundos_restantes; renderExam(); } catch (e) { alert(e.message); } };
   const mpq = st.minutos_por_questao;
   $("#provao").replaceChildren(
-    el("div", {class: "card"}, el("h2", {}, "Provão de Matemática"),
+    el("div", {class: "card"}, el("h2", {}, "Provão de ", areaSelect),
       el("p", {}, pr.pronto ? el("strong", {}, "Você está pronto para um provão: ") : el("strong", {}, "Ainda não é a hora recomendada: "),
         pr.pronto ? `cobertura de ${Math.round(pr.cobertura * 100)}% das habilidades e desempenho estável.` : pr.motivos.join("; ") + ". Mas você pode fazer quando quiser."),
-      el("p", {class: "meta"}, `Tempo proporcional ao Edital do Enem 2023 (2º dia: 5 h para 90 questões): ${mpq.toFixed(2)} min por questão. O app só tem Matemática; este não é um dia inteiro de Enem. A nota é a porcentagem de acertos (a nota TRI do Inep não é reproduzível).`),
+      el("p", {class: "meta"}, `Tempo proporcional ao Edital do Enem 2023 (2º dia: 5 h para 90 questões): ${mpq.toFixed(2)} min por questão. O provão é de uma área por vez; não é um dia inteiro de Enem (o 1º dia tem Linguagens, Humanas e redação; o 2º, Natureza e Matemática). A nota é a porcentagem de acertos (a nota TRI do Inep não é reproduzível).`),
       el("p", {}, el("button", {class: "btn sec", onclick: start("diagnostico")}, `Mini-diagnóstico (${st.questoes_diagnostico} questões)`), " ",
         el("button", {class: "btn", onclick: start("montado")}, `Provão montado (${st.questoes_montado} questões, só inéditas)`)),
       el("p", {}, "Prova oficial de ", yearSel, " ", el("button", {class: "btn sec", onclick: () => start("oficial", +$("#ano").value)()}, "Fazer a prova oficial"))),
     st.historico.length ? el("div", {class: "card"}, el("h3", {}, "Provões anteriores"), el("table", {}, el("tbody", {}, ...st.historico.slice().reverse().map(h =>
-      el("tr", {}, el("td", {}, h.data), el("td", {}, {oficial: "Oficial " + h.ano, montado: "Montado", diagnostico: "Diagnóstico"}[h.modo]), el("td", {}, `${h.nota_pct}% de ${h.questoes}`),
+      el("tr", {}, el("td", {}, h.data), el("td", {}, areaNome(h.area)), el("td", {}, {oficial: "Oficial " + h.ano, montado: "Montado", diagnostico: "Diagnóstico"}[h.modo]), el("td", {}, `${h.nota_pct}% de ${h.questoes}`),
         el("td", {}, el("button", {class: "btn sec", onclick: async () => showReport(await api("/api/provao/relatorio/" + h.id))}, "Relatório"))))))) : null);
 }
 
@@ -324,7 +351,7 @@ function renderExam() {
   const alts = [..."ABCDE"].map(L => el("button", {class: it.marcada === L ? "sel" : "", "aria-pressed": it.marcada === L, onclick: () => mark(L)}, L));
   $("#provao").replaceChildren(el("div", {class: "card"},
     el("div", {style: "display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"},
-      el("span", {class: "meta"}, `${{oficial: "Prova oficial " + exam.ano, montado: "Provão montado", diagnostico: "Mini-diagnóstico"}[exam.modo]} · ${done} de ${exam.itens.length} marcadas`),
+      el("span", {class: "meta"}, `${{oficial: "Prova oficial " + exam.ano, montado: "Provão montado", diagnostico: "Mini-diagnóstico"}[exam.modo]} de ${areaNome(exam.area)} · ${done} de ${exam.itens.length} marcadas`),
       el("span", {class: "timer", id: "timer", role: "timer"}, fmt(left))),
     el("div", {class: "grid"}, ...exam.itens.map((q, k) => el("button", {class: (q.marcada ? "done " : "") + (k === examIdx ? "cur" : ""), "aria-label": `Questão ${k + 1}`, onclick: () => { examIdx = k; renderExam(); }}, k + 1))),
     exam.repetidas ? el("p", {class: "result bad"}, `Atenção: ${exam.repetidas} questões deste provão você já viu (acabaram as inéditas).`) : null,
@@ -358,7 +385,7 @@ function showReport(r, auto) {
     el("p", {class: "meta"}, r.nota_tri),
     el("h3", {}, "Onde melhorar"),
     el("table", {}, el("thead", {}, el("tr", {}, ...["Habilidade", "Acertos", "Domínio antes → depois"].map(h => el("th", {}, h)))),
-      el("tbody", {}, ...r.por_habilidade.map(s => el("tr", {title: s.descricao}, el("td", {}, `${s.skill.replace("MT-", "")}: ${s.descricao.slice(0, 60)}${s.descricao.length > 60 ? "…" : ""}`),
+      el("tbody", {}, ...r.por_habilidade.map(s => el("tr", {title: s.descricao}, el("td", {}, `${s.skill}: ${s.descricao.slice(0, 60)}${s.descricao.length > 60 ? "…" : ""}`),
         el("td", {}, `${s.acertos}/${s.questoes}`), el("td", {}, `${Math.round(s.dominio_antes * 100)}% → ${Math.round(s.dominio_depois * 100)}%`))))),
     r.agenda_replanejada ? el("p", {class: "meta"}, "A agenda foi replanejada com este resultado; os erros entraram no caderno de revisão.") : null,
     el("p", {}, el("button", {class: "btn", onclick: loadExam}, "Voltar"))));
@@ -367,15 +394,32 @@ function showReport(r, auto) {
 async function loadMastery() {
   const list = await api("/api/dominio");
   const cls = {explicar: "low", reforcar: "", avancar: "high"};
-  $("#dominio").replaceChildren(el("div", {class: "card"},
-    el("p", {class: "meta"}, "Domínio estimado por habilidade da Matriz de Referência (o menor entre o BKT e o Elo)."),
+  const row = s => el("div", {class: "skill", title: s.descricao}, el("strong", {}, s.codigo),
+    el("div", {}, el("div", {class: "meta"}, s.descricao.length > 90 ? s.descricao.slice(0, 90) + "…" : s.descricao),
+      el("div", {class: "bar " + (cls[s.estagio] || "")}, el("i", {style: `width:${Math.max(2, Math.round(s.dominio * 100))}%`}))),
+    el("span", {}, Math.round(s.dominio * 100) + "%"));
+  const groups = AREAS.map(a => {
+    const items = list.filter(s => s.area === a.codigo);
+    if (!items.length) return null;
+    const avg = Math.round(100 * items.reduce((t, s) => t + s.dominio, 0) / items.length);
+    return el("details", {class: "comp area-grupo", open: a.codigo === (areaSel || "MT") ? "" : null},
+      el("summary", {}, a.nome, el("span", {class: "sel"}, `${items.length} habilidades · domínio médio ${avg}%`)), ...items.map(row));
+  });
+  $("#dominio").replaceChildren(el("div", {class: "card"}, el("h2", {}, "Domínio por habilidade"),
+    el("p", {class: "meta"}, "Domínio estimado por habilidade da Matriz de Referência, por área (o menor entre o BKT e o Elo). Habilidades de uma área só aparecem depois da primeira questão dela."),
     el("div", {class: "legend"},
-      el("span", {}, el("i", {style: "background:var(--warn)"}), "precisa de explicação"), el("span", {}, el("i", {style: "background:var(--brand)"}), "em reforço"),
-      el("span", {}, el("i", {style: "background:var(--ok)"}), "dominada")),
-    ...list.map(s => el("div", {class: "skill", title: s.descricao}, el("strong", {}, s.codigo),
-      el("div", {}, el("div", {class: "meta"}, s.descricao.length > 90 ? s.descricao.slice(0, 90) + "…" : s.descricao),
-        el("div", {class: "bar " + (cls[s.estagio] || "")}, el("i", {style: `width:${Math.max(2, Math.round(s.dominio * 100))}%`}))),
-      el("span", {}, Math.round(s.dominio * 100) + "%")))));
+      el("span", {}, el("i", {style: "background:var(--aviso-700)"}), "precisa de explicação"), el("span", {}, el("i", {style: "background:var(--marca-600)"}), "em reforço"),
+      el("span", {}, el("i", {style: "background:var(--sucesso-600)"}), "dominada")),
+    ...groups));
 }
 
-netStatus(); next();
+(async () => {
+  try {
+    const r = await api("/api/areas");
+    AREAS = r.areas;
+    if (areaSel && !AREAS.some(a => a.codigo === areaSel)) saveArea("");
+    buildMenu(r.site_url);
+  } catch { buildMenu(null); }
+  tab("estudar");
+  netStatus(); next();
+})();

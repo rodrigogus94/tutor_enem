@@ -43,12 +43,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--year", type=int, default=2023)
     ap.add_argument("--caderno", default="CD5", help="caderno do Dia 2 (padrão CD5)")
+    ap.add_argument("--dia1-caderno", default=None, help="também baixa o caderno e o gabarito do Dia 1 (Linguagens e Humanas), por exemplo CD1")
     args = ap.parse_args()
     raw = ROOT / "data" / "raw"
     raw.mkdir(parents=True, exist_ok=True)
 
-    for kind in ("PV", "GB"):
-        name = f"{args.year}_{kind}_impresso_D2_{args.caderno}.pdf"
+    names = [f"{args.year}_{kind}_impresso_D2_{args.caderno}.pdf" for kind in ("PV", "GB")]
+    if args.dia1_caderno:
+        names += [f"{args.year}_{kind}_impresso_D1_{args.dia1_caderno}.pdf" for kind in ("PV", "GB")]
+    for name in names:
         download(f"{PROVAS}/{name}", raw / name)
 
     out = raw / f"microdados_{args.year}"

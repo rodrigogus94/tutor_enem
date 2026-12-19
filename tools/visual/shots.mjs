@@ -29,7 +29,11 @@ for (const vp of viewports) {
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (over > 0) problems.push(`[${vp.name}] ${name}: rolagem horizontal de ${over}px`);
   };
-  const tab = async (name) => { await page.click(`nav button[data-tab="${name}"]`); await page.waitForTimeout(500); };
+  const tab = async (name) => {                         // menu lateral no desktop, menu "Menu" no celular
+    if (vp.width >= 1024) await page.click(`.app__lateral a[data-tab="${name}"]`);
+    else { await page.click('.menu-movel summary'); await page.click(`#menu-movel a[data-tab="${name}"]`); }
+    await page.waitForTimeout(500);
+  };
 
   await page.goto(base);
   await page.waitForSelector('#passo .card');

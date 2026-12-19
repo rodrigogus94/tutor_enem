@@ -16,8 +16,11 @@ $matematica = array_values(array_filter(assuntos_lista(true), fn ($s) => $s['are
     <div class="heroi__texto">
       <h1>Estude para o Enem com <span class="marca-texto">videoaulas por assunto</span>.</h1>
       <p class="heroi__apoio"><?= (int) $totalAulas ?> videoaulas em <?= (int) $totalAssuntos ?> assuntos, nas cinco áreas do Enem. Cada vídeo fica no assunto a que pertence.</p>
+      <?php $logado = usuario_atual(); if ($logado !== null): ?>
+        <p class="aviso aviso--sucesso" role="status" id="boas-vindas">Você entrou como <strong><?= h((string) $logado['nome']) ?></strong>. O seu progresso e o seu cronograma ficam na sua conta.</p>
+      <?php endif; ?>
       <p class="heroi__acoes">
-        <a class="btn btn--grande" href="<?= h(u('painel.php')) ?>">Abrir o painel</a>
+        <a class="btn btn--grande" href="<?= h(u('painel.php')) ?>"><?= $logado !== null ? 'Continuar no painel' : 'Abrir o painel' ?></a>
         <a class="btn btn--secundario btn--grande" href="<?= $linkAmostra ?>">Ver uma aula</a>
       </p>
     </div>

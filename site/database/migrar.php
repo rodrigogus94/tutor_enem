@@ -69,6 +69,12 @@ if ($pdo->query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 
     $pdo->exec('CREATE INDEX idx_chat_usuario_assunto ON chat_mensagens (usuario_id, assunto_id, id)');
     $feito[] = 'chat_mensagens';
 }
+if ($pdo->query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'cronogramas'")->fetchColumn() === false) {
+    $pdo->exec('CREATE TABLE cronogramas (
+        usuario_id INTEGER PRIMARY KEY, criado_em INTEGER NOT NULL, inicio TEXT NOT NULL, fim TEXT NOT NULL, config TEXT NOT NULL,
+        origem TEXT NOT NULL, rotulo TEXT NULL, resumo TEXT NULL, dicas TEXT NULL, avisos TEXT NULL, estatisticas TEXT NULL, dias TEXT NOT NULL)');
+    $feito[] = 'cronogramas';
+}
 if (!in_array('texto', $colunas('assuntos'), true)) {
     $pdo->exec('ALTER TABLE assuntos ADD COLUMN texto TEXT NULL');
     $feito[] = 'assuntos.texto';

@@ -27,6 +27,8 @@ def main() -> None:
                     help="não serve imagens de questões; mostra o link da prova no site do Inep (ou DEMO_NO_IMAGES=1)")
     args = ap.parse_args()
     demo = args.demo or os.environ.get("DEMO_MODE", "").lower() in ("1", "true", "sim")
+    if not demo:   # uso local: o menu do app leva de volta ao site de estudos (site\iniciar.cmd usa a porta 8080); mude com TUTOR_SITE_URL
+        os.environ.setdefault("TUTOR_SITE_URL", "http://127.0.0.1:8080/")
     uvicorn.run(create_app(db_path=args.db, demo=demo, no_images=True if args.sem_imagens else None), host=args.host, port=args.port)
 
 

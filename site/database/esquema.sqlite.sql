@@ -38,6 +38,22 @@ CREATE TABLE IF NOT EXISTS chat_mensagens (
 );
 CREATE INDEX IF NOT EXISTS idx_chat_usuario_assunto ON chat_mensagens (usuario_id, assunto_id, id);
 
+-- Cronograma de estudo até o Enem (D40): um por aluno (gerar de novo substitui). usuario_id 0 = aluno local.
+CREATE TABLE IF NOT EXISTS cronogramas (
+    usuario_id   INTEGER PRIMARY KEY,
+    criado_em    INTEGER NOT NULL,
+    inicio       TEXT    NOT NULL,
+    fim          TEXT    NOT NULL,
+    config       TEXT    NOT NULL,
+    origem       TEXT    NOT NULL,
+    rotulo       TEXT    NULL,
+    resumo       TEXT    NULL,
+    dicas        TEXT    NULL,
+    avisos       TEXT    NULL,
+    estatisticas TEXT    NULL,
+    dias         TEXT    NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS areas (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     slug          TEXT    NOT NULL UNIQUE,

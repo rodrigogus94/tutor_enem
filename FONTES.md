@@ -38,6 +38,24 @@ Padrão de link confirmado por HEAD para **2020 a 2025** (cadernos `CD5`, `CD6`,
 
 Os Leia-me de 2020 a 2025 foram lidos na busca de avisos de licença (nenhum traz) e os seis dicionários de dados confirmam os símbolos das respostas. Questões anuladas ficam fora do banco: 2020 (141), 2021 (178), 2022 (175), 2023 (177), 2025 (178); 2024 não teve anulada no gabarito.
 
+### Dia 1 (Linguagens e Ciências Humanas), caderno 2 (Amarelo), 2020 a 2025, baixados em 19/12/2026 com `scripts/fetch_inep.py --dia1-caderno CD2` (D41)
+Mesmo endereço e mesmo formato do Dia 2: `https://download.inep.gov.br/enem/provas_e_gabaritos/<ano>_<PV|GB>_impresso_D1_CD2.pdf`. O caderno de cada ano foi identificado comparando o gabarito do PDF com o da tabela ITENS_PROVA (a importação para se divergir). Licença: a mesma situação dos demais PDFs do Inep, **a confirmar** (D4, D26).
+
+| Arquivo | sha256 |
+|---|---|
+| 2020_PV_impresso_D1_CD2.pdf | `bb69dd1d19c3645bdf7839a5836508315ebd81dca150c01bed4aa88a87a3e339` |
+| 2020_GB_impresso_D1_CD2.pdf | `7cdd9420c244c164bf633c799fce2c14d2bda58ddda106fa3ff50dba9efd493f` |
+| 2021_PV_impresso_D1_CD2.pdf | `993852865670a743fba7af3b5631f45a6ffb424d97105e9f5c073c95ea75c0fa` |
+| 2021_GB_impresso_D1_CD2.pdf | `e6d03f7f0634cdbe96aa2e64e33298f52e4ca76a7bae409fd49920636b539c06` |
+| 2022_PV_impresso_D1_CD2.pdf | `a999768280002d07bdff5a734c50645a6984edff92063dab29a7bd35c30b44f5` |
+| 2022_GB_impresso_D1_CD2.pdf | `f5a5658e4ad7df49b4ac23607da21e4f6a6e36d37bb12acf45e136d9dfd17b9d` |
+| 2023_PV_impresso_D1_CD2.pdf | `c1d84e5482b28caee77445c28a5b1e1aec0e637dea0240c159470315b95951b1` |
+| 2023_GB_impresso_D1_CD2.pdf | `65a42155caf0473bc1f181e4ca3c3637c2d6f4a812cfb8fcddfa63fa9c784828` |
+| 2024_PV_impresso_D1_CD2.pdf | `e37573f6c0a0254f972c40951bdbeabd2491957516cf77527da767df27aadaf1` |
+| 2024_GB_impresso_D1_CD2.pdf | `e1198aa21e9f04e81ceb314848bab39189fd314b27e2b8dac70a7a662defeb1d` |
+| 2025_PV_impresso_D1_CD2.pdf | `b1e742107beeb264a8c9d457da823d74c9d7169873ecb3d4caaf1db03fd81c3f` |
+| 2025_GB_impresso_D1_CD2.pdf | `10a6daeb38ea518d8428dac0d68820ab1f3062dd4216ca6915a78ce830a2abac` |
+
 ### Edital do Enem 2023 [lido]
 `Edital_Enem_2023_Impresso.pdf`, extraído do ZIP dos microdados 2023 (leitura parcial, ~2 MB trafegados), sha256 `ea94b7f7d1050b6c119b98badc2c42c026f7cc72d158becd070e5f337f1d13b5`, acesso em 17/12/2026. O que foi usado (conferido no texto):
 - **Item 3.2:** quatro provas objetivas de 45 questões e uma redação.

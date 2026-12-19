@@ -157,7 +157,6 @@ echo flash_html();
     $iaUid = ia_usuario_id();
     $iaMsgs = $iaUid !== null ? ia_mensagens($iaUid, (int) $aula['assunto_id']) : [];
     $iaConsentiu = $iaUid !== null && ia_consentiu();
-    $iaProvedor = (string) config('ia_provedor_nome');
 ?>
 <aside class="chat" id="chat" aria-label="Dúvidas sobre <?= h($aula['assunto_nome']) ?>"
        data-aula="<?= (int) $aula['id'] ?>" data-url-perguntar="<?= h(u('ia-perguntar.php')) ?>"
@@ -196,7 +195,7 @@ echo flash_html();
         <?php endforeach; ?>
       </div>
       <div class="chat__consent" id="chat-consent"<?= $iaConsentiu ? ' hidden' : '' ?>>
-        <label><input type="checkbox" id="chat-aceito"> Aceito enviar a minha dúvida ao provedor de IA (<?= h($iaProvedor) ?>) para gerar a resposta. Não escreva dados pessoais.</label>
+        <label><input type="checkbox" id="chat-aceito"> Aceito enviar a minha dúvida a um provedor de inteligência artificial, que pode ficar em outro país, para gerar a resposta. Não escreva dados pessoais.</label>
         <p class="meta">Sem o aceite, o chat mostra só trechos do texto de apoio. <a href="<?= h(u('privacidade.php')) ?>">Como tratamos isso</a>.</p>
       </div>
       <form class="chat__form" id="chat-form">
@@ -204,7 +203,7 @@ echo flash_html();
         <textarea id="chat-pergunta" name="pergunta" rows="2" maxlength="600" required placeholder="Ex.: não entendi como se calcula…"></textarea>
         <button type="submit" class="btn" id="chat-enviar">Enviar</button>
       </form>
-      <p class="chat__aviso">Resposta gerada por IA, conferida só contra as fontes do projeto e não revisada por um professor. Pode errar: confirme na aula.</p>
+      <p class="chat__aviso">Resposta gerada por inteligência artificial, conferida só contra as fontes do projeto e não revisada por um professor. Pode errar: confirme na aula. Para dúvidas aprofundadas, procure um professor.</p>
     <?php endif; ?>
   </div>
 </aside>

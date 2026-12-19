@@ -39,6 +39,8 @@ def find_co_prova(
     for r in _rows(csv_path, area):
         if color and not r["TX_COR"].strip().casefold().startswith(color.strip().casefold()[:4]):
             continue
+        if int(r["CO_POSICAO"]) not in key:          # fora do intervalo pedido (por exemplo, as 5 de língua estrangeira em LC)
+            continue
         por_prova[r["CO_PROVA"]][int(r["CO_POSICAO"])] = (
             r["TX_GABARITO"].strip(), r["CO_ITEM"], r["CO_HABILIDADE"],
         )
@@ -58,11 +60,13 @@ def find_co_prova(
     return min(int(c) for c in compativeis)
 
 
-def read_items(csv_path: str | Path, area: str, co_prova: int) -> dict[int, dict]:
-    """Devolve {posição: dados do item} da prova indicada."""
+def read_items(csv_path: str | Path, area: str, co_prova: int, positions: range | None = None) -> dict[int, dict]:
+    """Devolve {posição: dados do item} da prova indicada (só as posições pedidas, se informadas)."""
     out: dict[int, dict] = {}
     for r in _rows(csv_path, area):
         if int(r["CO_PROVA"]) != co_prova:
+            continue
+        if positions is not None and int(r["CO_POSICAO"]) not in positions:
             continue
         out[int(r["CO_POSICAO"])] = {
             "co_item": int(r["CO_ITEM"]),

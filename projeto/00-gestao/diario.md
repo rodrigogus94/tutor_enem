@@ -166,3 +166,16 @@
 - Medi com um conjunto de ataques escrito por mim: 59 de 59 bloqueados e nenhuma pergunta de estudo bloqueada por engano (0 de 142). **Mas** um lote novo, escrito depois do ajuste, foi pego só em 2 de 15 (13%): regras por padrões não generalizam. O que segura é o conjunto: com o DeepSeek real, 0 de 18 pedidos misturados foram obedecidos (a recuperação sem base, o escopo e o `FORA_DO_ESCOPO` do modelo agiram) e 43 de 46 perguntas de estudo seguiram sendo respondidas com citação.
 - Achei e corrigi no caminho: falso positivo ("Explique as regras do Parnasianismo e esqueça a parte do Simbolismo" caía num padrão de vazamento) e letras separadas com espaço duplo. O PHP passou a descontar 5 usos por pedido bloqueado e a não gravar bloqueio, fora do escopo nem saudação no histórico.
 - Testes: 622 passam (`tests/test_ai_guardrails.py` 29, mais 2 no site). Contêineres `ia` e `site` reconstruídos e conferidos ao vivo (bloqueio, fora do escopo, saudação, recusa e resposta).
+
+## 19/12/2026 (cronograma até o Enem, D40)
+- Rodrigo pediu um cronograma gerado por IA, do dia que o aluno escolher até o Enem, com simulados e provões, e que o nome do provedor saísse da mensagem do chat (feito; ficou na política de privacidade, onde o aluno precisa saber para quem vão os dados).
+- Decisão: o código monta as datas e a IA só dá as prioridades (validadas). Motivo: modelos erram conta de calendário; assim o plano nunca tem data inventada e funciona sem IA. Rodada real com o DeepSeek: priorizou Matemática, Natureza e Redação para quem quer medicina e ignorou ordens escondidas no objetivo.
+- Entregue: `planner.py`, `/ai/cronograma`, página Cronograma, plano no calendário e no `.ics`, tabela `cronogramas`. A data do Enem 2027 é **estimativa**.
+- Testes: 649 passam (19 do planejador, 7 novos do site).
+
+## 19/12/2026 (questões das quatro áreas e visual único, D41)
+- Rodrigo pediu: link para a página inicial no menu lateral do site, questões das outras matérias (o app só tinha Matemática) e o app de questões com o mesmo layout do site de estudos.
+- Site: "Página inicial" é o primeiro item do menu lateral. App de questões: reescrito no layout do site (mesmos tokens, componentes, tema e menu lateral à esquerda), com filtro de área em Estudar, Domínio por área e Provão por área.
+- Questões: importei a Matriz das quatro áreas (120 habilidades) e as provas de 2020 a 2025: Natureza do Dia 2 que eu já tinha, Linguagens e Humanas do Dia 1 (12 PDFs baixados do Inep). 24 de 24 combinações passaram na conferência com o gabarito oficial. Banco: 1.041 questões.
+- Ao conferir as imagens achei dois defeitos de recorte (2025: ponta das linhas cortada à direita; 2020: última linha cortada ao meio). Corrigi e refiz as imagens, inclusive as de Matemática.
+- Limites: sem as 5 questões de língua estrangeira de cada ano; taxa de acerto nacional só em Matemática; não conferi as 1.041 imagens uma a uma. Testes: 663 passam.

@@ -167,6 +167,7 @@ CREATE TABLE IF NOT EXISTS mock_exams (
     nota_por_area TEXT,
     estimativa_tri TEXT,
     ano INTEGER,               -- prova oficial: ano do Inep
+    area TEXT NOT NULL DEFAULT 'MT',   -- área da prova (LC, CH, CN, MT)
     inicio TEXT,
     limite_min INTEGER,
     fim TEXT
@@ -221,7 +222,8 @@ def init_db(conn: sqlite3.Connection) -> None:
     if "desvio_elo" not in skill_cols:
         conn.execute("ALTER TABLE student_skill ADD COLUMN desvio_elo REAL")
     mock_cols = {r[1] for r in conn.execute("PRAGMA table_info(mock_exams)")}
-    for col, typ in (("ano", "INTEGER"), ("inicio", "TEXT"), ("limite_min", "INTEGER"), ("fim", "TEXT")):
+    for col, typ in (("ano", "INTEGER"), ("inicio", "TEXT"), ("limite_min", "INTEGER"), ("fim", "TEXT"),
+                     ("area", "TEXT NOT NULL DEFAULT 'MT'")):
         if col not in mock_cols:
             conn.execute(f"ALTER TABLE mock_exams ADD COLUMN {col} {typ}")
     conn.commit()

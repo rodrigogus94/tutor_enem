@@ -1,7 +1,7 @@
 """Provão: simulado cronometrado, com relatório por habilidade.
 
 Três modos, todos decididos pelo motor (nunca por modelo de linguagem):
-- `oficial`: as questões de Matemática de um ano do Inep, na ordem original, sem alteração
+- `oficial`: as questões da área escolhida em um ano do Inep, na ordem original, sem alteração
   (as anuladas ficam de fora; ver FONTES.md);
 - `montado`: questões que o aluno ainda não viu, com a distribuição de habilidades próxima
   à das provas importadas e dificuldades misturadas;
@@ -9,7 +9,7 @@ Três modos, todos decididos pelo motor (nunca por modelo de linguagem):
 
 Tempo: o Edital do Enem 2023 (item 3.5) dá 5 h para o 2º dia, que tem 2 provas de 45
 questões. O tempo do provão é proporcional: `dia_minutos / dia_questoes` por questão.
-O app só tem Matemática; por isso o provão não é "um dia de Enem", é a prova de Matemática.
+O provão é de UMA área por vez (Linguagens, Humanas, Natureza ou Matemática, D41), não "um dia de Enem" inteiro.
 A nota é a porcentagem de acertos. A nota TRI do Inep não é reproduzível e não é estimada.
 """
 from __future__ import annotations
@@ -115,7 +115,7 @@ def build_mock(conn: sqlite3.Connection, n: int, avoid: set[int], seed: int = 0,
 
 
 # ------------------------------------------------------------ ciclo de vida
-def _seen_items(conn: sqlite3.Connection) -> set[int]:
+def _seen_items(conn: sqlite3.Connection, area: str = AREA) -> set[int]:
     seen = {r[0] for r in conn.execute("SELECT DISTINCT item_id FROM attempts")}
     seen |= {r[0] for r in conn.execute("SELECT DISTINCT item_id FROM mock_exam_items")}
     return seen
@@ -130,30 +130,32 @@ def open_exam(conn: sqlite3.Connection) -> sqlite3.Row | None:
 
 
 def start_exam(conn: sqlite3.Connection, thr: Thresholds, modo: str, now: datetime, *,
-               year: int | None = None, n: int | None = None, seed: int | None = None) -> dict:
+               year: int | None = None, n: int | None = None, seed: int | None = None, area: str = AREA) -> dict:
+    if area not in ("LC", "CH", "CN", "MT"):
+        raise ExamError(f"área inválida: {area!r}")
     if open_exam(conn) is not None:
         raise ExamError("já existe um provão em andamento; termine-o antes de começar outro")
     info: dict = {}
     if modo == "oficial":
         if year is None:
             raise ExamError("informe o ano da prova oficial")
-        ids = official_items(conn, year)
+        ids = official_items(conn, year, area)
     elif modo in ("montado", "diagnostico"):
         size = n or (thr.provao.questoes_montado if modo == "montado" else thr.provao.questoes_diagnostico)
-        built = build_mock(conn, size, _seen_items(conn), seed if seed is not None else now.toordinal())
+        built = build_mock(conn, size, _seen_items(conn, area), seed if seed is not None else now.toordinal(), area)
         ids, info = built["item_ids"], {k: built[k] for k in ("repetidas", "distancia_distribuicao")}
     else:
         raise ExamError(f"modo inválido: {modo!r}")
     limit = time_limit_min(thr, len(ids))
     cur = conn.execute(
-        "INSERT INTO mock_exams (modo, data, ano, inicio, limite_min) VALUES (?,?,?,?,?)",
+        "INSERT INTO mock_exams (modo, data, ano, inicio, limite_min, area) VALUES (?,?,?,?,?,?)",
         (modo, now.date().isoformat(), year if modo == "oficial" else None,
-         now.isoformat(timespec="seconds"), limit))
+         now.isoformat(timespec="seconds"), limit, area))
     exam_id = int(cur.lastrowid)
     conn.executemany("INSERT INTO mock_exam_items (mock_exam_id, item_id, ordem) VALUES (?,?,?)",
                      [(exam_id, i, k) for k, i in enumerate(ids, 1)])
     conn.commit()
-    return {"id": exam_id, "modo": modo, "ano": year, "limite_min": limit, "questoes": len(ids), **info}
+    return {"id": exam_id, "modo": modo, "ano": year, "area": area, "limite_min": limit, "questoes": len(ids), **info}
 
 
 def _exam(conn: sqlite3.Connection, exam_id: int) -> sqlite3.Row:
@@ -172,13 +174,13 @@ def view_exam(conn: sqlite3.Connection, exam_id: int, now: datetime) -> dict:
     Nunca inclui o gabarito."""
     exam = _exam(conn, exam_id)
     items = [{"ordem": r["ordem"], "item_id": r["item_id"], "marcada": r["marcada"],
-              "ano": r["ano"], "numero": r["numero_questao"], "imagem": r["imagem_path"]}
+              "ano": r["ano"], "numero": r["numero_questao"], "imagem": r["imagem_path"], "area": r["area"]}
              for r in conn.execute(
-        "SELECT m.ordem, m.item_id, m.marcada, i.ano, i.numero_questao, i.imagem_path"
+        "SELECT m.ordem, m.item_id, m.marcada, i.ano, i.area, i.numero_questao, i.imagem_path"
         " FROM mock_exam_items m JOIN items i ON i.id = m.item_id WHERE m.mock_exam_id=? ORDER BY m.ordem",
         (exam_id,))]
     remaining = max(0, int((deadline(exam) - now).total_seconds())) if exam["fim"] is None else 0
-    return {"id": exam_id, "modo": exam["modo"], "ano": exam["ano"], "limite_min": exam["limite_min"],
+    return {"id": exam_id, "modo": exam["modo"], "ano": exam["ano"], "area": exam["area"], "limite_min": exam["limite_min"],
             "segundos_restantes": remaining, "encerrado": exam["fim"] is not None, "itens": items}
 
 
@@ -242,7 +244,7 @@ def finish_exam(conn: sqlite3.Connection, thr: Thresholds, exam_id: int, now: da
     national = [r["taxa_acerto_inep"] for r in rows]
     nacional = round(sum(national) / total, 3) if total and all(x is not None for x in national) else None
     report = {
-        "id": exam_id, "modo": exam["modo"], "ano": exam["ano"], "questoes": total, "acertos": hits,
+        "id": exam_id, "modo": exam["modo"], "ano": exam["ano"], "area": exam["area"], "questoes": total, "acertos": hits,
         "em_branco": blank, "nota_pct": round(100 * hits / total, 1) if total else 0.0,
         "taxa_nacional": nacional,
         "taxa_nacional_nota": None if nacional is not None else
@@ -254,7 +256,7 @@ def finish_exam(conn: sqlite3.Connection, thr: Thresholds, exam_id: int, now: da
         "duracao_min": round((now - datetime.fromisoformat(exam["inicio"])).total_seconds() / 60, 1),
     }
     conn.execute("UPDATE mock_exams SET fim=?, nota_por_area=? WHERE id=?",
-                 (now.isoformat(timespec="seconds"), json.dumps({"MT": report}, ensure_ascii=False), exam_id))
+                 (now.isoformat(timespec="seconds"), json.dumps({exam["area"]: report}, ensure_ascii=False), exam_id))
     conn.commit()
     replan(conn, thr, now.date() + timedelta(days=1))
     report["agenda_replanejada"] = True
@@ -265,31 +267,32 @@ def load_report(conn: sqlite3.Connection, exam_id: int) -> dict:
     exam = _exam(conn, exam_id)
     if not exam["nota_por_area"]:
         raise ExamError("este provão ainda não tem relatório")
-    return json.loads(exam["nota_por_area"])["MT"]
+    return json.loads(exam["nota_por_area"])[exam["area"]]
 
 
 def history(conn: sqlite3.Connection) -> list[dict]:
     out = []
-    for r in conn.execute("SELECT id, modo, data, ano, nota_por_area FROM mock_exams WHERE fim IS NOT NULL ORDER BY id"):
-        rep = json.loads(r["nota_por_area"])["MT"]
-        out.append({"id": r["id"], "modo": r["modo"], "data": r["data"], "ano": r["ano"],
+    for r in conn.execute("SELECT id, modo, data, ano, area, nota_por_area FROM mock_exams WHERE fim IS NOT NULL ORDER BY id"):
+        rep = json.loads(r["nota_por_area"])[r["area"]]
+        out.append({"id": r["id"], "modo": r["modo"], "data": r["data"], "ano": r["ano"], "area": r["area"],
                     "nota_pct": rep["nota_pct"], "questoes": rep["questoes"]})
     return out
 
 
 # ---------------------------------------------------------------- prontidão
-def readiness(conn: sqlite3.Connection, thr: Thresholds) -> dict:
+def readiness(conn: sqlite3.Connection, thr: Thresholds, area: str = AREA) -> dict:
     """Sugere o provão quando há cobertura mínima das habilidades e o desempenho se estabilizou.
 
     Estabilidade (aproximação, sem histórico de domínio): a taxa de acerto das últimas N
     respostas difere da taxa das N anteriores em até `variacao_estavel`."""
     p = thr.provao
-    skills = conn.execute("SELECT COUNT(*) FROM skills WHERE area=?", (AREA,)).fetchone()[0]
+    skills = conn.execute("SELECT COUNT(*) FROM skills WHERE area=?", (area,)).fetchone()[0]
     covered = conn.execute(
-        "SELECT COUNT(*) FROM (SELECT skill_id FROM attempts GROUP BY skill_id HAVING COUNT(*) >= ?)",
-        (p.tentativas_minimas,)).fetchone()[0]
+        "SELECT COUNT(*) FROM (SELECT a.skill_id FROM attempts a JOIN skills s ON s.id = a.skill_id WHERE s.area=?"
+        " GROUP BY a.skill_id HAVING COUNT(*) >= ?)", (area, p.tentativas_minimas)).fetchone()[0]
     coverage = covered / skills if skills else 0.0
-    acc = [r[0] for r in conn.execute("SELECT acertou FROM attempts ORDER BY id")]
+    acc = [r[0] for r in conn.execute(
+        "SELECT a.acertou FROM attempts a JOIN skills s ON s.id = a.skill_id WHERE s.area=? ORDER BY a.id", (area,))]
     w = p.janela_estabilidade
     stable: bool | None = None
     if len(acc) >= 2 * w:

@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from tutor import db
-from tutor.ingest.matriz import import_math_skills
+from tutor.ingest.matriz import import_all_skills
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -55,7 +55,9 @@ def main() -> None:
         raise SystemExit(f"PDF não encontrado: {pdf}. Veja FONTES.md para o link oficial.")
     conn = db.connect(args.db)
     db.init_db(conn)
-    n = import_math_skills(conn, pdf, accessed_at=date.today().isoformat())
+    counts = import_all_skills(conn, pdf, accessed_at=date.today().isoformat())
+    n = counts["MT"]
+    print("habilidades por área:", counts)
     print(f"Habilidades de Matemática no banco: {n}")
     tpl = ROOT / "config" / "prerequisitos_mt.yaml"
     if write_template(conn, tpl):

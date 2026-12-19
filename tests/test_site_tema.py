@@ -90,9 +90,9 @@ def test_script_do_tema_guarda_so_claro_ou_escuro_e_nao_usa_html_dinamico():
 
 def test_app_de_questoes_tem_o_botao_e_o_tema_manual():
     html = (ROOT / "src/tutor/web/static/index.html").read_text(encoding="utf-8")
-    css = (ROOT / "src/tutor/web/static/app.css").read_text(encoding="utf-8")
+    tokens = (ROOT / "src/tutor/web/static/tokens.css").read_text(encoding="utf-8")
     assert 'src="/static/tema.js"' in html and "data-tema-alternar" in html
-    assert ':root[data-tema="escuro"]' in css
+    assert 'href="/static/tokens.css"' in html and 'html[data-tema="escuro"]' in tokens
 
 
 def test_atalho_de_pular_o_video_nao_cobre_a_trilha_de_navegacao():

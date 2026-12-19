@@ -143,7 +143,11 @@ def _heading_blocks(page) -> list[tuple[float, float, int]]:
     return out
 
 
-def detect_layout(doc, first: int, last: int) -> Layout:
+def lay_top_ok(block, top: float) -> bool:
+    return block[1] > top - 1.0 and block[1] < 740.0
+
+
+def detect_layout(doc, first: int, last: int, widen: bool = False) -> Layout:
     """Mede a geometria no próprio documento, olhando as páginas das questões pedidas."""
     pages = [p for p in doc if any(first <= n <= last for _, _, n in _heading_blocks(p))]
     if not pages:
@@ -170,17 +174,23 @@ def detect_layout(doc, first: int, last: int) -> Layout:
     bottom = (statistics.median(footers) if footers else p.rect.height - 40.0) - 2.0
     right_x0 = (min(right_x) - 1.5) if right_x else mid + 2.0
     left_x1 = (min(vlines) - 0.8) if vlines else right_x0 - 7.0
+    # Em alguns cadernos (2025) o texto justificado da coluna esquerda passa do separador medido: alarga até o fim real do texto,
+    # sem entrar na coluna da direita (D41: o recorte cortava a ponta das linhas).
+    left_text = [b[2] for p in pages for b in p.get_text("blocks")
+                 if b[6] == 0 and lay_top_ok(b, top) and b[0] < mid - 5 and b[2] < mid + 12 and (b[2] - b[0]) < WIDE_BLOCK]
+    if widen and left_text:
+        left_x1 = max(left_x1, min(max(left_text) + 1.5, right_x0 - 1.0))
     return Layout(top=top, bottom=bottom, left_x1=left_x1, right_x0=right_x0, mid=mid)
 
 
 # ----------------------------------------------------------------- questões
-def question_segments(doc, first: int, last: int) -> tuple[dict[int, list], Layout]:
+def question_segments(doc, first: int, last: int, widen: bool = False) -> tuple[dict[int, list], Layout]:
     """Recortes de cada questão `first`..`last`: {número: [(página, retângulo), ...]}, mais a geometria detectada.
 
     Uma questão pode ocupar o fim de uma coluna e o topo da seguinte; por isso é uma lista de recortes."""
     import pymupdf
 
-    lay = detect_layout(doc, first, last)
+    lay = detect_layout(doc, first, last, widen)
 
     def full_width(page) -> bool:
         """Algumas páginas (com figuras largas) usam uma coluna só, na largura toda."""
@@ -213,11 +223,18 @@ def question_segments(doc, first: int, last: int) -> tuple[dict[int, list], Layo
             else:
                 x0, x1 = (20.0, lay.left_x1) if col == 0 else (lay.right_x0, page.rect.width - 20.0)
             col_heads = sorted((y, n) for p, c, y, n in heads if p == pno and c == col)
+            lines = [ln["bbox"] for b in page.get_text("dict")["blocks"] if b.get("type") == 0 for ln in b["lines"]]
             cursor = lay.top
             for y, n in col_heads:
-                if current is not None and y - 2 - cursor > 6:
-                    segs[current].append((pno, pymupdf.Rect(x0, cursor, x1, y - 2)))
-                current, cursor = n, y - 2
+                end = y - 2
+                # Cadernos apertados (2020): a última linha da questão anterior invade a caixa do título seguinte; sem isto o recorte
+                # cortava a metade de baixo dessa linha.
+                prev = [ln[3] for ln in lines if x0 - 1 <= ln[0] < x1 and cursor < ln[1] < y - 1]
+                if prev and max(prev) > end:
+                    end = min(max(prev) - 0.5, y - 0.5)
+                if current is not None and end - cursor > 6:
+                    segs[current].append((pno, pymupdf.Rect(x0, cursor, x1, end)))
+                current, cursor = n, end
                 segs.setdefault(n, [])
             if current is not None and lay.bottom - cursor > 6:
                 segs[current].append((pno, pymupdf.Rect(x0, cursor, x1, lay.bottom)))
@@ -235,7 +252,7 @@ def extract_questions(
     doc = pymupdf.open(str(pdf_path))
     image_dir = Path(image_dir)
     image_dir.mkdir(parents=True, exist_ok=True)
-    segs, _lay = question_segments(doc, first, last)
+    segs, _lay = question_segments(doc, first, last, widen=True)      # recorte da imagem: vai até o fim real do texto
 
     out: list[dict] = []
     for n in sorted(segs):
