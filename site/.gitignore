@@ -8,3 +8,4 @@ testes/tmp/
 # Cópias de segurança do banco e e-mails de teste (lembretes sem SMTP)
 database/*.bak*
 database/outbox/
+app/ia-token.local

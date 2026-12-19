@@ -6,6 +6,7 @@ copiado para a memória, recebe um perfil de exemplo e nada é gravado em disco.
 """
 from __future__ import annotations
 
+import json
 import os
 import sqlite3
 import threading
@@ -15,7 +16,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from tutor import db
 from tutor.agenda import build_plan, replan
@@ -25,6 +26,7 @@ from tutor import essay as essay_mod
 from tutor import search as search_mod
 from tutor.demo import seed_demo_profile
 from tutor.engine import policy
+from tutor.generation import usable_text
 from tutor.providers import ConsentRequired, ProviderError, build_provider, load_provider_configs
 from tutor.session import StudySession
 
@@ -79,6 +81,12 @@ class EssayAI(EssayIn):
     consentimento: bool = False
 
 
+class ExplainIn(BaseModel):
+    item_id: int
+    marcada: str = Field(pattern="^[A-E]$")
+    consentimento: bool = False
+
+
 class Mark(BaseModel):
     item_id: int
     marcada: str | None = None
@@ -121,7 +129,8 @@ class _State:
 
 def create_app(db_path: str | Path | None = None, config_path: str | Path | None = None,
                data_dir: str | Path | None = None, demo: bool = False,
-               today: date | None = None, essay_provider_factory=None, no_images: bool | None = None) -> FastAPI:
+               today: date | None = None, essay_provider_factory=None, no_images: bool | None = None,
+               ai_orchestrator=None) -> FastAPI:
     data = Path(data_dir) if data_dir else ROOT / "data"
     st = _State(Path(db_path) if db_path else data / "db" / "tutor.db",
                 Path(config_path) if config_path else ROOT / "config" / "limiares.yaml", demo, today)
@@ -281,6 +290,55 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
         with st.lock:
             st.open()
         return {"ok": True}
+
+    # ------------------------------------------------------- IA: explicar o erro (D37)
+    ai_holder = {"orch": ai_orchestrator}
+
+    def ai_on() -> bool:
+        """Desligada por padrão (o app é offline). Liga com TUTOR_ENABLE_AI=1 e nunca na demonstração pública."""
+        if ai_orchestrator is not None:
+            return True
+        return not st.demo and os.environ.get("TUTOR_ENABLE_AI", "").lower() in ("1", "true", "sim")
+
+    def ai_get():
+        if ai_holder["orch"] is None:
+            from tutor.ai.orchestrator import AIConfig, build_orchestrator
+            from tutor.ai.service import make_provider_factory
+            cfg = AIConfig.load(ROOT / "config" / "ai.yaml")
+            skills = {r["codigo"]: r["descricao"] for r in st.conn.execute("SELECT codigo, descricao FROM skills WHERE area='MT'")}
+            ai_holder["orch"] = build_orchestrator(ROOT, cfg=cfg, provider_factory=make_provider_factory(ROOT, cfg), skills_text=skills)
+        return ai_holder["orch"]
+
+    @app.get("/api/ia/estado")
+    def ia_estado():
+        if not ai_on():
+            return {"ativo": False}
+        prov = ai_get().state()["provedor"]
+        return {"ativo": True, "provedor": prov["nome"], "pronto": prov["pronto"], "modelo": prov.get("modelo")}
+
+    @app.post("/api/ia/explicar")
+    def ia_explicar(a: ExplainIn):
+        if not ai_on():
+            raise HTTPException(403, "a IA está desligada (defina TUTOR_ENABLE_AI=1)")
+        with st.lock:
+            row = st.conn.execute("SELECT i.*, s.codigo, s.descricao AS hab FROM items i JOIN skills s ON s.id=i.skill_id WHERE i.id=?",
+                                  (a.item_id,)).fetchone()
+            if row is None:
+                raise HTTPException(404, "questão inexistente")
+            if not st.conn.execute("SELECT 1 FROM attempts WHERE item_id=? AND marcada=?", (a.item_id, a.marcada)).fetchone():
+                raise HTTPException(409, "você ainda não respondeu esta questão com essa alternativa")
+            alts = json.loads(row["alternativas"])
+            why = usable_text(row["enunciado"], alts)
+            if why:
+                raise HTTPException(400, f"Não dá para explicar esta questão por texto: {why}.")
+            dist = {r["alternativa"]: r["n"] for r in st.conn.execute("SELECT alternativa, n FROM item_alt_stats WHERE item_id=?", (a.item_id,))}
+            pct = StudySession._percent(dist)
+            args = dict(item_id=row["id"], statement=row["enunciado"], alternatives=alts, correct=row["gabarito"], marked=a.marcada,
+                        skill_code=row["codigo"], skill_text=row["hab"], distribution=pct, consent=a.consentimento)
+        out = ai_get().explain_error(**args)
+        if out.get("tipo") == "erro":
+            raise HTTPException(400, out["erro"])
+        return out
 
     @app.get("/api/buscar")
     def buscar(q: str = ""):

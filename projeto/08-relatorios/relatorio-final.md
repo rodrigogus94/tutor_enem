@@ -27,12 +27,14 @@ Um tutor de Matemática para o Enem, com 265 questões reais (2020 a 2025), 30 h
 | Provedores de geração e geração verificada na montagem | Entregue; **nunca executada com modelo real** | `tests/test_providers.py`, `test_generation.py` |
 | Catálogo de vídeos | Parcial: carregador pronto, catálogo **vazio** | `tests/test_videos.py` |
 | Site de aulas em PHP (`site/`): 72 vídeos e 36 assuntos por área > assunto, progresso, painel ligado ao app | Feito; 42 vídeos assistidos e aprovados pelo autor e 30 ainda sem revisão (nenhum por um professor), textos de apoio escritos por IA e sem revisão, sem duração (D29, P26) | `tests/test_site.py`, `tests/test_site_seed.py`, `site/testes/teste-crud.sh` |
-| Dockerfile e compose | Parcial: **build não executado** | `Dockerfile`, `docker-compose.yml` |
+| Dockerfile e compose | Parcial: o app local ainda não foi buildado; o pacote de hospedagem `deploy/` (site, IA e Tailscale) foi buildado e testado em contêineres, sem a chave real do Tailscale (D38) | `Dockerfile`, `docker-compose.yml`, `deploy/`, `tests/test_deploy_files.py` |
 | Habilidade compartilhada (rating geral + desvio por habilidade) | Entregue; ganho modesto e simulado | `tests/test_shared_ability.py`, `eval/results/multi-habilidade.md` |
 | Redação: linhas e cópia, autoavaliação com critérios oficiais, IA com duas leituras e validação de provedor | Entregue; **IA nunca executada com modelo real, nenhum provedor validado** | `tests/test_essay.py`, `config/redacao_criterios.yaml` |
 | Pré-requisitos entre habilidades | Não feita (depende de você; todas liberadas) | `config/prerequisitos_mt.yaml` |
 | Demo hospedada, vídeo de demonstração | Não feitas (licença e hospedagem pendentes) | roteiro em `roteiro-demonstracao.md` |
-| Classificador de tags e roteador, nota TRI | Não feitas (cortadas, registradas) | DECISOES.md D18, D20 |
+| Roteador de área e assunto (IA leve), especialistas por assunto com RAG, chat de dúvidas e feedback de erro por IA, respostas salvas por área | **Entregue depois (D37, 19/12/2026)**: roteador 91% no assunto em 108 perguntas escritas pelo autor; uma chamada real ao DeepSeek; qualidade das respostas não revisada por professor; conta própria (OpenRouter) não testada com o serviço real | `tests/test_ai.py`, `tests/test_site_ia.py`, `eval/results/ia-orquestrador.md` |
+| Segurança da IA: guardrails contra injeção de prompt, escopo só de estudo, conferência da saída | **Entregue (D39, 19/12/2026)**: regras em `config/ai_regras.yaml`; 59 de 59 ataques conhecidos bloqueados, mas só 2 de 15 de um lote novo na camada de entrada; com o modelo real, 0 de 18 pedidos misturados obedecidos e 43 de 46 perguntas de estudo ainda respondidas; todos os ataques foram escritos pelo autor, sem teste por terceiros | `eval/results/ia-seguranca.md`, DECISOES.md D39 |
+| Nota TRI, classificador treinado com aprendizado de máquina | Não feitos (o roteador é um TF-IDF, não uma rede neural) | DECISOES.md D18, D37 |
 
 ## 4. Resultados contra as metas
 Todos os números vêm de **alunos simulados** (300 por cenário, semente de avaliação 2026, calibração em outra semente).

@@ -52,6 +52,17 @@ function config(string $chave, mixed $padrao = null): mixed
             'smtp_senha'           => '',
             'smtp_seguranca'       => 'starttls',   // starttls | tls | nenhuma (só em teste)
             'smtp_remetente'       => '',
+            // IA do site (D37): o serviço Python (scripts/serve_ai.py) responde as dúvidas. Sem ia_url e ia_token, o chat não aparece.
+            'ia_url'               => '',            // ex.: http://127.0.0.1:8788
+            'ia_token'             => '',            // o mesmo segredo de TUTOR_AI_TOKEN do serviço
+            'ia_provedor_nome'     => 'DeepSeek',    // só para mostrar ao aluno quem recebe a pergunta
+            'ia_limite_perguntas'  => 20,            // por pessoa, dentro da janela
+            'ia_janela_seg'        => 900,
+            // "Usar a minha conta" (OpenRouter, OAuth com PKCE): desligado por padrão. Precisa de um segredo para cifrar a chave do aluno.
+            'ia_conta_propria'     => false,
+            'ia_cofre_segredo'     => '',
+            'openrouter_auth_url'  => 'https://openrouter.ai/auth',
+            'openrouter_keys_url'  => 'https://openrouter.ai/api/v1/auth/keys',
             'sessao_ociosa_seg'    => 7200,   // encerra a sessão após 2 h sem atividade
             'login_max_tentativas' => 5,      // por e-mail, dentro da janela
             'login_janela_seg'     => 900,    // 15 min
@@ -75,6 +86,9 @@ function config(string $chave, mixed $padrao = null): mixed
             'contato_email' => 'TUTOR_CONTATO_EMAIL', 'ca_bundle' => 'TUTOR_CA_BUNDLE',
             'smtp_host' => 'TUTOR_SMTP_HOST', 'smtp_usuario' => 'TUTOR_SMTP_USUARIO', 'smtp_senha' => 'TUTOR_SMTP_SENHA',
             'smtp_seguranca' => 'TUTOR_SMTP_SEGURANCA', 'smtp_remetente' => 'TUTOR_SMTP_REMETENTE',
+            'ia_url' => 'TUTOR_IA_URL', 'ia_token' => 'TUTOR_IA_TOKEN', 'ia_provedor_nome' => 'TUTOR_IA_PROVEDOR_NOME',
+            'ia_cofre_segredo' => 'TUTOR_IA_COFRE', 'openrouter_auth_url' => 'TUTOR_OPENROUTER_AUTH_URL',
+            'openrouter_keys_url' => 'TUTOR_OPENROUTER_KEYS_URL',
         ];
         $env = [];
         foreach ($ambiente as $k => $nome) {
@@ -94,6 +108,9 @@ function config(string $chave, mixed $padrao = null): mixed
         }
         if (($v = getenv('TUTOR_CADASTRO_SENHA')) !== false && $v !== '') {
             $env['cadastro_senha'] = $v !== '0';
+        }
+        if (($v = getenv('TUTOR_IA_CONTA_PROPRIA')) !== false && $v !== '') {
+            $env['ia_conta_propria'] = $v === '1';
         }
         if (($v = getenv('TUTOR_FORCAR_HTTPS')) !== false && $v !== '') {
             $env['forcar_https'] = $v === '1';

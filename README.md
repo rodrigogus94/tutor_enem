@@ -2,7 +2,7 @@
 
 Tutor individual de **Matemática** para o Enem. Acompanha o aluno por habilidade da Matriz de Referência, aumenta a dificuldade de forma gradual, organiza uma agenda de 7 dias, aplica provões e só mostra conteúdo com **fonte citada**. Funciona **offline**, sem GPU e sem IA generativa. Recursos de IA e internet são opcionais e ficam desligados por padrão.
 
-> **Estado (Fatia 6 de 6, com pendências suas):** motor, sessão, agenda, provão, busca, interface web, modo demonstração, interface de provedores e geração na montagem estão prontos e testados (335 testes). O relatório final com números está em `projeto/08-relatorios/relatorio-final.md`; faltam a demo hospedada e o vídeo (dependem de licença, hospedagem e gravação). Itens que dependem de pessoa e ainda estão abertos (licença das provas, curadoria de vídeos, pré-requisitos, revisão de textos gerados) estão em `projeto/00-gestao/pendencias.md`. Só a área de Matemática foi construída. A redação tem as três camadas (com os critérios e as orientações da Cartilha do Inep; os manuais dos corretores têm aviso de sigilo e não são usados), mas a correção por IA nunca foi executada com modelo real.
+> **Estado (Fatia 6 de 6, com pendências suas):** motor, sessão, agenda, provão, busca, interface web, modo demonstração, interface de provedores e geração na montagem estão prontos e testados (588 testes). O relatório final com números está em `projeto/08-relatorios/relatorio-final.md`; faltam a demo hospedada e o vídeo (dependem de licença, hospedagem e gravação). Itens que dependem de pessoa e ainda estão abertos (licença das provas, curadoria de vídeos, pré-requisitos, revisão de textos gerados) estão em `projeto/00-gestao/pendencias.md`. Só a área de Matemática foi construída. A redação tem as três camadas (com os critérios e as orientações da Cartilha do Inep; os manuais dos corretores têm aviso de sigilo e não são usados), mas a correção por IA nunca foi executada com modelo real.
 
 **Privacidade e segurança:** o app é local e offline; a API só aceita a própria máquina e recusa envios vindos de outros sites, e a página roda sem script em linha (D28). Não há telemetria e nenhum dado sai do seu computador. Provedores de geração só ligam se você mandar (`TUTOR_ENABLE_PROVIDERS=1`), a chave fica só em variável de ambiente e texto do aluno nunca vai a uma API sem o seu consentimento. Há testes que comprovam que a sessão, o provão e a interface funcionam sem acesso à rede.
 
@@ -19,7 +19,8 @@ Tutor individual de **Matemática** para o Enem. Acompanha o aluno por habilidad
 | Explicações geradas | Geradas na montagem, verificadas contra o gabarito oficial, rotuladas e "não revisadas" até você revisar (D19) |
 | Redação | Contagem de linhas e cópia, autoavaliação pelos critérios oficiais da Cartilha, IA opcional com duas leituras e nota só para provedor validado (D23) |
 | Vídeos nas questões | Catálogo curado por pessoa, só link e minutagem; hoje vazio (D17) |
-| Site de aulas (PHP) | `site/`: 42 videoaulas do YouTube organizadas por área > assunto, com as habilidades da Matriz, progresso e painel que lê o plano e os provões deste app. Vídeos assistidos e aprovados pelo autor, não por um professor (D29). Ver [site/README.md](site/README.md). Tem **calendário** com .ics e link do Google Agenda (D31) |
+| IA: orquestrador e especialistas | `src/tutor/ai/` (D37): roteador de área e assunto (TF-IDF em CPU), um especialista por assunto com RAG (FTS5 + TF-IDF + RRF), respostas salvas por área, recusa sem base e provedor DeepSeek por padrão. Alimenta o **chat de dúvidas** do site e o **feedback de questão errada** do app. Opcional e desligado sem a chave; medido em `eval/results/ia-orquestrador.md`. **Segurança (D39):** guardrails contra injeção de prompt, escopo só de estudo e conferência da saída, regras em `config/ai_regras.yaml`, medidas em `eval/results/ia-seguranca.md` |
+| Site de aulas (PHP) | `site/`: 72 videoaulas do YouTube em 36 assuntos, por área > assunto, com texto de apoio, as habilidades da Matriz, progresso, painel que lê o plano e os provões deste app, contas (Google ou e-mail e senha) e modo claro/escuro. 42 vídeos foram assistidos pelo autor e 30 ainda não, e nenhum por um professor (D29, D32, D35, D36). Ver [site/README.md](site/README.md). Tem **calendário** com .ics e link do Google Agenda (D31) |
 | Modo demonstração | `DEMO_MODE=1`: perfil de exemplo em memória, nada é gravado (D16) |
 
 ## Para quem está avaliando (10 minutos)
@@ -28,11 +29,11 @@ Tutor individual de **Matemática** para o Enem. Acompanha o aluno por habilidad
 |---|---|
 | O resultado, com números e limites ditos com franqueza | [relatório final](projeto/08-relatorios/relatorio-final.md) (resumo na seção 1) |
 | Como cada critério foi verificado, e o que **não** foi | [verificação](projeto/07-qualidade/verificacao.md) |
-| As decisões e o porquê (29, incluindo as que contrariam o plano original) | [DECISOES.md](DECISOES.md) |
+| As decisões e o porquê (38, incluindo as que contrariam o plano original) | [DECISOES.md](DECISOES.md) |
 | De onde vem cada dado e o que sei sobre a licença | [FONTES.md](FONTES.md) e a [pesquisa de licença](projeto/08-relatorios/pesquisa-licenca.md) |
 | O motor contra uma regra simples, com ablation | [comparação do motor](eval/results/comparacao-motor.md) e [avaliação do sistema](eval/results/avaliacao-sistema.md) |
 | O app funcionando | as telas abaixo, ou `python scripts/serve.py --demo` |
-| Os testes | `pytest` (474, incluindo sessão, provão, API com a rede bloqueada e o site de aulas) |
+| Os testes | `pytest` (622, incluindo sessão, provão, API com a rede bloqueada e o site de aulas) |
 
 ## Arquitetura
 
@@ -66,7 +67,7 @@ for ano in 2020 2021 2022 2023 2024 2025; do python scripts/fetch_inep.py --year
 python scripts/serve.py                # http://127.0.0.1:8000
 python scripts/serve.py --demo         # demonstração (ou DEMO_MODE=1)
 python scripts/plan.py --so-mostrar    # agenda de 7 dias no terminal
-pytest                                 # 335 testes
+pytest                                 # 622 testes
 ```
 
 **Docker** (não executei o build nesta máquina: o serviço do Docker estava desligado; veja `projeto/00-gestao/pendencias.md`, P16):
@@ -84,6 +85,18 @@ python scripts/build_demo_db.py                  # data/db/demo.db: sem texto ne
 DEMO_MODE=1 DEMO_NO_IMAGES=1 TUTOR_DB=data/db/demo.db python scripts/serve.py
 ```
 Cada questão aparece como "Enem ANO, questão N" com o link da prova no site do Inep. Existe porque a licença das provas ainda não foi confirmada (`projeto/08-relatorios/pesquisa-licenca.md`).
+
+### Chat de dúvidas e feedback com IA (opcional, D37)
+```bash
+# a chave do DeepSeek fica SÓ no ambiente (nunca em arquivo)
+set DEEPSEEK_API_KEY=...                       # Windows; em Linux/macOS: export
+python scripts/build_ai_index.py               # índice por área (data/ai/), sem chamar API
+site\iniciar-ia.cmd                            # sobe o serviço de IA e cria o segredo compartilhado com o site
+set TUTOR_ENABLE_AI=1 && python scripts/serve.py   # o app local ganha "Explicar meu erro com IA"
+python -m eval.eval_ai                         # mede roteador, recuperação, recusa, cache e custo (sem API)
+python -m eval.eval_ai_security                # mede os guardrails e o escopo (sem API; com --real usa o modelo, custa uns US$ 0,05)
+```
+Sem a chave, o chat responde só com trechos das fontes. O aluno precisa aceitar antes de a pergunta sair do computador. Só responde dúvidas de estudo dos assuntos do site, barra tentativas de injeção de prompt e confere a resposta antes de mostrá-la (D39). Detalhes e custos: [DECISOES.md](DECISOES.md) D37 e D39 e [site/README.md](site/README.md).
 
 ### Redação com IA (opcional)
 
@@ -112,12 +125,14 @@ Isto envia o texto de questões do Inep ao provedor (nenhum dado do aluno); com 
 - `src/tutor/generation.py`, `providers/`: geração na montagem e interface de provedores
 - `src/tutor/essay.py`, `ingest/redacao.py`: redação (linhas, cópia, autoavaliação, IA) e critérios oficiais
 - `src/tutor/ingest/`, `knowledge/`: validador de fonte, importadores (Matriz, provas), pré-requisitos e vídeos
+- `deploy/`: hospedagem em contêineres Linux com o endereço `https://tutor-enem.<rede>.ts.net` (Tailscale, site, IA); passo a passo em [deploy/README.md](deploy/README.md) (D38)
+- `src/tutor/ai/`: orquestrador, roteador, RAG por área, respostas salvas e serviço de IA (D37); `scripts/serve_ai.py`, `scripts/build_ai_index.py`, `eval/eval_ai.py`
 - `src/tutor/web/`: API FastAPI e página única sem CDN; `src/tutor/demo.py`: perfil de exemplo
 - `site/`: site de aulas em PHP (área > assunto > vídeo, progresso, admin); `config/site_conteudo.yaml` é a fonte do conteúdo e `src/tutor/site_seed.py` + `scripts/export_site_seed.py` o validam e geram `site/database/semente.json`
 - `config/`: `limiares.yaml` (todos os limiares), `redacao_criterios.yaml` (texto oficial do Inep), `provedores.yaml`, `prerequisitos_mt.yaml` e `videos_mt.yaml` (a preencher por você)
 - `eval/`: simulador de alunos e comparação com a regra por nível (`python -m eval.run_comparison`) e avaliação do sistema no banco real (`python -m eval.eval_system`) e `python -m eval.multiskill` (habilidade compartilhada)
 - `scripts/`: baixar e importar dados, servir, planejar, gerar explicações
-- `FONTES.md` (fontes, licenças e pendências), `DECISOES.md` (D1 a D29), `projeto/` (plano, diário, avaliação)
+- `FONTES.md` (fontes, licenças e pendências), `DECISOES.md` (D1 a D39), `projeto/` (plano, diário, avaliação)
 
 ## Limitações honestas
 

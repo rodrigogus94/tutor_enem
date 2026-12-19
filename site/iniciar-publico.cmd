@@ -89,6 +89,13 @@ set "TUTOR_FORCAR_HTTPS=1"
 set "TUTOR_SITE_URL=%BASEURL%"
 set "TUTOR_GOOGLE_REDIRECT_URI=%BASEURL%/google-callback.php"
 
+rem Chat de duvidas com IA: liga quando o servico de IA ja foi iniciado uma vez (iniciar-ia.cmd cria o segredo compartilhado)
+if exist "app\ia-token.local" (
+  set /p TUTOR_IA_TOKEN=<"app\ia-token.local"
+  set "TUTOR_IA_URL=http://127.0.0.1:8788"
+  echo Chat de duvidas com IA ligado. Deixe o iniciar-ia.cmd aberto em outra janela.
+)
+
 if not exist "app\config.local.php" if "%TUTOR_GOOGLE_CLIENT_ID%"=="" (
   echo AVISO: sem app\config.local.php o botao "Entrar com Google" nao aparece. Copie app\config.local.php.exemplo e preencha.
 )

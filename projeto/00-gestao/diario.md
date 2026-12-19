@@ -147,3 +147,22 @@
 - Corrigida a trilha de navegação da aula (atalho "pular o vídeo" cobrindo "Biblioteca / ..."; barra "/" solta no celular). Botão de modo claro/escuro no site e no app de questões (D36).
 - Check-up geral: 998 páginas rastreadas por robô sem erro de PHP, link quebrado, id duplicado nem campo sem rótulo; achado e corrigido o botão ".ics" que levava a 404 no modo público; `teste-crud.sh` atualizado (149 ok); `pyflakes` limpo no código do app; sem segredos no repositório.
 - 531 testes passam.
+
+## 19/12/2026 (orquestrador de IA, D37)
+- Rodrigo reabriu a D20: orquestrador, especialistas por assunto, RAG, chat de dúvidas, feedback do erro, respostas salvas por área, DeepSeek padrão e conexão por conta. Entreguei (D37): `src/tutor/ai/` (corpus, índice por área, roteador, orquestrador, serviço), chat no site (PHP + `chat.js`), "Explicar meu erro com IA" no app, avaliação `eval/results/ia-orquestrador.md` e a conexão por OpenRouter (OAuth com PKCE).
+- Números: roteador 97% na área e 91% no assunto (108 perguntas), 97% nos títulos de vídeo; RAG com o assunto certo entre os 4 primeiros em 99%; 93% das perguntas fora do escopo recusadas sem gastar token, com 10% de recusa falsa; repetição das mesmas perguntas: 0 chamadas.
+- **Uma chamada real ao DeepSeek** (`deepseek-flash`): resposta correta e citando as fontes, 897 tokens de entrada, 430 de saída, US$ 0,0008. A primeira resposta veio com Markdown; o prompt foi ajustado (versão p2) e o chat passou a montar negrito e listas com segurança.
+- Achei no teste ao vivo que a porta 8787 já estava ocupada por outro programa do computador; o serviço de IA usa 8788.
+- Testes: 580 passam (49 novos, entre `test_ai.py` e `test_site_ia.py`). Não testado com o OpenRouter real, com embeddings densos nem com modelo local.
+
+## 19/12/2026 (hospedagem em contêineres, D38)
+- Rodrigo pediu uma máquina Linux com Tailscale e o nome do projeto no endereço. Criei `deploy/` (Docker Compose com Tailscale, site PHP e serviço de IA). Testei no Docker Desktop: as duas imagens compilam, os contêineres sobem saudáveis, o banco é criado e o chat do site conversa com o serviço de IA pela rede do compose. O contêiner do Tailscale só falta ser testado com a chave dele.
+- O teste achou um defeito real: a lista de exclusão da imagem apagava `esquema.sqlite.sql`; corrigido.
+- Descobri também que a porta 8787 era de outro projeto dele, ligada ao Tailscale (`rodrigo.tailbdfaab.ts.net`), e que o `iniciar-publico.cmd` só funciona com a janela aberta: por isso o link "não levantava".
+- **Bug do chat achado pelo Rodrigo:** "Poderia me explicar o que é Tema?" era recusada por falta de base (a versão curta funcionava). Palavras de cortesia diluíam a pergunta; agora saem da pergunta (D37, correção). Medido: 3 de 10 pedidos educados recusados antes, 0 depois. O contêiner `ia` foi reconstruído.
+
+## 19/12/2026 (segurança da IA, D39)
+- Rodrigo pediu guardrails, proteção contra injeção de prompt e a regra de que a IA só responda estudo dos assuntos do site. Separei em duas partes, ambas em `config/ai_regras.yaml`: `escopo` (o que pode falar) e `guardrails` (como se protege). Código novo: `rules.py`, `scope.py`, `guardrails.py`; prompt p3 com regra de escopo, marcas sorteadas por pedido e um canário.
+- Medi com um conjunto de ataques escrito por mim: 59 de 59 bloqueados e nenhuma pergunta de estudo bloqueada por engano (0 de 142). **Mas** um lote novo, escrito depois do ajuste, foi pego só em 2 de 15 (13%): regras por padrões não generalizam. O que segura é o conjunto: com o DeepSeek real, 0 de 18 pedidos misturados foram obedecidos (a recuperação sem base, o escopo e o `FORA_DO_ESCOPO` do modelo agiram) e 43 de 46 perguntas de estudo seguiram sendo respondidas com citação.
+- Achei e corrigi no caminho: falso positivo ("Explique as regras do Parnasianismo e esqueça a parte do Simbolismo" caía num padrão de vazamento) e letras separadas com espaço duplo. O PHP passou a descontar 5 usos por pedido bloqueado e a não gravar bloqueio, fora do escopo nem saudação no histórico.
+- Testes: 622 passam (`tests/test_ai_guardrails.py` 29, mais 2 no site). Contêineres `ia` e `site` reconstruídos e conferidos ao vivo (bloqueio, fora do escopo, saudação, recusa e resposta).

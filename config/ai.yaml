@@ -1,0 +1,45 @@
+# IA do Tutor Enem: orquestrador, especialistas por assunto, RAG e respostas salvas (D37).
+# Nomes de modelo e preços ficam AQUI, nunca no código. A chave nunca fica aqui: vem de variável de ambiente
+# (DEEPSEEK_API_KEY etc., ver config/provedores.yaml).
+
+provedor_padrao: deepseek            # o provedor que responde quando o aluno não conecta uma conta própria
+provedor_conta_propria: openrouter   # usado quando o aluno conecta a própria conta (D37, OAuth do OpenRouter)
+
+# Preços em US$ por 1 milhão de tokens, só para ESTIMAR o custo (o provedor cobra o valor dele).
+# DeepSeek: página oficial api-docs.deepseek.com/quick_start/pricing lida em 19/12/2026; usei o preço de PICO
+# (o dobro do fora de pico) como estimativa conservadora. Claude: tabela de 03/11/2026. Confira antes de divulgar.
+precos:
+  deepseek-flash:    {entrada: 0.30, saida: 1.20}
+  deepseek-v4-pro:   {entrada: 1.32, saida: 3.96}
+  claude-haiku-5-5:  {entrada: 0.10, saida: 0.50}
+  claude-sonnet-5-5: {entrada: 2.00, saida: 10.00}
+  claude-opus-5-5:   {entrada: 4.00, saida: 20.00}
+
+recuperacao:
+  trechos: 4                 # quantos trechos vão ao modelo
+  cobertura_minima: 0.40     # fração das palavras da pergunta que os trechos precisam cobrir (senão: recusa, sem chamar o modelo)
+  cosseno_minimo: 0.08       # similaridade mínima do melhor trecho
+
+roteador:
+  confianca_minima: 0.12     # abaixo disto o orquestrador pergunta o assunto ao aluno
+  margem_minima: 0.015
+
+escopo:
+  pontuacao_minima_roteador: 0.06   # se a pergunta nem parece com nenhum assunto do site e não há base, a recusa diz "fora do escopo" (a regra do escopo está em ai_regras.yaml)
+
+cache:
+  limiar_semantico: 0.90     # pergunta "muito parecida" (e com os mesmos números) reaproveita a resposta salva
+
+geracao:
+  pergunta_max_chars: 600
+  max_tokens_duvida: 700
+  max_tokens_erro: 800
+
+orcamento:
+  diario_usd: 2.00           # passou disto no dia, o orquestrador só devolve trechos das fontes (sem chamar a API)
+
+# Embeddings densos (opcional, só quando houver modelo local): BGE-M3 ou multilingual-e5 via Ollama.
+# Vazio = a recuperação usa só palavras (FTS5) e TF-IDF.
+embeddings:
+  modelo: ""
+  url: "http://localhost:11434/api/embed"

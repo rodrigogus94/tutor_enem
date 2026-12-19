@@ -84,10 +84,11 @@ def test_key_never_appears_in_repr_or_errors():
     assert "segredo-123" not in repr(prov) and "segredo-123" not in str(vars(prov.cfg))
 
 
-def test_repo_config_has_no_keys_no_hardcoded_models_and_loads():
+def test_repo_config_has_no_keys_only_the_chosen_models_and_loads():
     cfgs = load_provider_configs(CONFIGS)
-    assert set(cfgs) == {"deepseek", "openai", "anthropic", "ollama"}
-    assert all(c.modelo == "" for c in cfgs.values())              # o usuário escolhe o modelo
+    assert set(cfgs) == {"deepseek", "openai", "anthropic", "ollama", "openrouter"}
+    chosen = {n: c.modelo for n, c in cfgs.items() if c.modelo}
+    assert chosen == {"deepseek": "deepseek-flash", "anthropic": "claude-haiku-5-5"}     # decisão D37; os outros seguem vazios
     text = CONFIGS.read_text(encoding="utf-8").lower()
     assert "sk-" not in text and "api_key:" not in text
 
@@ -103,4 +104,4 @@ def test_sync_writes_no_key_columns():
     conn = db.connect(":memory:"); db.init_db(conn)
     sync_providers(conn, load_provider_configs(CONFIGS), active="ollama")
     rows = conn.execute("SELECT * FROM providers").fetchall()
-    assert len(rows) == 4 and [r["nome"] for r in rows if r["ativo"]] == ["ollama"]
+    assert len(rows) == 5 and [r["nome"] for r in rows if r["ativo"]] == ["ollama"]

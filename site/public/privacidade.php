@@ -23,6 +23,7 @@ abrir_simples('Política de privacidade', true);
     Não confirmamos o e-mail e <strong>não enviamos e-mails</strong> para essas contas.</li>
     <li><strong>O seu progresso:</strong> quais aulas você marcou como em andamento ou concluídas, e quando.</li>
     <li><strong>Lembretes (opcional):</strong> se você ligar, guardamos só a sua escolha e a data do último lembrete enviado.</li>
+    <li><strong>Chat de dúvidas com IA (quando ligado):</strong> a sua pergunta, o texto de apoio do assunto e as últimas trocas do chat são enviados ao provedor de IA (por padrão, o DeepSeek, uma empresa da China) <strong>só depois do seu aceite</strong>, para gerar a resposta. Não escreva dados pessoais. As perguntas e as respostas ficam guardadas no seu histórico neste site (por assunto) e uma resposta pode ser reaproveitada para outras pessoas que façam a mesma pergunta; nesse caso, só a pergunta e a resposta ficam guardadas, sem o seu nome. Você pode apagar o seu histórico e retirar o aceite em Minha conta. Se você conectar a sua própria conta do OpenRouter, a pergunta passa por ele e a chave fica guardada cifrada, até você desconectar.</li>
     <li><strong>Tema claro/escuro:</strong> se você usar o botão de tema, a sua escolha fica guardada só no seu navegador (armazenamento local), para ser lembrada na próxima visita. Ela não é enviada ao site.</li>
     <li><strong>Cookie de sessão:</strong> um cookie técnico, necessário para manter você conectado. Não usamos cookies de publicidade nem de rastreamento.</li>
   </ul>

@@ -31,6 +31,7 @@ function excluir_conta_aluno(int $id): bool
     $pdo->beginTransaction();
     try {
         $pdo->prepare('DELETE FROM progresso WHERE usuario_id = :id')->execute([':id' => $id]);
+        $pdo->prepare('DELETE FROM chat_mensagens WHERE usuario_id = :id')->execute([':id' => $id]);
         $del = $pdo->prepare("DELETE FROM usuarios WHERE id = :id AND papel = 'aluno'");
         $del->execute([':id' => $id]);
         $ok = $del->rowCount() > 0;

@@ -1,0 +1,18 @@
+# Lista de permissão: a imagem do site só leva o código. Nada de banco, e-mail de teste ou credencial.
+*
+!site/app
+!site/public
+!site/database/*.php
+!site/database/*.sql
+!site/database/semente.json
+!site/roteador.php
+!deploy/entrypoint-site.sh
+# exclusões (valem por último)
+site/app/config.local.php
+site/app/*.local
+site/app/*.exemplo
+site/database/*.sqlite
+site/database/*.sqlite-*
+site/database/*.bak*
+site/database/outbox
+**/__pycache__

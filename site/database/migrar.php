@@ -52,6 +52,23 @@ if (!in_array('dica_google_em', $u, true)) {
     $pdo->exec('ALTER TABLE usuarios ADD COLUMN dica_google_em INTEGER NULL');
     $feito[] = 'usuarios.dica_google_em';
 }
+foreach (['ia_consentimento_em INTEGER NULL', 'ia_chave TEXT NULL', 'ia_conectada_em INTEGER NULL'] as $definicao) {
+    $nomeColuna = explode(' ', $definicao)[0];
+    if (!in_array($nomeColuna, $u, true)) {
+        $pdo->exec('ALTER TABLE usuarios ADD COLUMN ' . $definicao);
+        $feito[] = 'usuarios.' . $nomeColuna;
+    }
+}
+if ($pdo->query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'chat_mensagens'")->fetchColumn() === false) {
+    $pdo->exec('CREATE TABLE chat_mensagens (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        usuario_id INTEGER NOT NULL DEFAULT 0,
+        assunto_id INTEGER NOT NULL REFERENCES assuntos (id) ON DELETE CASCADE,
+        area TEXT NOT NULL, pergunta TEXT NOT NULL, resposta TEXT NOT NULL, fontes TEXT NULL, origem TEXT NOT NULL,
+        rotulo TEXT NULL, modelo TEXT NULL, resposta_id INTEGER NULL, util INTEGER NULL, criado_em INTEGER NOT NULL)');
+    $pdo->exec('CREATE INDEX idx_chat_usuario_assunto ON chat_mensagens (usuario_id, assunto_id, id)');
+    $feito[] = 'chat_mensagens';
+}
 if (!in_array('texto', $colunas('assuntos'), true)) {
     $pdo->exec('ALTER TABLE assuntos ADD COLUMN texto TEXT NULL');
     $feito[] = 'assuntos.texto';

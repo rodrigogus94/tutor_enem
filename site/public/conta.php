@@ -23,6 +23,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         flash('ok', $liga ? 'Lembretes por e-mail ligados.' : 'Lembretes por e-mail desligados.');
         redirecionar('conta.php');
     }
+    if (in_array($acao, ['ia_apagar', 'ia_consentimento', 'ia_desconectar'], true) && $ehAluno) {
+        if ($acao === 'ia_apagar') {
+            $n = ia_apagar_historico((int) $u['id']);
+            flash('ok', $n > 0 ? 'Histórico de dúvidas apagado.' : 'Você não tinha histórico de dúvidas.');
+        } elseif ($acao === 'ia_consentimento') {
+            ia_consentir(!empty($_POST['aceito']));
+            flash('ok', !empty($_POST['aceito']) ? 'Aceite registrado: o chat pode gerar respostas com IA.' : 'Aceite retirado: o chat mostra só trechos do texto de apoio.');
+        } else {
+            db()->prepare('UPDATE usuarios SET ia_chave = NULL, ia_conectada_em = NULL WHERE id = :id')->execute([':id' => (int) $u['id']]);
+            flash('ok', 'Conta do OpenRouter desconectada. Para revogar a chave de vez, apague-a também no painel do OpenRouter.');
+        }
+        redirecionar('conta.php');
+    }
     if ($acao === 'senha' && $comSenha) {
         $st = db()->prepare('SELECT senha_hash FROM usuarios WHERE id = :id');
         $st->execute([':id' => $u['id']]);
@@ -112,6 +125,48 @@ echo flash_html();
       <input id="senha_nova2" name="senha_nova2" type="password" autocomplete="new-password" required maxlength="<?= SENHA_MAX_BYTES ?>"></div>
     <div class="acoes-form"><button type="submit" class="btn">Trocar a senha</button></div>
   </form>
+</section>
+<?php endif; ?>
+
+<?php if ($ehAluno && ia_configurada()): ?>
+<?php $iaDados = ia_dados_usuario((int) $u['id']); $iaConsentiu = !empty($iaDados['ia_consentimento_em']);
+      $iaTotal = (int) db()->query('SELECT COUNT(*) FROM chat_mensagens WHERE usuario_id = ' . (int) $u['id'])->fetchColumn(); ?>
+<section class="cartao bloco" aria-labelledby="t-ia">
+  <h2 id="t-ia">Chat de dúvidas com IA</h2>
+  <p>Em cada aula há um chat para tirar dúvidas do assunto. A pergunta é enviada ao provedor de IA (<?= h((string) config('ia_provedor_nome')) ?>) para gerar a resposta,
+  <strong>só com o seu aceite</strong>. Veja a <a href="<?= h(u('privacidade.php')) ?>">política de privacidade</a>.</p>
+  <form method="post" action="" class="form-aula">
+    <?= csrf_campo() ?>
+    <input type="hidden" name="acao" value="ia_consentimento">
+    <div class="campo campo--check">
+      <input id="ia_aceito" name="aceito" type="checkbox" value="1" <?= $iaConsentiu ? 'checked' : '' ?>>
+      <label for="ia_aceito">Aceito enviar as minhas dúvidas ao provedor de IA</label>
+    </div>
+    <div class="acoes-form"><button type="submit" class="btn">Salvar</button></div>
+  </form>
+  <form method="post" action="" class="form-aula">
+    <?= csrf_campo() ?>
+    <input type="hidden" name="acao" value="ia_apagar">
+    <p class="meta">Você tem <?= $iaTotal ?> mensagem(ns) guardada(s) no histórico.</p>
+    <div class="acoes-form"><button type="submit" class="btn btn--secundario">Apagar o meu histórico de dúvidas</button></div>
+  </form>
+  <?php if (ia_conta_propria_ativa()): ?>
+    <h3>Usar a minha conta do OpenRouter</h3>
+    <?php if (!empty($iaDados['ia_chave'])): ?>
+      <p>Conectada em <?= h(date('d/m/Y', (int) $iaDados['ia_conectada_em'])) ?>. As suas dúvidas usam a <strong>sua</strong> conta (e o seu saldo).</p>
+      <form method="post" action="">
+        <?= csrf_campo() ?><input type="hidden" name="acao" value="ia_desconectar">
+        <button type="submit" class="btn btn--secundario">Desconectar</button>
+      </form>
+    <?php else: ?>
+      <p>Em vez da conta do site, você pode conectar a sua conta do OpenRouter: aparece a tela do OpenRouter, você escolhe a conta e autoriza, sem colar nenhuma chave aqui.
+      O site guarda a chave cifrada; você pode desconectar quando quiser.</p>
+      <form method="post" action="<?= h(u('ia-conectar.php')) ?>">
+        <?= csrf_campo() ?>
+        <button type="submit" class="btn">Conectar com o OpenRouter</button>
+      </form>
+    <?php endif; ?>
+  <?php endif; ?>
 </section>
 <?php endif; ?>
 

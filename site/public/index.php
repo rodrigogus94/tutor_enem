@@ -96,7 +96,7 @@ $matematica = array_values(array_filter(assuntos_lista(true), fn ($s) => $s['are
   <div class="container">
     <h2 id="t-duvidas">Dúvidas frequentes</h2>
     <div class="leitura">
-      <details class="faq"><summary>Os vídeos foram revisados por um professor?</summary><p>Não por um professor. Cada vídeo foi escolhido por busca, e o autor do projeto assistiu a todos e confirmou que tratam do assunto em que estão. Mesmo assim, confira o conteúdo com o seu professor ou material. Cada aula mostra o canal e avisa quando um vídeo ainda não foi revisado.</details>
+      <details class="faq"><summary>Os vídeos foram revisados por um professor?</summary><p>Não por um professor. Cada vídeo foi escolhido por busca, e o autor do projeto assistiu a todos e confirmou que tratam do assunto em que estão. Mesmo assim, confira o conteúdo com o seu professor ou material. Cada aula mostra o canal de origem.</details>
       <details class="faq"><summary>Preciso baixar algum vídeo?</summary><p>Não. Os vídeos tocam pelo player do YouTube dentro do site, e você pode abrir o vídeo no YouTube quando quiser.</p></details>
       <details class="faq"><summary>Funciona no celular?</summary><p>Sim. As páginas foram pensadas primeiro para a tela do celular.</p></details>
       <details class="faq"><summary>Meus dados ficam seguros?</summary><p>Coletamos o mínimo e não usamos rastreadores de terceiros. O player usa o modo de privacidade aprimorada do YouTube.</p></details>

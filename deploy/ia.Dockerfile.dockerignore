@@ -1,0 +1,8 @@
+# Lista de permissão: o serviço de IA só leva o código, a configuração e o conteúdo.
+*
+!requirements-web.lock
+!src
+!config
+!scripts/serve_ai.py
+**/__pycache__
+data

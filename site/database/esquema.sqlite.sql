@@ -14,8 +14,29 @@ CREATE TABLE IF NOT EXISTS usuarios (
     lembretes   INTEGER NOT NULL DEFAULT 0,
     ultimo_lembrete TEXT NULL,
     email_verificado INTEGER NOT NULL DEFAULT 0,
-    dica_google_em INTEGER NULL
+    dica_google_em INTEGER NULL,
+    ia_consentimento_em INTEGER NULL,   -- quando a pessoa aceitou enviar as dúvidas ao provedor de IA
+    ia_chave TEXT NULL,                 -- chave da conta própria (OpenRouter), CIFRADA, nunca em texto aberto
+    ia_conectada_em INTEGER NULL
 );
+
+-- Histórico do chat de dúvidas por assunto. usuario_id 0 = aluno local (uso em um só computador).
+CREATE TABLE IF NOT EXISTS chat_mensagens (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id  INTEGER NOT NULL DEFAULT 0,
+    assunto_id  INTEGER NOT NULL REFERENCES assuntos (id) ON DELETE CASCADE,
+    area        TEXT    NOT NULL,
+    pergunta    TEXT    NOT NULL,
+    resposta    TEXT    NOT NULL,
+    fontes      TEXT    NULL,
+    origem      TEXT    NOT NULL,
+    rotulo      TEXT    NULL,
+    modelo      TEXT    NULL,
+    resposta_id INTEGER NULL,
+    util        INTEGER NULL,
+    criado_em   INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_chat_usuario_assunto ON chat_mensagens (usuario_id, assunto_id, id);
 
 CREATE TABLE IF NOT EXISTS areas (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,

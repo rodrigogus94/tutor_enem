@@ -12,6 +12,7 @@ require_once __DIR__ . '/integracao.php';
 require_once __DIR__ . '/google.php';
 require_once __DIR__ . '/contas.php';
 require_once __DIR__ . '/cadastro.php';
+require_once __DIR__ . '/ia.php';
 
 // Erros nunca aparecem para o visitante; ficam no registro do servidor.
 ini_set('display_errors', '0');

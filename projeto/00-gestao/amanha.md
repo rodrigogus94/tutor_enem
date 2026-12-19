@@ -13,6 +13,8 @@ Prazo final: **segunda, 21/12/2026**. A lista abaixo vem de [pendencias.md](pend
 - [x] ~~Bloco 1 conferido pelo Rodrigo em 18/12 (tudo ok); melhorias visuais feitas no mesmo dia (ver diário). Se quiser repetir a conferência visual depois das melhorias, abra o app de novo.~~
 - [x] ~~P26, site de aulas: 42 vídeos revisados e aprovados pelo Rodrigo (18/12). Falta só, se quiser, anotar a duração de cada um.~~
 - [ ] **P31, vídeos novos do site** (30 vídeos de 15 assuntos, ver `site/testes/revisao-videos.md`): assistir, aprovar ou pedir troca, e dar uma lida nos textos de apoio.
+- [ ] **P33, IA do site:** defina `DEEPSEEK_API_KEY` no seu ambiente (nunca no chat), rode `python scripts/build_ai_index.py`, deixe `site\iniciar-ia.cmd` aberto e teste o chat numa aula. Depois faça 15 perguntas e anote as respostas ruins (P32).
+- [ ] **P35, hospedagem `tutor-enem`**: siga [deploy/README.md](../../deploy/README.md) (chave do Tailscale em `deploy/.env`, nunca no chat; `docker compose -f deploy/docker-compose.yml up -d --build`). Depois abra `https://tutor-enem.<sua-rede>.ts.net` e me diga o que apareceu.
 - [ ] **P16, Docker** (15 min): abra o Docker Desktop e rode `docker compose up --build`; abra http://127.0.0.1:8000 e depois `docker compose down`. Se der erro, copie a mensagem para mim.
 
 ## Bloco 2: decisões (cerca de 30 min). Eu não consigo decidir por você

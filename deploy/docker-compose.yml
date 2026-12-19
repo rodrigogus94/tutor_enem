@@ -1,0 +1,65 @@
+# Tutor Enem em um servidor Linux, com o endereço fixo https://tutor-enem.<sua-rede>.ts.net (Tailscale).
+#   cp deploy/.env.example deploy/.env      # preencha (a chave do Tailscale e as demais NUNCA vão para o Git)
+#   docker compose -f deploy/docker-compose.yml up -d --build
+# Três contêineres: ts (Tailscale: dá o nome e o HTTPS), site (PHP) e ia (orquestrador de IA).
+name: tutor-enem
+
+services:
+  ts:
+    image: tailscale/tailscale:stable
+    hostname: tutor-enem                 # é ESTE nome que aparece no endereço
+    environment:
+      TS_HOSTNAME: tutor-enem
+      TS_AUTHKEY: "${TS_AUTHKEY:-}"      # só é usada na primeira vez; depois o estado fica no volume
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "true"               # não exige /dev/net/tun nem privilégios
+      TS_SERVE_CONFIG: "/config/serve-${TUTOR_ACESSO:-publico}.json"   # publico (Funnel) ou privado (só a sua rede)
+    volumes:
+      - ts-state:/var/lib/tailscale
+      - ./tailscale:/config:ro
+    depends_on:
+      site:
+        condition: service_started
+    restart: unless-stopped
+
+  site:
+    build:
+      context: ..
+      dockerfile: deploy/site.Dockerfile
+    environment:
+      TUTOR_ALUNO_UNICO: "0"             # hospedagem pública: cada pessoa com a sua conta
+      TUTOR_FORCAR_HTTPS: "${TUTOR_FORCAR_HTTPS:-1}"   # 1 atrás do Tailscale (HTTPS); 0 só para testar em http://127.0.0.1
+      TUTOR_ADMIN_EMAIL: "${TUTOR_ADMIN_EMAIL:-admin@tutor.local}"
+      TUTOR_CONTATO_EMAIL: "${TUTOR_CONTATO_EMAIL:-}"
+      TUTOR_CADASTRO_SENHA: "${TUTOR_CADASTRO_SENHA:-1}"
+      TUTOR_GOOGLE_CLIENT_ID: "${TUTOR_GOOGLE_CLIENT_ID:-}"
+      TUTOR_GOOGLE_CLIENT_SECRET: "${TUTOR_GOOGLE_CLIENT_SECRET:-}"
+      TUTOR_GOOGLE_REDIRECT_URI: "${TUTOR_GOOGLE_REDIRECT_URI:-}"
+      TUTOR_IA_URL: "http://ia:8788"
+      TUTOR_IA_TOKEN: "${TUTOR_AI_TOKEN:?defina TUTOR_AI_TOKEN em deploy/.env}"
+      TUTOR_IA_PROVEDOR_NOME: "${TUTOR_IA_PROVEDOR_NOME:-DeepSeek}"
+      TUTOR_IA_CONTA_PROPRIA: "${TUTOR_IA_CONTA_PROPRIA:-0}"
+      TUTOR_IA_COFRE: "${TUTOR_IA_COFRE:-}"
+    volumes:
+      - site-data:/var/www/data
+    ports:
+      - "127.0.0.1:${TUTOR_PORTA_LOCAL:-8081}:8080"   # só para conferir neste computador; o acesso de fora é pelo Tailscale
+    restart: unless-stopped
+
+  ia:
+    build:
+      context: ..
+      dockerfile: deploy/ia.Dockerfile
+    environment:
+      TUTOR_AI_TOKEN: "${TUTOR_AI_TOKEN:?defina TUTOR_AI_TOKEN em deploy/.env}"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"       # vazio = o chat responde só com trechos das fontes
+      OPENROUTER_API_KEY: ""
+    volumes:
+      - ia-data:/app/data
+    # sem "ports": o serviço de IA só existe dentro da rede do compose
+    restart: unless-stopped
+
+volumes:
+  ts-state:
+  site-data:
+  ia-data:

@@ -153,10 +153,10 @@ def test_paginas_respondem(servidor, caminho):
     assert "fictíci" not in html.lower(), "sem dados fictícios"
 
 
-def test_aula_mostra_video_no_assunto_e_o_estado_da_revisao(servidor):
+def test_aula_mostra_video_no_assunto_e_esconde_o_estado_da_revisao_do_aluno(servidor):
     _, html = _get(servidor + "/aula.php?id=1")
     assert "youtube-nocookie.com/embed/" in html
-    assert "chip--ok\">Revisada" in html and "ainda não revisado" not in html
+    assert "Revisada" not in html and "ainda não revisado" not in html          # o estado da revisão só aparece para o administrador
     assert "Habilidades da Matriz" in html
 
 

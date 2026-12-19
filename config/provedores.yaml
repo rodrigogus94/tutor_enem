@@ -8,11 +8,11 @@
 #  - Formatos conferidos na documentação oficial em 17/12/2026 (ver FONTES.md).
 
 provedores:
-  deepseek:
+  deepseek:                  # provedor padrão da IA do site (D37); preços em config/ai.yaml
     tipo: api
     formato: openai
     url: "https://api.deepseek.com/chat/completions"
-    modelo: ""
+    modelo: "deepseek-flash"   # nome atual na página de preços do DeepSeek em 19/12/2026; confira se mudar
     chave_env: DEEPSEEK_API_KEY
   openai:
     tipo: api
@@ -25,10 +25,16 @@ provedores:
     formato: anthropic
     url: "https://api.anthropic.com/v1/messages"        # host e cabeçalhos x-api-key/anthropic-version: não conferidos na página
     anthropic_version: "2023-06-01"
-    modelo: ""
+    modelo: "claude-haiku-5-5"  # o mais barato da família atual; troque por claude-sonnet-5-5 para explicações mais difíceis
     chave_env: ANTHROPIC_API_KEY
   ollama:
     tipo: local
     formato: ollama
     url: "http://localhost:11434/api/chat"
     modelo: ""
+  openrouter:                # "usar a minha conta": o aluno conecta o OpenRouter e paga o que usar (D37)
+    tipo: api
+    formato: openai          # o OpenRouter aceita o formato do OpenAI; URL da documentação do OpenRouter, não testada com chave real
+    url: "https://openrouter.ai/api/v1/chat/completions"
+    modelo: ""               # escolha na lista do OpenRouter (ex.: um modelo da DeepSeek ou da Anthropic); vazio = recurso desligado
+    chave_env: OPENROUTER_API_KEY

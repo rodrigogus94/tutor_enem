@@ -269,3 +269,10 @@ def test_texto_fica_abaixo_do_video_na_largura_toda(site):
     assert "</article>" in antes_do_texto and "</aside>" in antes_do_texto and 'class="video' in antes_do_texto
     assert 'class="texto-apoio"' not in antes_do_texto
     assert 'id="t-assunto"' in html.split('class="aula-texto"')[1]
+
+
+def test_estado_da_revisao_do_video_so_aparece_para_o_administrador(site):
+    aluno = _pedir(_cliente(), site["base"] + "/aula.php?id=1")[2]
+    assert "Revisada" not in aluno and "ainda não revisado" not in aluno
+    admin = _pedir(_admin(site), site["base"] + "/aula.php?id=1")[2]
+    assert "Revisada" in admin or "ainda não revisado" in admin

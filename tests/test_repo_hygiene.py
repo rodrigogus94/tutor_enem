@@ -110,10 +110,13 @@ def test_container_does_not_run_as_root_and_publishes_only_to_localhost():
     assert '"127.0.0.1:8000:8000"' in (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
 
 
-def test_provider_config_in_the_repo_has_no_keys_or_models():
+def test_provider_config_in_the_repo_has_no_keys_and_only_the_chosen_models():
+    """Chave nunca no arquivo. Modelos: só os dois escolhidos em D37 (DeepSeek padrão e Claude Haiku opcional);
+    os demais provedores seguem vazios, e o nome de um modelo novo é uma decisão que precisa ser registrada."""
     text = (ROOT / "config" / "provedores.yaml").read_text(encoding="utf-8")
-    assert re.findall(r"modelo:\s*(\S+)", text) == ['""'] * 4
+    assert re.findall(r"modelo:\s*(\S+)", text) == ['"deepseek-flash"', '""', '"claude-haiku-5-5"', '""', '""']
     assert "chave:" not in text.replace("chave_env:", "")
+    assert not re.search(r"sk-[A-Za-z0-9]{10,}", text)
 
 
 def test_confidential_grader_manuals_are_not_used_by_the_product():

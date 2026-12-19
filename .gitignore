@@ -38,3 +38,7 @@ tools/visual/shots/
 
 # Protótipo de questões como texto: contém texto e figuras de provas do Inep (D26)
 data/proto/
+data/ai/
+
+# Segredos do hospedagem em contêiner
+deploy/.env

@@ -15,6 +15,9 @@ CREATE TABLE IF NOT EXISTS usuarios (
     ultimo_lembrete VARCHAR(10) NULL,
     email_verificado TINYINT(1) NOT NULL DEFAULT 0,
     dica_google_em INT UNSIGNED NULL,
+    ia_consentimento_em INT UNSIGNED NULL,
+    ia_chave TEXT NULL,
+    ia_conectada_em INT UNSIGNED NULL,
     UNIQUE KEY uq_usuarios_email (email),
     UNIQUE KEY uq_usuarios_google (google_sub)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -108,4 +111,23 @@ CREATE TABLE IF NOT EXISTS login_tentativas (
     chave      CHAR(64)     NOT NULL,
     criado_em  INT UNSIGNED NOT NULL,
     KEY idx_login_tentativas (chave, criado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Histórico do chat de dúvidas por assunto. usuario_id 0 = aluno local (uso em um só computador).
+CREATE TABLE IF NOT EXISTS chat_mensagens (
+    id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    usuario_id  INT UNSIGNED NOT NULL DEFAULT 0,
+    assunto_id  INT UNSIGNED NOT NULL,
+    area        VARCHAR(40)  NOT NULL,
+    pergunta    TEXT         NOT NULL,
+    resposta    TEXT         NOT NULL,
+    fontes      TEXT         NULL,
+    origem      VARCHAR(20)  NOT NULL,
+    rotulo      VARCHAR(200) NULL,
+    modelo      VARCHAR(80)  NULL,
+    resposta_id INT UNSIGNED NULL,
+    util        TINYINT      NULL,
+    criado_em   INT UNSIGNED NOT NULL,
+    KEY idx_chat_usuario_assunto (usuario_id, assunto_id, id),
+    CONSTRAINT fk_chat_assunto FOREIGN KEY (assunto_id) REFERENCES assuntos (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

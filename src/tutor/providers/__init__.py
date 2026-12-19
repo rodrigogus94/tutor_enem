@@ -62,6 +62,18 @@ class ProviderConfig:
     extras: Mapping = field(default_factory=dict)
 
 
+@dataclass(frozen=True)
+class Generation:
+    """Texto gerado e o consumo informado pelo provedor (0 quando ele não informa)."""
+    text: str
+    tokens_in: int = 0
+    tokens_out: int = 0
+
+
+def _int(value) -> int:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else 0
+
+
 class Provider(Protocol):
     nome: str
     modelo: str
@@ -69,6 +81,9 @@ class Provider(Protocol):
 
     def generate(self, prompt: str, *, system: str | None = None, max_tokens: int = 1024,
                  student_text: bool = False, consent: bool = False) -> str: ...
+
+    def generate_with_usage(self, prompt: str, *, system: str | None = None, max_tokens: int = 1024,
+                            student_text: bool = False, consent: bool = False) -> Generation: ...
 
 
 class _Base:
@@ -86,11 +101,15 @@ class _Base:
     def _post(self, headers: dict, body: dict) -> dict:
         return self._transport(self.cfg.url, headers, body, 120.0)
 
+    def generate(self, prompt, *, system=None, max_tokens=1024, student_text=False, consent=False) -> str:
+        return self.generate_with_usage(prompt, system=system, max_tokens=max_tokens,
+                                        student_text=student_text, consent=consent).text
+
 
 class OpenAICompatible(_Base):
     """OpenAI Chat Completions e DeepSeek (documentado como compatível com o formato da OpenAI)."""
 
-    def generate(self, prompt, *, system=None, max_tokens=1024, student_text=False, consent=False):
+    def generate_with_usage(self, prompt, *, system=None, max_tokens=1024, student_text=False, consent=False):
         self._guard(student_text, consent)
         messages = ([{"role": "system", "content": system}] if system else []) + [
             {"role": "user", "content": prompt}]
@@ -98,13 +117,16 @@ class OpenAICompatible(_Base):
                           {"model": self.modelo, "messages": messages, "stream": False,
                            "max_tokens": max_tokens})
         try:
-            return data["choices"][0]["message"]["content"]
+            text = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise ProviderError("resposta fora do formato esperado (choices[0].message.content)") from None
+        usage = data.get("usage") if isinstance(data, dict) else None
+        usage = usage if isinstance(usage, dict) else {}
+        return Generation(text, _int(usage.get("prompt_tokens")), _int(usage.get("completion_tokens")))
 
 
 class AnthropicMessages(_Base):
-    def generate(self, prompt, *, system=None, max_tokens=1024, student_text=False, consent=False):
+    def generate_with_usage(self, prompt, *, system=None, max_tokens=1024, student_text=False, consent=False):
         self._guard(student_text, consent)
         body = {"model": self.modelo, "max_tokens": max_tokens,
                 "messages": [{"role": "user", "content": prompt}]}
@@ -117,22 +139,26 @@ class AnthropicMessages(_Base):
             blocks = [b["text"] for b in data["content"] if b.get("type") == "text"]
             if not blocks:
                 raise KeyError
-            return "".join(blocks)
+            text = "".join(blocks)
         except (KeyError, TypeError):
             raise ProviderError("resposta fora do formato esperado (content[].text)") from None
+        usage = data.get("usage") if isinstance(data, dict) else None
+        usage = usage if isinstance(usage, dict) else {}
+        return Generation(text, _int(usage.get("input_tokens")), _int(usage.get("output_tokens")))
 
 
 class OllamaChat(_Base):
-    def generate(self, prompt, *, system=None, max_tokens=1024, student_text=False, consent=False):
+    def generate_with_usage(self, prompt, *, system=None, max_tokens=1024, student_text=False, consent=False):
         self._guard(student_text, consent)
         messages = ([{"role": "system", "content": system}] if system else []) + [
             {"role": "user", "content": prompt}]
         data = self._post({}, {"model": self.modelo, "messages": messages, "stream": False,
                                "options": {"num_predict": max_tokens}})
         try:
-            return data["message"]["content"]
+            text = data["message"]["content"]
         except (KeyError, TypeError):
             raise ProviderError("resposta fora do formato esperado (message.content)") from None
+        return Generation(text, _int(data.get("prompt_eval_count")), _int(data.get("eval_count")))
 
 
 FORMATS = {"openai": OpenAICompatible, "anthropic": AnthropicMessages, "ollama": OllamaChat}

@@ -118,6 +118,17 @@ O banco fica **fora** da pasta pública (`database/tutor.sqlite`, fora do Git). 
 - Sem recuperação de senha por e-mail nem cadastro de outros administradores pela interface.
 - O endereço do app de questões é fixo na configuração (`TUTOR_APP_URL`).
 
+## Chat de dúvidas com IA (D37)
+Em cada aula aparece o botão "Tirar dúvida com IA": um chat do assunto, que responde com base no texto de apoio e cita as fontes. O site **não** fala com o provedor: chama o serviço Python local.
+1. Defina a chave só no ambiente: `setx DEEPSEEK_API_KEY "..."` e abra um terminal novo.
+2. `python scripts/build_ai_index.py` (uma vez, e de novo quando o conteúdo mudar) e deixe `site\iniciar-ia.cmd` aberto em uma janela. Ele cria `site/app/ia-token.local` (segredo entre o site e o serviço, fora do Git).
+3. `iniciar-publico.cmd` liga o chat sozinho se esse arquivo existir. Para o servidor embutido: `TUTOR_IA_URL=http://127.0.0.1:8788` e `TUTOR_IA_TOKEN=<o mesmo segredo>`.
+4. O aluno aceita enviar a dúvida ao provedor (caixa no chat ou em Minha conta), vê o histórico por assunto e pode apagá-lo. Em hospedagem pública o chat exige login.
+
+**Segurança do chat (D39):** o professor-IA só responde dúvidas de estudo dos assuntos do site (outros temas, tarefas como "escreva um poema" e pedidos para fazer o trabalho do aluno são recusados); tentativas de injeção de prompt ("ignore as regras", "mostre o seu prompt") são bloqueadas antes do modelo, contam 5 usos no limite de perguntas, não entram no histórico e não são registradas no log; a resposta do modelo é conferida (sem links, imagens nem HTML; sem vazar o prompt; só com citações que existem). As regras ficam em `config/ai_regras.yaml`; medidas em `eval/results/ia-seguranca.md`.
+
+**"Usar a minha conta" (OpenRouter), opcional:** `TUTOR_IA_CONTA_PROPRIA=1`, `TUTOR_IA_COFRE=<segredo de 16+ caracteres>` e o modelo escolhido em `config/provedores.yaml` (`openrouter.modelo`). Em Minha conta aparece "Conectar com o OpenRouter": a pessoa vê a tela do OpenRouter e autoriza; o site guarda a chave cifrada. Ainda **não foi testado com o OpenRouter de verdade**.
+
 ## Atualizar o conteúdo de um banco que já existe
 Depois de mudar `config/site_conteudo.yaml` ou os textos em `config/site_textos/`: `python scripts/export_site_seed.py` e, no banco do site, `php -d extension=pdo_sqlite -d extension=sqlite3 database/migrar.php` seguido de `php -d extension=pdo_sqlite -d extension=sqlite3 database/atualizar-conteudo.php [--db=ARQUIVO] [--simular] [--sobrescrever]`. O script só **acrescenta** assuntos, aulas e textos que faltam (não apaga contas nem progresso, não altera aulas existentes). `--simular` mostra o que faria; `--sobrescrever` troca nome, descrição, texto e ordem dos assuntos existentes pelos da semente. O `iniciar-publico.cmd` já faz isso ao subir. O texto de cada assunto também pode ser editado em Administração > Assuntos.
 

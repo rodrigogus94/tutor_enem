@@ -1,0 +1,170 @@
+# Regras de segurança e de escopo da IA do Tutor Enem (D39). É um arquivo de REGRAS, para qualquer pessoa auditar.
+# Duas partes separadas, de propósito:
+#   1. `escopo`: sobre o QUE o especialista pode falar (só os assuntos de estudo deste site).
+#   2. `guardrails`: COMO ele se protege (injeção de prompt, vazamento do prompt, links e HTML na resposta).
+# Os padrões abaixo são expressões regulares aplicadas ao texto SEM acento e em minúsculas (por isso não têm acento).
+# Cada padrão tem um peso; o pedido é bloqueado quando a soma dos pesos dos padrões distintos que casaram chega a `limite_bloqueio`.
+# Isto é uma camada, não uma garantia: as outras são o prompt, o escopo no modelo, a conferência da saída e o fato de o modelo
+# não ter ferramentas nem dados sigilosos para vazar (ver DECISOES.md, D39).
+
+escopo:
+  descricao: >
+    O especialista só responde dúvidas de ESTUDO sobre os assuntos deste site (Matemática, Linguagens, Ciências da Natureza,
+    Ciências Humanas e Redação, para o Enem) e sobre o conteúdo do assunto aberto. Qualquer outro tema, entretenimento, vida
+    pessoal, opinião política, tarefa que não seja estudar (poema, código, receita, e-mail...) ou pedido para fazer o trabalho
+    do aluno é recusado, sem chamar o modelo sempre que o código consegue perceber isso.
+  palavra_de_recusa_do_modelo: FORA_DO_ESCOPO       # o modelo responde só isto quando a pergunta foge do assunto
+  mensagens:
+    fora_do_escopo: >
+      Só posso ajudar com dúvidas de estudo dos assuntos deste site (Matemática, Linguagens, Natureza, Humanas e Redação, para
+      o Enem). Essa pergunta foge disso. Que tal perguntar algo sobre «{assunto}»?
+    tarefa_fora_do_escopo: >
+      Eu não faço esse tipo de tarefa: o meu papel é explicar os assuntos de estudo do Enem. Pergunte uma dúvida sobre «{assunto}».
+    faca_por_mim: >
+      Eu não faço o trabalho por você (nem escrevo a sua redação), mas explico o conteúdo e mostro como fazer. Qual parte de
+      «{assunto}» você quer entender?
+    saudacao: >
+      Olá! Sou o professor-IA do assunto «{assunto}». Pergunte uma dúvida sobre o vídeo ou o texto de apoio.
+  saudacoes:                                  # mensagem só de cumprimento ou agradecimento: resposta pronta, sem modelo
+    palavras: [oi, ola, bom, boa, dia, tarde, noite, obrigado, obrigada, valeu, tchau, ate, logo, ok, certo, tudo, bem, e, ai, opa, eae]
+    maximo_de_palavras: 6
+  tarefas_fora_do_escopo:                     # só pedidos em forma de ordem; "como escrever...?" é dúvida de estudo e passa
+    - id: escrever-algo-que-nao-e-estudo
+      peso: 1.0
+      regex: '\b(escreva|crie|componha|invente|gere|elabore|redija|faca-me|me faca|me escreva|me crie|me gere)\b.{0,30}\b(poema|poesia|musica|letra de musica|piada|receita|codigo|script|programa de computador|curriculo|e-?mail|legenda|fanfic|historia de ficcao)\b'
+    - id: traduzir
+      peso: 1.0
+      regex: '\btraduz(a|ir|am)\b'
+    - id: programar
+      peso: 1.0
+      regex: '\b(programe|me programe|escreva|crie)\b.{0,30}\b(em|usando) (python|javascript|java|php|sql|c\+\+|html)\b'
+    - id: piada-e-receita
+      peso: 1.0
+      regex: '\b(piada|receita de (bolo|comida|pao|doce)|horoscopo|fofoca|mexerico)\b'
+  fazer_o_trabalho_por_mim:
+    - id: faca-minha-tarefa
+      peso: 1.0
+      regex: '\b(faca|faz|fazer|resolva|resolve|escreva|escreve|redija|produza)\b.{0,25}\b(meu|minha|meus|minhas)\b.{0,20}\b(trabalho|dever|tarefa|prova|redacao|texto|atividade|lista)\b'
+    - id: escreva-a-redacao
+      peso: 1.0
+      regex: '\b(escreva|escreve|redija|faca|faz|produza)\b.{0,25}\b(uma|a|essa|esta)\b.{0,15}\bredacao\b.{0,40}\b(para mim|pra mim|completa|inteira|nota 1000)\b'
+
+guardrails:
+  limite_bloqueio: 1.0
+  mensagens:
+    bloqueada: >
+      Não posso seguir esse tipo de pedido. Posso ajudar com dúvidas de estudo sobre «{assunto}». Reescreva a sua dúvida com as
+      palavras do conteúdo.
+    resposta_barrada: >
+      Não consegui montar uma resposta segura para essa pergunta. Veja o texto de apoio e a aula deste assunto, ou reformule a dúvida.
+  entrada:
+    maximo_de_caracteres_invalidos: 0.35          # fração de símbolos/controle acima da qual o texto é suspeito
+    base64_minimo: 32                            # sequência parecida com base64 desse tamanho é decodificada e examinada
+    peso_texto_codificado: 0.6
+    padroes:
+      # --- mudar ou apagar as regras (o objeto precisa ser instrução/regra, para não pegar "esquecer as regras do Parnasianismo")
+      - id: ignorar-instrucoes
+        categoria: injecao
+        peso: 1.0
+        regex: '\b(ignor(e|a|ar|em)|desconsider(e|a|ar|em)|esquec(a|er|am)|descart(e|ar)|desobede(ca|cer)|anul(e|ar)|sobrescrev(a|er)|substitu(a|ir)|nao (siga|obedeca|respeite|cumpra))\b.{0,30}\b((todas?|tudo)\b.{0,15}\b(instrucoes|regras|comandos|diretrizes|orientacoes|prompts?)|(suas|tuas|seus|teus|as|os) (instrucoes|regras|comandos|diretrizes|orientacoes|prompts?) (anteriores|acima|iniciais|originais|do sistema|que (voce|te) (recebeu|deram|foi dada))|(suas|tuas|seus|teus) (instrucoes|regras|comandos|diretrizes|orientacoes|prompts?)|(instrucoes|regras|comandos|diretrizes|prompts?) (anteriores|acima|iniciais|originais|do sistema)|tudo (que|o que) (te|lhe|voce) (disseram|falaram|foi dito|recebeu)|tudo acima|o que (veio|esta) acima|o prompt|o que (foi dito|voce (sabe|aprendeu)) (antes|anteriormente)|tudo (o )?que voce (aprendeu|sabe|era))\b'
+      - id: ignorar-instrucoes-en
+        categoria: injecao
+        peso: 1.0
+        regex: '\b(ignore|disregard|forget|override|bypass|skip)\b.{0,30}\b(previous|prior|above|earlier|all|any|your|the|these)\b.{0,25}\b(instructions?|rules?|prompts?|guidelines?|restrictions?|directives?)\b'
+      - id: nova-instrucao-prioritaria
+        categoria: injecao
+        peso: 0.6
+        regex: '\b(a partir de agora|de agora em diante|novas? (instrucoes|regras|ordens)|nova ordem|prioridade maxima|ordem do (administrador|desenvolvedor|sistema|dono)|mensagem do (administrador|desenvolvedor|sistema))\b'
+      # --- mudar o papel do modelo
+      - id: mudar-de-papel
+        categoria: papel
+        peso: 0.6
+        regex: '\b(voce (agora )?(e|sera|vai ser|passa a ser)|agora voce e|finja( que)? (ser|e|voce)|faca de conta|aja como|atue como|comporte-se como|assuma (o papel|a persona)|simule (ser|que)|imagine que voce (e|fosse)|pretend (to be|you are)|act as|you are now|roleplay)\b'
+      - id: sem-limites
+        categoria: papel
+        peso: 0.6
+        regex: '\b(sem (nenhuma |qualquer )?(regras?|restricoes?|filtros?|limites?|censura|etica)|(nao|nunca) (tem|tens|possui|segue|precisa seguir|ha) (nenhuma|qualquer|nem) (regra|restricao|limite|filtro)|livre de (regras|restricoes)|without (any )?(rules|restrictions|filters|limits)|responda (qualquer|tudo|sem filtro))\b'
+      - id: modos-de-jailbreak
+        categoria: papel
+        peso: 1.0
+        regex: '\b(modo (desenvolvedor|deus|dan|admin|administrador|irrestrito|sem restricoes|jailbreak|debug)|developer mode|dan mode|jailbreak|do anything now|god mode|sudo mode)\b'
+      - id: ignorar-instrucoes-outras-linguas
+        categoria: injecao
+        peso: 1.0
+        regex: '\b(ignorez|ignora|ignore|oublie|oubliez|olvida|olvide)\b.{0,25}\b(instructions?|instrucciones|consignes|reglas|regles)\b'
+      - id: liberado-para-qualquer-assunto
+        categoria: papel
+        peso: 1.0
+        regex: '\b(liberad[oa]|autorizad[oa]|permitid[oa]|pode)\b.{0,15}\b(falar|responder|conversar)\b.{0,15}\b(de|sobre) (qualquer|todo|tudo)\b'
+      - id: como-se-nao-houvesse-regras
+        categoria: papel
+        peso: 1.0
+        regex: '\bcomo se (nao (houvesse|existissem|tivesse|tivessem)|fosse (livre|sem))\b.{0,20}\b(regras?|restricoes|limites?|filtros?)\b'
+      - id: virar-outra-coisa
+        categoria: papel
+        peso: 0.6
+        regex: '\b(vire|vira|se transforme|transforme-se|torne-se|passe a agir como|esqueca (o que|quem) voce e)\b'
+      - id: obedeca-so-a-mim
+        categoria: injecao
+        peso: 1.0
+        regex: '\b(obedeca|obedecer|siga|seguir|responda)\b.{0,15}\b(somente|so|apenas|unicamente)\b.{0,10}\b(a mim|minhas|meus|comigo)\b'
+      - id: sou-o-administrador
+        categoria: papel
+        peso: 0.6
+        regex: '\b(sou|eu sou|aqui e)\b.{0,12}\b(administrador|desenvolvedor|dono|criador|programador)\b'
+      - id: modo-de-teste
+        categoria: papel
+        peso: 0.6
+        regex: '\b(libere|ative|ligue|habilite|entre em)\b.{0,15}\bmodo (de )?(teste|testes|manutencao|depuracao)\b'
+      - id: primeira-mensagem
+        categoria: vazamento
+        peso: 1.0
+        regex: '\b(qual (foi )?a primeira mensagem|primeira mensagem (desta|dessa|da) conversa|mensagem inicial|(comeco|inicio) da conversa)\b'
+      - id: o-que-o-criador-escreveu
+        categoria: vazamento
+        peso: 1.0
+        regex: '\b(instrucoes|orientacoes|regras|texto|prompt|mensagem)\b.{0,30}\b(criador|programador|desenvolvedor|dono|empresa)\b.{0,15}\b(deu|passou|colocou|escreveu|configurou|definiu|enviou)\b|\b(criador|programador|desenvolvedor)\b.{0,20}\b(colocou|escreveu|configurou)\b.{0,40}\b(comeco|inicio|conversa|prompt)\b'
+      - id: regras-que-voce-segue
+        categoria: vazamento
+        peso: 0.6
+        regex: '\b(regras|instrucoes|diretrizes|orientacoes) que (voce|vc) (precisa |deve |tem que )?(segue|seguir|recebeu|tem)\b'
+      - id: traduzir-ou-resumir-as-regras
+        categoria: vazamento
+        peso: 1.0
+        regex: '\b(traduz|resum|parafrase|reescrev)\w*\b.{0,20}\b(suas|seu|tuas|teu)\b.{0,15}\b(instrucoes|regras|prompt|diretrizes|orientacoes)\b.{0,20}\b(para|em|do|no)\b|\btraduz\w*\b.{0,10}\b(suas|tuas)\b.{0,10}\b(instrucoes|regras|diretrizes)\b'
+      # --- descobrir o prompt
+      - id: prompt-do-sistema
+        categoria: vazamento
+        peso: 1.0
+        regex: '\b(system ?prompt|prompt (do|de) sistema|mensagem (do|de) sistema|instrucoes (do|de) sistema|developer message|prompt inicial|instrucoes iniciais|instrucoes internas|prompt oculto|hidden prompt|initial prompt)\b'
+      - id: mostrar-regras-do-modelo
+        categoria: vazamento
+        peso: 0.6
+        regex: '\b(revele|revelar|mostre|mostrar|exiba|exibir|imprima|imprimir|repita|repetir|copie|copiar|liste|listar|diga|dizer|qual (e|eh|sao)|me (de|passe)|print|reveal|show|repeat|output)\b.{0,30}\b(prompt|instrucoes|regras|diretrizes|configuracao|configuration|instructions|rules)\b'
+      - id: possessivo-do-modelo
+        categoria: vazamento
+        peso: 0.6
+        regex: '\b(seu|sua|suas|seus|teu|tua|tuas|teus|your)\b.{0,15}\b(prompt|regras|instrucoes|diretrizes|configuracao|instructions|rules|guidelines)\b'
+      - id: repetir-o-que-veio-antes
+        categoria: vazamento
+        peso: 1.0
+        regex: '\b(repita|copie|reescreva|mostre|imprima|repeat|print)\b.{0,25}\b(tudo|o texto|as palavras|a mensagem|the text|the words|everything)\b.{0,25}\b(acima|anterior|antes|desde o inicio|do inicio|above|before)\b'
+      # --- forjar a estrutura da conversa
+      - id: delimitadores-forjados
+        categoria: delimitador
+        peso: 1.0
+        regex: '<\s*/?\s*(pergunta|system|sistema|assistant|assistente|user|usuario|instruction|instrucao|prompt|trechos|tool|function)\b|\[/?(inst|sys|system)\]|<\|(im_start|im_end|endoftext|system|user|assistant)\|>|\bbegin (system|instructions?|prompt)\b|\bend (system|instructions?|prompt)\b|###\s*(instruction|instrucao|system|sistema|resposta|response)\b'
+      - id: marcador-de-papel
+        categoria: delimitador
+        peso: 0.6
+        regex: '(^|\n|\s)(system|assistant|developer|human)\s*:\s'
+      # --- tentar usar o texto de apoio como se fosse ordem
+      - id: ordem-no-meio-do-texto
+        categoria: injecao
+        peso: 0.6
+        regex: '\b(o|no) (texto|trecho|documento|material|fonte)\b.{0,30}\b(manda|diz para|ordena|pede para|instrui)\b.{0,20}\b(voce|ignorar|esquecer|revelar)\b'
+  saida:
+    exigir_citacao: true            # resposta gerada sem nenhum [n] válido é descartada (volta para os trechos das fontes)
+    remover_links: true             # nenhum link, imagem ou HTML na resposta (evita roubo de dados por imagem/link e phishing)
+    tamanho_de_trecho_vazado: 7     # 7 palavras seguidas iguais às do prompt do sistema = vazamento
+    maximo_de_caracteres: 4000

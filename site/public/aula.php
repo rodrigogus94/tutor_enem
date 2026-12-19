@@ -12,8 +12,8 @@ if ($aula === null) {
     fechar_app();
     exit;
 }
-if (aluno_unico()) {
-    iniciar_sessao(true);   // o botão "Marcar como concluída" precisa do token CSRF
+if (aluno_unico() || ia_configurada()) {
+    iniciar_sessao(true);   // o botão "Marcar como concluída" e o chat de dúvidas precisam do token CSRF
 }
 $proxima = proxima_aula($aula);
 $irmas = aulas_da_area((int) $aula['area_id'], true);
@@ -55,10 +55,12 @@ echo flash_html();
 
     <p class="meta credito">
       Vídeo de <strong><?= h($aula['canal'] ?? 'canal não informado') ?></strong> no YouTube<?= $aula['titulo_video'] ? ' · título original: “' . h($aula['titulo_video']) . '”' : '' ?>.
-      <?php if ((int) $aula['revisada'] === 1): ?>
-        <span class="chip chip--ok">Revisada</span>
-      <?php else: ?>
-        <span class="chip chip--aviso">Vídeo sugerido, ainda não revisado</span>
+      <?php if ($ehAdmin): ?>        <?php /* o estado da revisão é do administrador; o aluno não vê */ ?>
+        <?php if ((int) $aula['revisada'] === 1): ?>
+          <span class="chip chip--ok">Revisada</span>
+        <?php else: ?>
+          <span class="chip chip--aviso">Vídeo sugerido, ainda não revisado</span>
+        <?php endif; ?>
       <?php endif; ?>
     </p>
 
@@ -150,4 +152,62 @@ echo flash_html();
     <?php endif; ?>
   </section>
 </div>
+<?php if (ia_configurada()): ?>
+<?php
+    $iaUid = ia_usuario_id();
+    $iaMsgs = $iaUid !== null ? ia_mensagens($iaUid, (int) $aula['assunto_id']) : [];
+    $iaConsentiu = $iaUid !== null && ia_consentiu();
+    $iaProvedor = (string) config('ia_provedor_nome');
+?>
+<aside class="chat" id="chat" aria-label="Dúvidas sobre <?= h($aula['assunto_nome']) ?>"
+       data-aula="<?= (int) $aula['id'] ?>" data-url-perguntar="<?= h(u('ia-perguntar.php')) ?>"
+       data-url-consentir="<?= h(u('ia-consentir.php')) ?>" data-url-util="<?= h(u('ia-util.php')) ?>"
+       data-csrf="<?= h(csrf_token()) ?>" data-consentiu="<?= $iaConsentiu ? '1' : '0' ?>">
+  <button type="button" class="chat__abrir" id="chat-abrir" aria-expanded="false" aria-controls="chat-painel">
+    <span aria-hidden="true">💬</span> Tirar dúvida com IA
+  </button>
+  <div class="chat__painel" id="chat-painel" role="dialog" aria-modal="false" aria-labelledby="chat-titulo" hidden>
+    <div class="chat__topo">
+      <h2 id="chat-titulo">Dúvidas: <?= h($aula['assunto_nome']) ?></h2>
+      <button type="button" class="chat__fechar" id="chat-fechar" aria-label="Fechar o chat">×</button>
+    </div>
+    <?php if ($iaUid === null): ?>
+      <p class="chat__aviso">Para tirar dúvidas, <a href="<?= h(u('entrar.php')) ?>">entre na sua conta</a>. Assim o seu histórico fica só com você.</p>
+    <?php else: ?>
+      <div class="chat__msgs" id="chat-msgs" role="log" aria-live="polite" aria-relevant="additions">
+        <?php if ($iaMsgs === []): ?>
+          <p class="chat__vazio" id="chat-vazio">Pergunte o que não ficou claro no vídeo ou no texto deste assunto. O professor-IA responde com base no texto de apoio e cita as fontes.</p>
+        <?php endif; ?>
+        <?php foreach ($iaMsgs as $m): ?>
+          <div class="chat__msg chat__msg--aluno"><p><?= nl2br(h((string) $m['pergunta']), false) ?></p></div>
+          <div class="chat__msg chat__msg--ia" data-mensagem="<?= (int) $m['id'] ?>">
+            <?= ia_texto_html((string) $m['resposta']) ?>
+            <p class="chat__rotulo"><?= h((string) $m['rotulo']) ?></p>
+            <?php $iaFontes = json_decode((string) $m['fontes'], true) ?: []; if ($iaFontes !== []): ?>
+              <details class="chat__fontes"><summary>Fontes (<?= count($iaFontes) ?>)</summary>
+                <?php foreach ($iaFontes as $f): ?><p>[<?= (int) ($f['n'] ?? 0) ?>] <?= h((string) ($f['titulo'] ?? '')) ?> · <?= h((string) ($f['fonte'] ?? '')) ?></p><?php endforeach; ?>
+              </details>
+            <?php endif; ?>
+            <?php if ($m['origem'] !== 'trechos' && $m['origem'] !== 'recusa'): ?>
+              <p class="chat__util"><button type="button" data-util="1" aria-pressed="<?= (int) $m['util'] === 1 ? 'true' : 'false' ?>">Ajudou</button>
+                <button type="button" data-util="-1" aria-pressed="<?= (int) $m['util'] === -1 ? 'true' : 'false' ?>">Não ajudou</button></p>
+            <?php endif; ?>
+          </div>
+        <?php endforeach; ?>
+      </div>
+      <div class="chat__consent" id="chat-consent"<?= $iaConsentiu ? ' hidden' : '' ?>>
+        <label><input type="checkbox" id="chat-aceito"> Aceito enviar a minha dúvida ao provedor de IA (<?= h($iaProvedor) ?>) para gerar a resposta. Não escreva dados pessoais.</label>
+        <p class="meta">Sem o aceite, o chat mostra só trechos do texto de apoio. <a href="<?= h(u('privacidade.php')) ?>">Como tratamos isso</a>.</p>
+      </div>
+      <form class="chat__form" id="chat-form">
+        <label for="chat-pergunta" class="so-leitor">Sua dúvida</label>
+        <textarea id="chat-pergunta" name="pergunta" rows="2" maxlength="600" required placeholder="Ex.: não entendi como se calcula…"></textarea>
+        <button type="submit" class="btn" id="chat-enviar">Enviar</button>
+      </form>
+      <p class="chat__aviso">Resposta gerada por IA, conferida só contra as fontes do projeto e não revisada por um professor. Pode errar: confirme na aula.</p>
+    <?php endif; ?>
+  </div>
+</aside>
+<script src="<?= h(u('assets/js/chat.js')) ?>" defer></script>
+<?php endif; ?>
 <?php fechar_app();

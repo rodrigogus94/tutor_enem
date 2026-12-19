@@ -18,6 +18,8 @@ const api = async (url, opts) => {
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
   return r.json();
 };
+let ia = {ativo: false};
+fetch("/api/ia/estado").then(r => r.ok ? r.json() : {ativo: false}).then(j => { ia = j; }).catch(() => {});
 const TIPOS = { revisao: "Revisão do caderno de erros", pratica: "Prática", explicacao: "Explicação" };
 let startedAt = 0, current = null, answered = false;
 
@@ -105,6 +107,28 @@ function render(step) {
   startedAt = performance.now();
 }
 
+function aiBlock(fb) {
+  if (!ia.ativo || fb.correta) return null;
+  const out = el("div", {id: "ia-out", "aria-live": "polite"});
+  const ok = el("input", {type: "checkbox", id: "ia-ok"});
+  const btn = el("button", {class: "btn", type: "button", onclick: async () => {
+    btn.disabled = true; out.replaceChildren(el("p", {class: "meta"}, "Pensando…"));
+    try {
+      const r = await api("/api/ia/explicar", {item_id: fb.item_id, marcada: fb.marcada, consentimento: ok.checked});
+      out.replaceChildren(el("p", {class: "meta"}, r.rotulo + (r.assunto ? ` · assunto: ${r.assunto.nome}` : "")),
+        ...r.resposta.split(/\n{2,}/).map(p => el("p", {}, p)),
+        r.fontes && r.fontes.length ? el("details", {}, el("summary", {}, `Fontes usadas (${r.fontes.length})`),
+          ...r.fontes.map(f => el("p", {class: "meta"}, `[${f.n}] ${f.titulo} · ${f.fonte}`))) : null,
+        r.precisa_consentimento ? el("p", {class: "meta"}, "Marque a caixa acima para gerar a explicação com IA.") : null);
+    } catch (e) { out.replaceChildren(el("p", {class: "meta"}, e.message)); }
+    btn.disabled = false;
+  }}, "Explicar meu erro com IA");
+  return el("div", {class: "card"}, el("h4", {}, "Entender o erro"),
+    el("p", {}, el("label", {}, ok, ` Aceito enviar o enunciado desta questão ao provedor de IA (${ia.provedor}) para gerar a explicação.`)),
+    el("p", {}, btn), out,
+    el("p", {class: "meta"}, "A explicação é gerada por IA, conferida só contra o gabarito oficial, e não foi revisada por um professor."));
+}
+
 async function send(L) {
   if (answered) return; answered = true;
   const it = current.item;
@@ -123,7 +147,7 @@ async function send(L) {
     $("#fb").replaceChildren(
       el("div", {class: "result " + (fb.correta ? "ok" : "bad"), role: "status"}, fb.correta ? `Correto! O gabarito é ${fb.gabarito}.` : `Você marcou ${fb.marcada}; o gabarito é ${fb.gabarito}.`),
       el("p", {}, `Habilidade avaliada: ${fb.habilidade.area}-${fb.habilidade.codigo}. ${fb.habilidade.descricao}`),
-      sourceBox(fb.habilidade.fonte), dist, explBlocks(fb.explicacoes), videoList(fb.videos),
+      sourceBox(fb.habilidade.fonte), dist, explBlocks(fb.explicacoes), aiBlock(fb), videoList(fb.videos),
       el("p", {class: "meta"}, `Seu domínio estimado nesta habilidade: ${Math.round(fb.dominio * 100)}%`),
       el("p", {}, el("button", {class: "btn", id: "go", onclick: next}, "Próxima")));
     $("#go").focus();
