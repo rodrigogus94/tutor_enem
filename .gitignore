@@ -32,3 +32,9 @@ Thumbs.db
 # Ferramenta de prints da interface (tools/visual): dependências e capturas ficam fora do Git
 tools/visual/node_modules/
 tools/visual/shots/
+
+# Registros dos servidores locais
+*.log
+
+# Protótipo de questões como texto: contém texto e figuras de provas do Inep (D26)
+data/proto/

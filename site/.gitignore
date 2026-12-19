@@ -1,0 +1,10 @@
+# Banco local, configuração com segredos e artefatos de teste
+database/*.sqlite
+database/*.sqlite-journal
+app/config.local.php
+testes/tmp/
+*.log
+
+# Cópias de segurança do banco e e-mails de teste (lembretes sem SMTP)
+database/*.bak*
+database/outbox/

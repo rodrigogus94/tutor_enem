@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" role="img" aria-label="Arquitetura do tutor: o Inep alimenta os importadores, que gravam no SQLite local; motor, sessão e busca leem o banco e falam com a API local e o navegador. Provedores de IA são opcionais e ficam desligados por padrão.">
+<style>
+  :root { --bg:#fafaf7; --fg:#1d2433; --muted:#5b6579; --line:#8b95a8; --accent:#2f6fed; --card:#ffffff; --border:#cfd5e1;
+           --ext:#fff3d6; --extb:#c79300; --dados:#e3f4e8; --dadosb:#2c8a52; --app:#e6eefc; --appb:#2f6fed; --ui:#efe7fb; --uib:#7a4fd0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12151c; --fg:#e8ebf2; --muted:#a6afc2; --line:#6b7690; --accent:#6c9bff; --card:#1b2030; --border:#2c3347;
+             --ext:#3a3015; --extb:#e0b84a; --dados:#16301f; --dadosb:#58c283; --app:#1a2744; --appb:#6c9bff; --ui:#2a2145; --uib:#b394f0; }
+  }
+  svg { background:var(--bg); font-family:system-ui, "Segoe UI", sans-serif; }
+  .grupo { fill:none; stroke:var(--border); stroke-width:1.5; } .grupo.opt { stroke-dasharray:6 5; }
+  .gt { fill:var(--muted); font-size:13px; font-weight:600; }
+  .node rect { stroke-width:1.6; }
+  .node.ext rect { fill:var(--ext); stroke:var(--extb); } .node.dados rect { fill:var(--dados); stroke:var(--dadosb); }
+  .node.app rect { fill:var(--app); stroke:var(--appb); } .node.ui rect { fill:var(--ui); stroke:var(--uib); }
+  .node .t { fill:var(--fg); font-size:14px; font-weight:700; text-anchor:middle; }
+  .node .s { fill:var(--muted); font-size:11.5px; text-anchor:middle; }
+  .edge { stroke:var(--line); stroke-width:1.7; fill:none; marker-end:url(#seta); } .edge.main { stroke:var(--accent); stroke-width:2.2; marker-end:url(#setaa); }
+  .edge.dash { stroke-dasharray:6 5; } .edge.nomark { marker-end:none; }
+  .label { fill:var(--muted); font-size:12px; text-anchor:middle; paint-order:stroke; stroke:var(--bg); stroke-width:5px; }
+  .lg { fill:var(--fg); font-size:12.5px; } .sw.ext { fill:var(--ext); stroke:var(--extb); } .sw.dados { fill:var(--dados); stroke:var(--dadosb); }
+  .sw.app { fill:var(--app); stroke:var(--appb); } .sw.ui { fill:var(--ui); stroke:var(--uib); }
+  .titulo { fill:var(--fg); font-size:16px; font-weight:700; }
+</style>
+<defs>
+  <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8b95a8"/></marker>
+  <marker id="setaa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f6fed"/></marker>
+</defs>
+<rect width="1000" height="570" fill="var(--bg)"/>
+<text class="titulo" x="20" y="26">Arquitetura: o produto completo roda no computador do aluno, sem internet</text>
+<rect class="grupo" x="20" y="40" width="200" height="200" rx="12"/><text class="gt" x="34" y="60">Montagem do banco (online, uma vez)</text><rect class="grupo" x="470" y="40" width="500" height="290" rx="12"/><text class="gt" x="484" y="60">Aplicação local (offline, sem GPU, sem IA generativa)</text><rect class="grupo opt" x="240" y="370" width="735" height="150" rx="12"/><text class="gt" x="254" y="390">Opcional, desligado por padrão (chave só em variável de ambiente)</text><g class="node ext"><rect x="40" y="75" width="160" height="50" rx="10"/><text x="120.0" y="98.0" class="t">Inep</text><text x="120.0" y="115.0" class="s">provas, gabaritos, microdados</text></g><g class="node app"><rect x="40" y="165" width="160" height="56" rx="10"/><text x="120.0" y="191.0" class="t">Importadores</text><text x="120.0" y="208.0" class="s">valida fonte e habilidade</text></g><g class="node dados"><rect x="260" y="165" width="150" height="56" rx="10"/><text x="335.0" y="191.0" class="t">SQLite local</text><text x="335.0" y="208.0" class="s">questões, fontes, aluno</text></g><g class="node app"><rect x="490" y="72" width="170" height="52" rx="10"/><text x="575.0" y="96.0" class="t">Motor adaptativo</text><text x="575.0" y="113.0" class="s">Elo + BKT + revisão SM-2</text></g><g class="node app"><rect x="490" y="165" width="170" height="56" rx="10"/><text x="575.0" y="191.0" class="t">Sessão, agenda, provão</text><text x="575.0" y="208.0" class="s">caderno de erros, redação</text></g><g class="node app"><rect x="490" y="258" width="170" height="52" rx="10"/><text x="575.0" y="282.0" class="t">Busca nas fontes</text><text x="575.0" y="299.0" class="s">SQLite FTS5, recusa sem base</text></g><g class="node ui"><rect x="705" y="165" width="110" height="56" rx="10"/><text x="760.0" y="191.0" class="t">API local</text><text x="760.0" y="208.0" class="s">FastAPI, 127.0.0.1</text></g><g class="node ui"><rect x="850" y="165" width="100" height="56" rx="10"/><text x="900.0" y="191.0" class="t">Navegador</text><text x="900.0" y="208.0" class="s">HTML/JS, sem CDN</text></g><g class="node app"><rect x="255" y="420" width="160" height="56" rx="10"/><text x="335.0" y="446.0" class="t">Geração na montagem</text><text x="335.0" y="463.0" class="s">verificada contra o gabarito</text></g><g class="node ext"><rect x="525" y="420" width="160" height="56" rx="10"/><text x="605.0" y="446.0" class="t">Provedor de IA</text><text x="605.0" y="463.0" class="s">API externa ou Ollama local</text></g><g class="node app"><rect x="790" y="420" width="170" height="56" rx="10"/><text x="875.0" y="446.0" class="t">Redação por IA</text><text x="875.0" y="463.0" class="s">2 leituras; nota só se validado</text></g>
+
+<path class="edge dash" d="M120 125 V165"/><text class="label" x="150" y="150">HTTPS</text>
+<path class="edge main" d="M200 193 H260"/><text class="label" x="230" y="184">grava</text>
+<path class="edge main" d="M410 193 H490"/>
+<path class="edge nomark" d="M440 193 V98 H490"/><path class="edge" d="M440 98 H490"/>
+<path class="edge" d="M440 193 V284 H490"/>
+<path class="edge main" d="M660 193 H705"/>
+<path class="edge nomark" d="M660 98 H682 V193"/><path class="edge nomark" d="M660 284 H682 V193"/>
+<path class="edge main" d="M815 193 H850"/><text class="label" x="832" y="184">HTTP</text>
+<path class="edge dash" d="M335 420 V221"/><text class="label" x="335" y="330">explicações verificadas</text>
+<path class="edge dash" d="M415 448 H525"/><text class="label" x="470" y="440">texto de prova</text>
+<path class="edge dash" d="M790 448 H685"/><text class="label" x="737" y="440">com consentimento</text>
+<path class="edge dash" d="M875 420 V345 H760 V221"/><text class="label" x="818" y="338">pedido do aluno</text>
+
+
+<g transform="translate(20,545)">
+<path class="edge main nomark" d="M0 0 H34"/><text class="lg" x="42" y="4">caminho do estudo</text>
+<path class="edge nomark" d="M190 0 H224"/><text class="lg" x="232" y="4">dados internos</text>
+<path class="edge dash nomark" d="M350 0 H384"/><text class="lg" x="392" y="4">montagem ou opcional</text>
+<rect class="sw ext" x="590" y="-8" width="14" height="14" rx="3"/><text class="lg" x="610" y="4">externo</text>
+<rect class="sw dados" x="680" y="-8" width="14" height="14" rx="3"/><text class="lg" x="700" y="4">dados</text>
+<rect class="sw app" x="760" y="-8" width="14" height="14" rx="3"/><text class="lg" x="780" y="4">aplicação</text>
+<rect class="sw ui" x="870" y="-8" width="14" height="14" rx="3"/><text class="lg" x="890" y="4">interface</text>
+</g>
+</svg>

@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -29,6 +29,23 @@ from tutor.providers import ConsentRequired, ProviderError, build_provider, load
 from tutor.session import StudySession
 
 STATIC = Path(__file__).resolve().parent / "static"
+LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "[::1]"})
+UNSAFE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
+# Sem script em linha: só os arquivos do próprio app. Estilo em linha é tolerado (atributos style gerados pela página).
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+       "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+
+
+def allowed_hosts_from_env() -> frozenset[str]:
+    """Hosts aceitos no cabeçalho Host. Padrão: só a própria máquina. Para hospedar a demo, defina
+    TUTOR_ALLOWED_HOSTS com o endereço público (ex.: meu-app.onrender.com), ou `*` para desligar a checagem."""
+    extra = {h.strip().lower() for h in os.environ.get("TUTOR_ALLOWED_HOSTS", "").split(",") if h.strip()}
+    return frozenset(LOCAL_HOSTS | extra)
+
+
+def _host_name(host_header: str) -> str:
+    host_header = host_header.strip().lower()
+    return host_header[:host_header.index("]") + 1] if host_header.startswith("[") else host_header.split(":")[0]
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -108,7 +125,31 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
     data = Path(data_dir) if data_dir else ROOT / "data"
     st = _State(Path(db_path) if db_path else data / "db" / "tutor.db",
                 Path(config_path) if config_path else ROOT / "config" / "limiares.yaml", demo, today)
-    app = FastAPI(title="Tutor Enem", docs_url=None, redoc_url=None)
+    app = FastAPI(title="Tutor Enem", docs_url=None, redoc_url=None, openapi_url=None)
+    allowed = allowed_hosts_from_env()
+
+    @app.middleware("http")
+    async def security(request, call_next):
+        """Serviço local: aceita só a própria máquina (contra DNS rebinding), recusa envio vindo de outro
+        site (contra CSRF, já que há rotas POST sem corpo) e fecha os cabeçalhos de segurança."""
+        host = request.headers.get("host", "")
+        if "*" not in allowed and _host_name(host) not in allowed:
+            return PlainTextResponse("Host não permitido.", status_code=400)
+        if request.method in UNSAFE_METHODS:
+            origin = request.headers.get("origin")
+            fetch_site = request.headers.get("sec-fetch-site")
+            if (origin is not None and origin.split("://", 1)[-1] != host) or fetch_site not in (None, "same-origin", "none"):
+                return PlainTextResponse("Origem não permitida.", status_code=403)
+        response = await call_next(request)
+        response.headers["Content-Security-Policy"] = CSP
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["X-Frame-Options"] = "DENY"
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"          # dados do aluno não ficam em cache
+        return response
+
+    app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
     criteria = essay_mod.load_criteria(ROOT / "config" / "redacao_criterios.yaml")
     guidance = essay_mod.load_guidance(ROOT / "config" / "redacao_orientacoes.yaml")
 

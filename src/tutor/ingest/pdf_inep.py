@@ -174,17 +174,12 @@ def detect_layout(doc, first: int, last: int) -> Layout:
 
 
 # ----------------------------------------------------------------- questões
-def extract_questions(
-    pdf_path: str | Path, first: int, last: int, image_dir: str | Path,
-    image_prefix: str, zoom: float = 2.0,
-) -> list[dict]:
-    """Extrai as questões `first`..`last`: texto, alternativas e imagem (PNG)."""
-    import numpy as np
+def question_segments(doc, first: int, last: int) -> tuple[dict[int, list], Layout]:
+    """Recortes de cada questão `first`..`last`: {número: [(página, retângulo), ...]}, mais a geometria detectada.
+
+    Uma questão pode ocupar o fim de uma coluna e o topo da seguinte; por isso é uma lista de recortes."""
     import pymupdf
 
-    doc = pymupdf.open(str(pdf_path))
-    image_dir = Path(image_dir)
-    image_dir.mkdir(parents=True, exist_ok=True)
     lay = detect_layout(doc, first, last)
 
     def full_width(page) -> bool:
@@ -226,6 +221,21 @@ def extract_questions(
                 segs.setdefault(n, [])
             if current is not None and lay.bottom - cursor > 6:
                 segs[current].append((pno, pymupdf.Rect(x0, cursor, x1, lay.bottom)))
+    return segs, lay
+
+
+def extract_questions(
+    pdf_path: str | Path, first: int, last: int, image_dir: str | Path,
+    image_prefix: str, zoom: float = 2.0,
+) -> list[dict]:
+    """Extrai as questões `first`..`last`: texto, alternativas e imagem (PNG)."""
+    import numpy as np
+    import pymupdf
+
+    doc = pymupdf.open(str(pdf_path))
+    image_dir = Path(image_dir)
+    image_dir.mkdir(parents=True, exist_ok=True)
+    segs, _lay = question_segments(doc, first, last)
 
     out: list[dict] = []
     for n in sorted(segs):

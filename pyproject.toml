@@ -35,4 +35,4 @@ testpaths = ["tests"]
 pythonpath = ["src", "."]
 
 [tool.setuptools.package-data]
-tutor = ["web/static/*.html"]
+tutor = ["web/static/*.html", "web/static/*.css", "web/static/*.js"]

@@ -22,6 +22,8 @@ Para publicar, copie **só `data/db/demo.db`** para o volume da hospedagem (não
 
 ## Checklist de publicação (depois das decisões)
 - [ ] `DEMO_MODE=1` na hospedagem; nenhuma variável de chave de API configurada.
+- [ ] `TUTOR_ALLOWED_HOSTS=<endereço público da demo>` (sem isso, a API recusa o acesso com erro 400; D28).
+- [ ] Lembrar que a demonstração tem **um estado único em memória para todos os visitantes** (serve para mostrar, não para vários usuários ao mesmo tempo).
 - [ ] Banco e imagens montados no volume `./data` (não vão no repositório nem na imagem); conferir que só o que a licença permite está lá.
 - [ ] Abrir a URL num celular e num desktop (P15); testar o botão "Reiniciar demonstração".
 - [ ] Confirmar que a aba Redação diz que a IA está desligada.

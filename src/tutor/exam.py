@@ -19,7 +19,7 @@ import math
 import random
 import sqlite3
 from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 
 from tutor.agenda import replan
 from tutor.config import Thresholds

@@ -24,7 +24,7 @@ def tracked_text_files():
     for path in ROOT.rglob("*"):
         if not path.is_file() or SKIP_DIRS & set(path.relative_to(ROOT).parts):
             continue
-        if path.suffix in {".py", ".md", ".yaml", ".yml", ".toml", ".html", ".txt", ".lock", ".json", ""} and path.stat().st_size < 2_000_000:
+        if path.suffix in {".py", ".md", ".yaml", ".yml", ".toml", ".html", ".txt", ".lock", ".json", ".php", ".sql", ".sh", ".mjs", ".js", ".css", ".cmd", ""} and path.stat().st_size < 2_000_000:
             yield path
 
 
@@ -47,11 +47,27 @@ def test_network_modules_are_not_imported_by_the_runtime_app():
 
 
 def test_no_telemetry_and_no_third_party_resources_in_app_or_page():
-    for path in list(SRC.rglob("*.py")) + list((SRC / "web" / "static").glob("*.html")):
+    for path in list(SRC.rglob("*.py")) + list((SRC / "web" / "static").glob("*")):
         assert not TELEMETRY.search(path.read_text(encoding="utf-8")), path
-    html = (SRC / "web" / "static" / "index.html").read_text(encoding="utf-8")
-    assert not re.search(r"""(?:src|href)\s*=\s*["']https?://""", html)
-    assert "@import" not in html and "fonts.googleapis" not in html
+    for name in ("index.html", "app.css", "app.js"):
+        text = (SRC / "web" / "static" / name).read_text(encoding="utf-8")
+        assert not re.search(r"""(?:src|href)\s*=\s*["']https?://""", text), name
+        assert "@import" not in text and "fonts.googleapis" not in text, name
+
+
+def test_site_has_no_telemetry_and_no_third_party_resources():
+    """O site de aulas (PHP) só fala com ele mesmo e com o player do YouTube em modo de privacidade (CSP em layout.php)."""
+    site = ROOT / "site"
+    files = [p for ext in ("*.php", "*.js", "*.css") for p in site.rglob(ext)]
+    assert len(files) > 20
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        assert not TELEMETRY.search(text), path
+        assert "@import" not in text and "fonts.googleapis" not in text, path
+        assert not re.search(r"""<(?:script|link)[^>]+(?:src|href)\s*=\s*["']https?://""", text), path
+    layout = (site / "app" / "layout.php").read_text(encoding="utf-8")
+    assert "frame-src https://www.youtube-nocookie.com" in layout and "script-src 'self'" in layout
+    assert not (site / "database" / "tutor.sqlite").exists() or "database/*.sqlite" in (ROOT / "site" / ".gitignore").read_text(encoding="utf-8")
 
 
 def test_no_secrets_anywhere_in_the_repository():
@@ -111,3 +127,14 @@ def test_confidential_grader_manuals_are_not_used_by_the_product():
     for name in ("redacao_criterios.yaml", "redacao_orientacoes.yaml"):
         text = (ROOT / "config" / name).read_text(encoding="utf-8")
         assert "cartilha_do_participante" in text and "citada a fonte" in text
+
+
+def test_readme_images_exist_and_come_from_the_no_images_demo():
+    """As telas do README vêm do modo sem imagens de questões (licença das provas em aberto): os arquivos
+    existem e o README avisa disso."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"\]\((docs/img/[^)]+)\)", readme)
+    assert links and all((ROOT / link).is_file() for link in links)
+    assert "sem imagens de questões" in readme
+    assert "docs/img/arquitetura.svg" in readme and "<script" not in (ROOT / "docs" / "img" / "arquitetura.svg").read_text(encoding="utf-8")
+    assert not (ROOT / "docs" / "img" / "estudar.png").exists()      # captura com imagem de prova não entra no repositório

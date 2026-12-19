@@ -1,5 +1,5 @@
 // Tira prints da interface em celular e desktop e confere erros de console e rolagem horizontal.
-// Uso: node shots.mjs <url-base> <rotulo>   (ex.: node shots.mjs http://127.0.0.1:8767 antes)
+// Uso: node shots.mjs <url-base> <rotulo> [claro|escuro] [celular,desktop] [altura-máxima-em-px]   (ex.: node shots.mjs http://127.0.0.1:8767 antes escuro celular)
 // As capturas ficam em tools/visual/shots/<rotulo>/ (fora do Git: podem conter imagens de provas).
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
@@ -9,18 +9,23 @@ const label = process.argv[3] || 'atual';
 const out = new URL(`./shots/${label}/`, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 mkdirSync(out, { recursive: true });
 
-const viewports = [{ name: 'celular', width: 390, height: 844 }, { name: 'desktop', width: 1280, height: 800 }];
+const scheme = process.argv[4] === 'escuro' ? 'dark' : 'light';
+const wanted = (process.argv[5] || 'celular,desktop').split(',');
+const maxH = Number(process.argv[6]) || 0;
+const viewports = [{ name: 'celular', width: 390, height: 844 }, { name: 'desktop', width: 1280, height: 800 }].filter(v => wanted.includes(v.name));
 const problems = [];
 const browser = await chromium.launch();
 
 for (const vp of viewports) {
-  const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+  const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height }, colorScheme: scheme });
   page.on('console', m => m.type() === 'error' && problems.push(`[${vp.name}] console: ${m.text()}`));
   page.on('pageerror', e => problems.push(`[${vp.name}] erro de página: ${e.message}`));
   page.on('requestfailed', r => problems.push(`[${vp.name}] requisição falhou: ${r.url()}`));
   page.on('dialog', d => d.accept());
   const shot = async (name) => {
-    await page.screenshot({ path: `${out}${vp.name}-${name}.png`, fullPage: true });
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.screenshot({ path: `${out}${vp.name}-${name}.png`, fullPage: true,
+      ...(maxH && h > maxH ? { clip: { x: 0, y: 0, width: vp.width, height: maxH } } : {}) });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (over > 0) problems.push(`[${vp.name}] ${name}: rolagem horizontal de ${over}px`);
   };

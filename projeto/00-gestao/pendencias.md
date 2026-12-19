@@ -1,6 +1,6 @@
 # Pendências do projeto
 
-Lista viva. Atualizada em 17/12/2026. **O que fazer amanhã, em ordem: [amanha.md](amanha.md).** Cada item diz quem faz, por que importa e o que acontece se ficar sem fazer.
+Lista viva. Atualizada em 18/12/2026. **O que fazer amanhã, em ordem: [amanha.md](amanha.md).** Cada item diz quem faz, por que importa e o que acontece se ficar sem fazer.
 
 ## Para o Rodrigo fazer
 
@@ -29,6 +29,12 @@ Lista viva. Atualizada em 17/12/2026. **O que fazer amanhã, em ordem: [amanha.m
 | P25 | **Revisar e enviar (ou não) o pedido ao Inep** em `projeto/08-relatorios/pedido-autorizacao-inep.md` (rascunho; não enviei nada; você confere o canal oficial) | A resposta define se a demo e o vídeo podem mostrar questões | A demo fica na opção B (sem imagens) ou não sai |
 | P12 | **Seus próprios testes manuais** de tudo o que já foi entregue. Roteiro abaixo | Os testes automáticos só cobrem o que eu previ; a sua conferência pega o resto (a questão 180 foi um exemplo: só apareceu olhando a imagem) | Erros que passaram despercebidos seguem no projeto até a demo |
 | P13 | **Revisar as premissas da agenda** em `config/limiares.yaml` (20 questões/dia, 3 min/questão, 5 min por explicação, revisão 30% com teto de 60%, máximo de 5 por habilidade/dia) e dizer se refletem como você estudaria | São chutes razoáveis, não medidos; mudar é editar uma linha | A agenda funciona, mas pode soar irreal para quem avalia |
+| P26 | ~~Revisar os 42 vídeos do site de aulas~~ **Feito pelo Rodrigo em 18/12/2026** (todos aprovados, `revisada: true`). Sobram: anotar a `duracao_min` de cada um em `config/site_conteudo.yaml` (opcional) e a conferência da ligação assunto > habilidade | A revisão por um professor continua não feita | O site diz que a revisão foi do autor, não de um professor |
+| P27 | **Decidir a integração das questões como texto no app/site** (D30): mostrar o texto quando a questão não tem alarme (85%) e a imagem nas demais. É uma mudança na tela Estudar do app; o texto das provas fica só no banco local. Confira antes `data/proto/amostra.html` e `data/proto/todas.html` | Define se vale mexer na tela principal | Fica o protótipo; a tela segue com imagem |
+| P28 | **OCR de fórmulas (opcional)** para transformar as equações e tabelas que hoje ficam como imagem em texto copiável e buscável. Exige instalar um modelo (pix2tex ou Texify, centenas de MB) ou usar uma API (envia imagens de questões a terceiros, D19) | Química e física dependem disso, quando forem importadas | Fórmulas seguem como imagem fiel |
+| P29 | **Criar as credenciais do Google e ligar o login** (D32): passos em `site/README.md` (seção "Login com Google"). Só você pode fazer: exige a sua conta do Google. A chave vai em `site/app/config.local.php`, nunca no chat | Sem isso o botão "Entrar com Google" não aparece | O site segue no modo local, sem login |
+| P30 | **Lembretes por e-mail (opcional):** configurar o SMTP (`smtp_*`) e agendar `database/enviar-lembretes.php` uma vez por dia | Sem SMTP os lembretes viram arquivos em `database/outbox/` | Ninguém recebe e-mail |
+| P31 | **Revisar os 30 vídeos novos e ler os textos de apoio** (D35): assistir (a lista está em `site/testes/revisao-videos.md`), marcar `revisada: true` + `revisado_por` em `config/site_conteudo.yaml`, ou pedir a troca; idealmente um professor lê Matemática, Natureza e Redação | Os vídeos novos só foram conferidos no oEmbed, e os textos foram escritos por IA | O site já diz que são "ainda não revisados" e "não revisados por um professor" |
 | P10 | Commit e push de cada fatia (mensagens entregues por mim) | Combinado: só você sobe o código | |
 
 ## Para o assistente fazer (em aberto)

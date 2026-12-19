@@ -1,6 +1,6 @@
 # Verificação e entrega (Fase 7): Tutor adaptativo para o Enem (MVP)
 
-**Data:** 17/12/2026 · **Versão:** 1.0 (rascunho para o aceite do Rodrigo) · **Estado dos testes:** 334 passam (`python -m pytest -q`)
+**Data:** 17/12/2026 · **Versão:** 1.0 (rascunho para o aceite do Rodrigo) · **Estado dos testes:** 531 passam (`python -m pytest -q`)
 
 > **Portão da fase:** "critérios de aceite do MVP cumpridos **e demonstrados**". Resultado: **cumpridos por teste e medição; NÃO demonstrados**, porque a interface não foi aberta em navegador, o Docker não foi construído e não houve demonstração gravada. O aceite depende do Rodrigo (P15, P16, vídeo). O que falta está na seção 6.
 
@@ -24,6 +24,8 @@
 | 6. Uso individual e local | Cumprido | SQLite local, sem conta; interface em 127.0.0.1 |
 | 7. Provedor intercambiável, chave só no dispositivo, consentimento | Cumprido no código; **nenhum provedor real executado** | `test_providers.py`, `test_essay.py` (consentimento), `test_repo_hygiene.py` (sem chaves) |
 | 8. Nunca inventar URL, texto, parâmetro, licença ou resultado | Cumprido pelo que se sabe | itens não verificados estão marcados (FONTES.md); vídeo sem minutagem não entrou |
+| 9. Seguro por padrão (ficha, princípio 5) | Cumprido para o uso local; revisão e endurecimento em 18/12 (D28) | `tests/test_web_security.py` (10 testes), CSP sem script em linha conferida no navegador, `pip-audit` sem vulnerabilidades conhecidas nas versões fixas; **sem teste de invasão nem revisão de terceiros** |
+
 
 ## 3. Entregas da ficha (seção 6) e do prompt (seção 17)
 | Entrega | Resultado | Evidência / o que falta |
@@ -41,14 +43,15 @@ Todos em **alunos simulados**: nenhum aluno real participou.
 - Agenda: teto de revisões reduz a parcela de revisão de 71% para 28%; 30/30 habilidades cobertas em 7 dias; todas as revisões do horizonte entram no plano.
 - Habilidade compartilhada: ganho modesto (D22). Provão montado: distância de distribuição 0,10. Busca: 43/43 resultados com fonte; 13/15 recusas fora do tema.
 
-## 5. Testes por área (334)
+## 5. Testes por área (474)
+A soma por área abaixo é de uma contagem anterior; desde então entraram os testes de segurança da API (D28), de higiene do repositório e do **site de aulas** (23 do conteúdo e 15 do site PHP, D29). O total vale o `pytest` de hoje.
 Importação e validador: 33 + 13 + 7 + 6 + 2 + 22 = 83 · Motor e simulador: 14 + 18 + 14 + 14 + 12 = 72 · Sessão, agenda, provão: 12 + 18 + 15 = 45 · Busca, vídeos, geração, provedores: 10 + 13 + 13 + 12 = 48 · Redação: 37 · Interface web: 25 · Higiene do repositório: 10 · Demo pública sem imagens: 11.
 
 ## 6. O que NÃO foi verificado (e por quê)
 | Item | Por quê | Quem resolve |
 |---|---|---|
 | Aparência e uso real da interface (celular e desktop) | Sem navegador disponível na execução | Rodrigo (P15) |
-| Build e execução do Docker | Serviço desligado na máquina | Rodrigo (P16) |
+| Os 72 vídeos do site de aulas | Os 42 primeiros foram assistidos e aprovados pelo Rodrigo em 18/12/2026; **os 30 acrescentados em 19/12 não foram assistidos** (só oEmbed). Os textos de apoio dos 36 assuntos foram escritos por IA e não foram revisados. **Não** revisados por um professor; sem duração; sem licença de reuso conhecida (só o player oficial é incorporado) | Opcional: professor (P26) |
 | Geração de explicações com modelo real; correção de redação por IA; validação de provedor | Sem chave, sem modelo escolhido, sem redações com notas oficiais variadas | Rodrigo (P17, P21, P22) |
 | Licença das provas do Inep (e, por isso, o que a demo pública pode mostrar) | **Pesquisa feita** (`pesquisa-licenca.md`): CC BY-ND 3.0 confirmada para o site; sem aviso nos PDFs; aplicação a recortes de questões em aberto | Rodrigo (P3, P25) |
 | Aprendizagem de alunos reais | Nenhum piloto | Rodrigo |
@@ -59,7 +62,7 @@ Importação e validador: 33 + 13 + 7 + 6 + 2 + 22 = 83 · Motor e simulador: 14
 
 ## 7. Como reproduzir esta verificação
 ```bash
-python -m pytest -q                 # 334 testes
+python -m pytest -q                 # 474 testes
 python -m eval.run_comparison       # motor contra a regra por nível e ablation (~1 min)
 python -m eval.eval_system          # fontes, agenda, provão e busca no banco real (precisa de data/db/tutor.db)
 python -m eval.multiskill           # habilidade compartilhada (~6 min)

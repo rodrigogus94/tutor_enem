@@ -12,6 +12,7 @@ services:
     environment:
       DEMO_MODE: "${DEMO_MODE:-0}"
       DEMO_NO_IMAGES: "${DEMO_NO_IMAGES:-0}"      # 1 = não serve imagens de questões (link para a prova no Inep)
+      TUTOR_ALLOWED_HOSTS: "${TUTOR_ALLOWED_HOSTS:-}"   # só para hospedagem: endereço público da demo (D28)
       TUTOR_DB: "${TUTOR_DB:-/app/data/db/tutor.db}"   # para a demo pública: /app/data/db/demo.db (scripts/build_demo_db.py)
     volumes:
       - ./data:/app/data

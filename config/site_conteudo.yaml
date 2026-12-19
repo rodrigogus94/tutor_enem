@@ -1,0 +1,628 @@
+verificado_em: '2026-12-19'
+nota: 'Vídeos escolhidos por título e canal e verificados no oEmbed do YouTube (existem e permitem incorporação). Em 2026-12-18 o Rodrigo assistiu aos 42 e confirmou que tratam do assunto em que estão (`revisada: true`, `revisado_por: Rodrigo`). Não foram revisados por um professor, e a duração não foi anotada. Em 2026-12-19 foram acrescentados 15 assuntos novos, com 30 vídeos também verificados no oEmbed, que continuam marcados como "ainda não revisados" (`revisada: false`) até alguém assistir. Cada assunto tem um texto de apoio em `config/site_textos/`, escrito para este projeto e não revisado por um professor.'
+areas:
+- slug: matematica
+  assuntos:
+  - slug: porcentagem-juros
+    nome: Porcentagem e juros
+    descricao: Porcentagem de um valor, aumentos e descontos, variação percentual e juros.
+    habilidades:
+    - H3
+    - H4
+    aulas:
+    - titulo: 'Porcentagem e juros: do zero ao avançado'
+      youtube: elhxA-qB0-s
+      canal: Professor Lucas Marques - Assimilando a Matemática
+      titulo_video: 'REVISÃO ENEM 2026: PORCENTAGEM e JUROS do ZERO ao AVANÇADO | Aula 1'
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: 'Porcentagem no Enem: questões resolvidas'
+      youtube: HpKO7E2fqt0
+      canal: Escola de Números com Thyago Araujo
+      titulo_video: Porcentagem  no ENEM | Questões resolvidas
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: razao-proporcao
+    nome: Razão, proporção e regra de três
+    descricao: Razão entre grandezas, proporção, regra de três simples e composta e grandezas direta e inversamente proporcionais.
+    habilidades:
+    - H15
+    - H16
+    - H17
+    aulas:
+    - titulo: Razão, proporção e regra de três
+      youtube: RjaV8XhZYJQ
+      canal: Professor Victor Polillo - Matemática
+      titulo_video: Razão, Proporção e Regra de 3 - Matemática para Vestibular.
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Regra de três simples no Enem
+      youtube: 5jvYGGhiLWg
+      canal: Brasil Escola Oficial
+      titulo_video: Regra de Três Simples para o Enem - Brasil Escola
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: escalas-unidades
+    nome: Escalas e unidades de medida
+    descricao: Leitura de escalas em mapas e plantas e conversão entre unidades de comprimento, área, volume, massa e capacidade.
+    habilidades:
+    - H10
+    - H11
+    - H12
+    aulas:
+    - titulo: 'Escalas: aulão completo'
+      youtube: 0MmJxvxjq7M
+      canal: Prof. Caio - Matemática do ENEM
+      titulo_video: Tudo sobre ESCALA para o ENEM - AULÃO COMPLETO
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Transformações de unidades de medida
+      youtube: DJy93yz_wio
+      canal: Brasil Escola Oficial
+      titulo_video: Transformações de Unidades de Medida no Enem - Brasil Escola
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: funcao-1grau
+    nome: Funções do 1º grau
+    descricao: 'Função afim: lei de formação, gráfico, coeficientes, raiz e aplicações em situações do cotidiano.'
+    habilidades:
+    - H19
+    - H20
+    - H21
+    aulas:
+    - titulo: 'Função afim (1º grau): aulão'
+      youtube: hvuFvG24FdQ
+      canal: Professor Ferretto | ENEM e Vestibulares
+      titulo_video: 'AULÃO AO VIVO: FUNÇÃO AFIM - ENEM 2020 - Aula #11'
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: 'Função afim no Enem: questões resolvidas'
+      youtube: E5v4d0Q8pXU
+      canal: Escola de Números com Thyago Araujo
+      titulo_video: Função Afim no ENEM | Questões resolvidas
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: funcao-2grau
+    nome: Funções do 2º grau
+    descricao: 'Função quadrática: parábola, coeficientes, raízes, vértice e problemas de máximo e mínimo.'
+    habilidades:
+    - H19
+    - H20
+    - H21
+    aulas:
+    - titulo: 'Função quadrática: gráfico e parábola'
+      youtube: U9I1LFFcUkw
+      canal: Professor Ferretto | ENEM e Vestibulares
+      titulo_video: 'Função do Segundo Grau (Função Quadrática): Gráfico Parábola (Aula 6 de 9)'
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Função quadrática, Bhaskara e parábola no Enem
+      youtube: ZZO9jwHdl40
+      canal: Segue a Matemática
+      titulo_video: 'ENEM: FUNÇÃO QUADRÁTICA, EQUAÇÃO DO 2º GRAU, FÓRMULA DE BHÁSKARA, PLANO CARTESIANO E PARÁBOLA'
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: progressoes
+    nome: Progressões aritméticas e geométricas
+    descricao: 'Sequências com padrão: termo geral e soma de PA e PG, aplicadas a problemas de regularidade.'
+    habilidades:
+    - H2
+    - H19
+    aulas:
+    - titulo: Progressões aritméticas e geométricas (PA e PG)
+      youtube: oDuC3kY7hC8
+      canal: Filadd Brasil
+      titulo_video: 📚 Aula de Progressões Aritméticas e Geométricas (PA e PG) para o ENEM 2025 e vestibulares!
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Progressão geométrica no Enem
+      youtube: musTspI14_0
+      canal: TV Oficina
+      titulo_video: Progressão Geométrica PG Matemática no ENEM I
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: geometria-plana
+    nome: 'Geometria plana: áreas e perímetros'
+    descricao: Áreas e perímetros de triângulos, quadriláteros e círculo, e suas aplicações.
+    habilidades:
+    - H7
+    - H8
+    - H12
+    aulas:
+    - titulo: Área e perímetro de figuras planas
+      youtube: f2pzqgDgKQU
+      canal: Matemática & CIA
+      titulo_video: Área e Perímetro - Momento ENEM 14 - Geometria Plana
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: 'Áreas de figuras planas: questão do Enem'
+      youtube: fxVgNES1CRY
+      canal: Matemática com Rafa Jesus - Tá Lembrando?
+      titulo_video: 'Caiu no ENEM! Geometria plana: Áreas de figuras planas'
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: geometria-espacial
+    nome: 'Geometria espacial: prismas e cilindros'
+    descricao: 'Sólidos geométricos: área da superfície e volume de prismas e cilindros.'
+    habilidades:
+    - H6
+    - H7
+    - H8
+    - H12
+    aulas:
+    - titulo: Prismas e cilindros no Enem
+      youtube: KStpGtnPpps
+      canal: Brasil Escola Oficial
+      titulo_video: Prismas e Cilindros no Enem - Brasil Escola
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Principais prismas
+      youtube: VlpHM4Y1gvU
+      canal: Fique Tranquilo - Matemática com prof. Bruno
+      titulo_video: 'Geometria espacial (ENEM) - Aula 9: Principais Prismas'
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: analise-combinatoria
+    nome: Análise combinatória
+    descricao: 'Princípio fundamental da contagem e agrupamentos: quantas maneiras há de fazer algo.'
+    habilidades:
+    - H2
+    aulas:
+    - titulo: Princípio fundamental da contagem
+      youtube: 0kayGI7ldQ8
+      canal: Aprendi Matemática
+      titulo_video: 💡 Princípio Fundamental da Contagem - PFC (Análise Combinatória) | Matemática do ENEM       (parte1)
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: 'Princípio fundamental da contagem: questão do Enem'
+      youtube: dxk5UVbRopc
+      canal: Matemática com PH
+      titulo_video: Princípio Fundamental da Contagem - Questão do ENEM
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: graficos-tabelas
+    nome: Gráficos e tabelas
+    descricao: Leitura e interpretação de dados apresentados em gráficos e tabelas, e inferências a partir deles.
+    habilidades:
+    - H24
+    - H25
+    - H26
+    aulas:
+    - titulo: Dicas para questões com gráficos e tabelas
+      youtube: so_am2i9ZgU
+      canal: Proenem - Enem 2027
+      titulo_video: DICAS PARA RESOLVER QUESTÕES COM GRÁFICOS E TABELAS | Prof. Diego Viug
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Gráficos e tabelas (Competência 6 da Matriz)
+      youtube: Rv9GPi5jF3o
+      canal: ENEM por Mateus Prado
+      titulo_video: 'ENEM - MATEMÁTICA - AULA 01 - Competência 6: Gráficos e tabelas'
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: estatistica
+    nome: 'Estatística: média, moda e mediana'
+    descricao: Medidas de tendência central (média, moda e mediana) de um conjunto de dados.
+    habilidades:
+    - H27
+    - H28
+    aulas:
+    - titulo: 'Média, moda e mediana: revisão'
+      youtube: TBHsdCCXTuU
+      canal: Descomplica
+      titulo_video: 'Revisão ENEM 2026: Média, Moda e Mediana, Estatística e Gráficos | Caio de Britto'
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Média, moda e mediana no Enem
+      youtube: X5BUC6Lc8gw
+      canal: Dicasdemat Sandro Curió
+      titulo_video: ESTATÍSTICA ENEM I MÉDIA, MODA e MEDIANA
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: probabilidade
+    nome: Probabilidade
+    descricao: Chance de um evento, espaço amostral, regras do "e" e do "ou" e eventos independentes.
+    habilidades:
+    - H28
+    - H29
+    aulas:
+    - titulo: Probabilidade no Enem
+      youtube: 0pUhSVQrIZo
+      canal: Brasil Escola Oficial
+      titulo_video: Probabilidade no Enem - Brasil Escola
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: 'Probabilidade: aula completa'
+      youtube: WjonxRW7EBI
+      canal: Fabrício Pessoa
+      titulo_video: PROBABILIDADE - AULA COMPLETA - ENEM - FABRÍCIO PESSOA
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: exponencial-logaritmo
+    nome: Função exponencial e logaritmos
+    descricao: Função exponencial, crescimento e decaimento, juros compostos, definição e propriedades dos logaritmos e aplicações (pH, escalas).
+    habilidades:
+    - H19
+    - H20
+    - H21
+    aulas:
+    - titulo: 'Exponencial e logaritmo no Enem: como resolver'
+      youtube: TOkKxmbmRcs
+      canal: Brasil Escola Oficial
+      titulo_video: Como resolver questões de função exponencial no Enem? - Brasil Escola
+      revisada: false
+    - titulo: 'Logaritmo e exponencial: aula com questões do Enem'
+      youtube: mIQLgn0bMFU
+      canal: Prof. Caio - Matemática do ENEM
+      titulo_video: LIVE019 - Logaritmo e Exponencial - Matemática ENEM
+      revisada: false
+  - slug: trigonometria-triangulo
+    nome: Trigonometria no triângulo retângulo
+    descricao: Seno, cosseno e tangente, ângulos notáveis e aplicações em alturas, rampas e distâncias que não se medem diretamente.
+    habilidades:
+    - H7
+    - H8
+    - H12
+    aulas:
+    - titulo: Seno, cosseno e tangente
+      youtube: xkMKPDqPEjE
+      canal: Fique Tranquilo - Matemática com prof. Bruno
+      titulo_video: 'TRIGONOMETRIA NO TRIÂNGULO RETÂNGULO (ENEM) - Aula 1: Seno, cosseno e tangente'
+      revisada: false
+    - titulo: 'Trigonometria: questões do Enem'
+      youtube: QgDMJ0NPmL8
+      canal: Fique Tranquilo - Matemática com prof. Bruno
+      titulo_video: 'TRIGONOMETRIA NO TRIÂNGULO RETÂNGULO (ENEM) Aula 7: Questões do ENEM 🔥🔥🔥'
+      revisada: false
+  - slug: geometria-analitica
+    nome: 'Geometria analítica: ponto e reta'
+    descricao: 'Plano cartesiano: distância entre pontos, ponto médio, equação da reta, retas paralelas e perpendiculares, distância de ponto a reta e circunferência.'
+    habilidades:
+    - H6
+    - H8
+    aulas:
+    - titulo: 'Geometria analítica: estudo do ponto e da reta'
+      youtube: pbqRGHNjUsY
+      canal: Waldemática
+      titulo_video: 'GEOMETRIA ANALÍTICA: Estudo do Ponto e da Reta | Revisão ENEM + Questões Resolvidas (Vídeo 13/20)'
+      revisada: false
+    - titulo: Distância entre dois pontos
+      youtube: 6UbzRo5ooQQ
+      canal: Não Perca a Cabeça
+      titulo_video: 'Geometria Analítica: Distância entre Dois Pontos | Matemática #23 | prof. Maximvs | Enem'
+      revisada: false
+- slug: linguagens
+  assuntos:
+  - slug: interpretacao-textos
+    nome: Interpretação de textos
+    descricao: 'Compreender e interpretar textos verbais e não verbais: ideias centrais, inferências e relações de sentido.'
+    aulas:
+    - titulo: Compreensão e interpretação de texto
+      youtube: XsN0e_xPyNI
+      canal: Professor Noslen
+      titulo_video: Compreensão e Interpretação de Texto – Revisão ENEM [Prof. Noslen]
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Introdução à interpretação de texto
+      youtube: R-mCZpm9iTI
+      canal: MundoEdu ENEM
+      titulo_video: Introdução à interpretação - Mundo Português - ENEM
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: funcoes-linguagem
+    nome: Funções da linguagem
+    descricao: As seis funções (referencial, emotiva, poética, fática, conativa e metalinguística) e como reconhecê-las em textos.
+    aulas:
+    - titulo: 'Funções da linguagem: resumo'
+      youtube: WHTBn3Nc6O4
+      canal: Descomplica
+      titulo_video: 'Quais são as funções da Linguagem? - Resumo para o ENEM: Português | Descomplica'
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: 'Funções da linguagem: o que mais cai'
+      youtube: 0DsrlD3WQHM
+      canal: Professor Noslen
+      titulo_video: 'FUNÇÕES DA LINGUAGEM no ENEM: o que MAIS CAI NA PROVA - Teoria + exercícios'
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: variacao-linguistica
+    nome: Variação linguística
+    descricao: Variação histórica, regional, social e situacional da língua, norma culta e preconceito linguístico, e como o Enem cobra o tema.
+    aulas:
+    - titulo: Variações linguísticas no Enem
+      youtube: TtnJBWvECz0
+      canal: Portal do Enem
+      titulo_video: 'Linguagens no ENEM: Variações Linguísticas'
+      revisada: false
+    - titulo: Variações social, regional e temporal
+      youtube: BXe3cKC83CE
+      canal: Não Perca a Cabeça
+      titulo_video: 'Variações Linguísticas: Social, Regional e Temporal | Português e Linguagens #02 | Enem 2020'
+      revisada: false
+  - slug: figuras-linguagem
+    nome: Figuras de linguagem
+    descricao: Sentido denotativo e conotativo e as principais figuras de palavras, de pensamento, de sintaxe e de som, com foco no efeito de sentido.
+    aulas:
+    - titulo: Figuras de linguagem no Enem
+      youtube: ouVgU2H8Xyg
+      canal: Brasil Escola Oficial
+      titulo_video: Figuras de linguagem no Enem - Brasil Escola
+      revisada: false
+    - titulo: Figuras de linguagem mais cobradas no Enem
+      youtube: S8kdKKdwv6E
+      canal: Professor Noslen
+      titulo_video: FIGURAS DE LINGUAGEM mais COBRADAS NO ENEM + EXERCÍCIOS
+      revisada: false
+  - slug: modernismo-primeira-fase
+    nome: 'Modernismo: primeira fase (1922–1930)'
+    descricao: Semana de Arte Moderna, ruptura com o Parnasianismo, linguagem coloquial, nacionalismo crítico, Antropofagia e os principais autores.
+    aulas:
+    - titulo: 1ª fase do Modernismo no Enem
+      youtube: EidWKUcxEi4
+      canal: Brasil Escola Oficial
+      titulo_video: 'Literatura no Enem: 1ª Fase do Modernismo (Parte 1) - Brasil Escola'
+      revisada: false
+    - titulo: 'Modernismo: características da primeira fase'
+      youtube: NmIKmcdTxq4
+      canal: Scribs - Redação ENEM
+      titulo_video: Literatura - Modernismo Brasileiro - 1ª Geração - Características gerais da primeira fase | ENEM
+      revisada: false
+- slug: natureza
+  assuntos:
+  - slug: cinematica
+    nome: 'Cinemática: velocidade média'
+    descricao: Movimento, deslocamento, tempo e velocidade média, com problemas do cotidiano.
+    aulas:
+    - titulo: Velocidade média
+      youtube: zIxf6sox_hg
+      canal: Me Salva! ENEM
+      titulo_video: Me Salva! CIN01 - Velocidade Média
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: 'Velocidade média: conceito e fórmulas'
+      youtube: dJrTfWs7cN0
+      canal: Professor Edivan
+      titulo_video: Velocidade Média - Conceito e Fórmulas | Física do Zero | ENEM | Aula 01
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: ecologia-cadeias
+    nome: 'Ecologia: cadeias alimentares'
+    descricao: Níveis tróficos, cadeias e teias alimentares e fluxo de energia nos ecossistemas.
+    aulas:
+    - titulo: 'Ecologia: conceitos e cadeias alimentares'
+      youtube: _p9O7WoVyhw
+      canal: BemnaBIO
+      titulo_video: Enem 2023 - Biologia - Aula 8 - Ecologia - Conceitos e Cadeias Alimentares
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Cadeias e teias alimentares e relações ecológicas
+      youtube: PbhsV902j3M
+      canal: Professor Manoelzito
+      titulo_video: 'AULA - ECOLOGIA: Cadeias e Teias Alimentares/Relações Ecologógicas entre os Seres Vivos'
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: leis-newton
+    nome: 'Dinâmica: as leis de Newton'
+    descricao: Inércia, força resultante e aceleração, ação e reação, peso, normal e atrito, e como montar o diagrama de forças.
+    aulas:
+    - titulo: Leis de Newton no Enem
+      youtube: sjmKS1Bdwas
+      canal: Portal do Enem
+      titulo_video: Leis de Newton no ENEM - Física com Fabrício Alves
+      revisada: false
+    - titulo: Aplicação das leis de Newton
+      youtube: vZLju-c0VoI
+      canal: Não Perca a Cabeça
+      titulo_video: 'Aplicação das Leis de Newton | Física - aula #9 | prof. Yuri Alves | Extensivo Enem 2020 NPAC'
+      revisada: false
+  - slug: eletrodinamica
+    nome: 'Eletrodinâmica: circuitos, potência e consumo'
+    descricao: Corrente, tensão e resistência, leis de Ohm, potência e energia elétrica (kWh), associação de resistores em série e em paralelo.
+    aulas:
+    - titulo: 'Eletrodinâmica: Lei de Ohm, corrente e circuitos'
+      youtube: y_rpp8FT2fE
+      canal: Não Perca a Cabeça
+      titulo_video: 'Eletrodinâmica: Lei de Ohm, Corrente Elétrica, Resistor e Circuito Elétrico | Física #26 | Enem'
+      revisada: false
+    - titulo: Energia elétrica, potência e resistores
+      youtube: yEHp2zi4e74
+      canal: Exatas com Francisco Medeiros
+      titulo_video: 'Aula 3 - ENEM: Energia Elétrica, Potência e Resistores.'
+      revisada: false
+  - slug: estequiometria
+    nome: 'Estequiometria: cálculos em reações químicas'
+    descricao: Leis ponderais, mol e massa molar, balanceamento e cálculo das quantidades de reagentes e produtos, com limitante, pureza e rendimento.
+    aulas:
+    - titulo: Cálculo estequiométrico para o Enem
+      youtube: KqN4bDmt5TY
+      canal: Stoodi
+      titulo_video: 'QUÍMICA NO ENEM: CÁLCULO ESTEQUIOMÉTRICO MATADOR'
+      revisada: false
+    - titulo: Leis ponderais e cálculo estequiométrico
+      youtube: y-EWiwHLQKc
+      canal: Centro de Mídias Educacionais do Acre - CEMEAC
+      titulo_video: Pré-Enem - Química - Leis Ponderais - Cálculo Estequiométrico
+      revisada: false
+  - slug: genetica-mendel
+    nome: 'Genética: as leis de Mendel'
+    descricao: Genótipo e fenótipo, 1ª e 2ª leis de Mendel, quadro de Punnett, heredogramas, probabilidade e padrões de herança (codominância, ligada ao sexo).
+    aulas:
+    - titulo: Primeira lei de Mendel com questões
+      youtube: sn2WtXRH-cs
+      canal: Luix Nascimento Biologia
+      titulo_video: PRIMEIRA LEI DE MENDEL + Questões - Genética - Fácil de Aprender - ENEM - Luix Nascimento Biologia
+      revisada: false
+    - titulo: '1ª lei de Mendel: conceito e particularidades'
+      youtube: wfov7RjcM3U
+      canal: BIOLOGIA com o TUBARÃO
+      titulo_video: 1ª LEI DE MENDEL - Genética - Biologia com o Tubarão - Prof. Andrey Freire
+      revisada: false
+- slug: humanas
+  assuntos:
+  - slug: primeira-republica
+    nome: 'Brasil: Primeira República (1889–1930)'
+    descricao: 'A República Velha: Constituição de 1891, política do café com leite, coronelismo e revoltas do período.'
+    aulas:
+    - titulo: Primeira República (1889–1930)
+      youtube: a-8YrDLncwM
+      canal: Brasil Escola Oficial
+      titulo_video: Primeira República (1889-1930) - Brasil Escola
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: República oligárquica e política do café com leite
+      youtube: LdW-PhTK6B0
+      canal: Não Perca a Cabeça
+      titulo_video: 'Primeira República (Oligárquica) e Política do Café com Leite | História do Brasil #28 | Enem 2020'
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: urbanizacao-ambiente
+    nome: Urbanização e meio ambiente
+    descricao: 'Crescimento das cidades e seus problemas ambientais: ilhas de calor, inversão térmica, chuvas ácidas e segregação.'
+    aulas:
+    - titulo: Problemas ambientais urbanos
+      youtube: Ijxf5vvQgY4
+      canal: Brasil Escola Oficial
+      titulo_video: Problemas Ambientais Urbanos no Enem - Brasil Escola
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Urbanização
+      youtube: Dp0tVflXgUc
+      canal: areadoenem
+      titulo_video: Geografia ENEM - Urbanização - Aula 01
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: escravidao-brasil-colonial
+    nome: Escravidão no Brasil colonial
+    descricao: Do trabalho indígena ao tráfico africano, formas de resistência (quilombos), leis até a abolição em 1888 e o legado da escravidão.
+    aulas:
+    - titulo: Escravidão no Brasil
+      youtube: CUadm9Sh9Bw
+      canal: Brasil Escola Oficial
+      titulo_video: Escravidão no Brasil  - Brasil Escola
+      revisada: false
+    - titulo: 'Brasil Colônia: os africanos'
+      youtube: FDhD96eMjoU
+      canal: Brasil Escola Oficial
+      titulo_video: 'Brasil Colônia no Enem: Africanos - Brasil Escola'
+      revisada: false
+  - slug: era-vargas
+    nome: Era Vargas (1930–1945)
+    descricao: Governo Provisório, Constituição de 1934, Estado Novo, direitos trabalhistas e controle, industrialização e fim da ditadura.
+    aulas:
+    - titulo: Toda a Era Vargas em uma aula
+      youtube: fezEYzkg8z8
+      canal: Dr. Renato Palmeira | ENEM Medicina
+      titulo_video: (AULÃO ENEM 2026) TODA A ERA VARGAS EM APENAS UMA AULA
+      revisada: false
+    - titulo: Características do Estado Novo
+      youtube: NL72CE0h3co
+      canal: Prof. Luis Cleber
+      titulo_video: Principais características do ESTADO NOVO
+      revisada: false
+  - slug: revolucao-industrial
+    nome: Revolução Industrial
+    descricao: Origem na Inglaterra, as fases da industrialização, o mundo do trabalho, as classes sociais, as reações operárias e as consequências.
+    aulas:
+    - titulo: As fases da Revolução Industrial
+      youtube: cFmnvhr3vQw
+      canal: vaicairnoenem
+      titulo_video: Conheça as fases da Revolução Industrial para o Enem
+      revisada: false
+    - titulo: Revolução Industrial
+      youtube: EtUQxUqYQws
+      canal: Descomplica
+      titulo_video: Revolução Industrial
+      revisada: false
+- slug: redacao
+  assuntos:
+  - slug: competencias
+    nome: As cinco competências da redação
+    descricao: 'O que a banca avalia: norma culta, tema e tipo textual, argumentação, coesão e proposta de intervenção.'
+    competencias_redacao:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    aulas:
+    - titulo: As cinco competências da redação do Enem
+      youtube: TCdiXzPI8UI
+      canal: Toda Matéria
+      titulo_video: '5 competências da redação do ENEM: domine os critérios da correção'
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Conhecendo a redação e as competências avaliadas
+      youtube: AuELWBKawuM
+      canal: ENEM em curso
+      titulo_video: Conhecendo a redação do Enem e as 5 competências avaliadas - Aula 01
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: estrutura-texto
+    nome: Estrutura do texto dissertativo-argumentativo
+    descricao: Introdução, desenvolvimento e conclusão em um texto dissertativo-argumentativo.
+    competencias_redacao:
+    - 2
+    - 3
+    aulas:
+    - titulo: Estrutura do texto dissertativo-argumentativo
+      youtube: ZkxleE1VPes
+      canal: Canal Futura
+      titulo_video: Estrutura do texto dissertativo-argumentativo​ - Redação - Ensino Médio
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: Estrutura do texto na redação nota 1000
+      youtube: uJwZgtCd1b8
+      canal: Português de Sucesso
+      titulo_video: ESTRUTURA DO TEXTO DISSERTATIVO NA REDAÇÃO NOTA 1000
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: proposta-intervencao
+    nome: Proposta de intervenção
+    descricao: 'Como elaborar a proposta de intervenção: agente, ação, meio, finalidade e detalhamento (Competência 5).'
+    competencias_redacao:
+    - 5
+    aulas:
+    - titulo: Proposta de intervenção
+      youtube: R3zrHPb0gC4
+      canal: Brasil Escola Oficial
+      titulo_video: 'Redação no Enem: Proposta de Intervenção - Brasil Escola'
+      revisada: true
+      revisado_por: Rodrigo
+    - titulo: 'Proposta de intervenção completa: Competência 5'
+      youtube: zAYcJnpwSrw
+      canal: Estadão
+      titulo_video: 'Redação do Enem: como fazer uma proposta de intervenção completa; entenda a Competência 5'
+      revisada: true
+      revisado_por: Rodrigo
+  - slug: coesao-conectivos
+    nome: Coesão e conectivos
+    descricao: Coesão referencial e sequencial, conectivos por relação de sentido, uso entre parágrafos e erros que baixam a nota da Competência 4.
+    competencias_redacao:
+    - 4
+    aulas:
+    - titulo: O que é coesão textual
+      youtube: dkYCoffMk0g
+      canal: Não Perca a Cabeça
+      titulo_video: 'O que é COESÃO Textual? Como ligar os parágrafos da Redação | aula #14 | Maria Queiroga | Enem 2020'
+      revisada: false
+    - titulo: Conectivos para a redação do Enem
+      youtube: DYVjEjbn0wU
+      canal: Brasil Escola Oficial
+      titulo_video: Conectivos para a redação do Enem - Brasil Escola
+      revisada: false
+  - slug: repertorio-sociocultural
+    nome: Repertório sociocultural
+    descricao: O que é repertório legitimado, pertinente e produtivo, tipos de repertório, como usá-lo no parágrafo e como montar o seu banco.
+    competencias_redacao:
+    - 2
+    aulas:
+    - titulo: Como organizar o seu repertório sociocultural
+      youtube: NL420nFSFKo
+      canal: Juliana Moreira - Redação para o ENEM
+      titulo_video: COMO ORGANIZAR O SEU REPERTÓRIO SOCIOCULTURAL - REDAÇÃO ENEM
+      revisada: false
+    - titulo: Repertório sociocultural no Enem
+      youtube: SrJrI9AqzFQ
+      canal: Profinho
+      titulo_video: Repertório sociocultural Enem (veja logo)
+      revisada: false

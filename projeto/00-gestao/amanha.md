@@ -7,16 +7,18 @@ Prazo final: **segunda, 21/12/2026**. A lista abaixo vem de [pendencias.md](pend
   1. `docs: pesquisa de licença das provas (CC BY-ND 3.0 do portal), regra D26, rascunho de pedido ao Inep e lista do que fazer amanhã` (arquivos: `FONTES.md`, `DECISOES.md` e a pasta `projeto/`)
   2. `feat(demo): modo sem imagens de questões e banco público sem texto de prova` (arquivos: `src/tutor/web/`, `src/tutor/search.py`, `src/tutor/demo.py`, `scripts/serve.py`, `scripts/build_demo_db.py`, `docker-compose.yml`, `README.md`, `tests/test_web.py`, `tests/test_public_db.py`)
   Os dois commits terminam com a linha `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
-- [ ] `python -m pytest -q` na raiz com o `.venv`: esperado **todos passando** (334 na última vez).
+- [ ] `python -m pytest -q` na raiz com o `.venv`: esperado **todos passando** (345 na última vez).
 - [ ] **P15, abrir o app e usar** (20 a 30 min): `python scripts/serve.py --demo`, abrir http://127.0.0.1:8000 e seguir o "Roteiro para me testar" de [pendencias.md](pendencias.md) (Estudar, Plano, Provão, Redação, Buscar, Domínio). Olhe o layout em tela cheia e depois estreitando a janela até ~360 px. **Anote tudo que parecer estranho**, mesmo que pequeno.
 - [ ] **P12, imagens das questões**: abra 3 imagens de cada ano em `data/images/` (2020 a 2025) e confira se cada uma tem **uma questão só e completa**. A questão 180 foi um erro que só apareceu olhando.
 - [x] ~~Bloco 1 conferido pelo Rodrigo em 18/12 (tudo ok); melhorias visuais feitas no mesmo dia (ver diário). Se quiser repetir a conferência visual depois das melhorias, abra o app de novo.~~
+- [x] ~~P26, site de aulas: 42 vídeos revisados e aprovados pelo Rodrigo (18/12). Falta só, se quiser, anotar a duração de cada um.~~
+- [ ] **P31, vídeos novos do site** (30 vídeos de 15 assuntos, ver `site/testes/revisao-videos.md`): assistir, aprovar ou pedir troca, e dar uma lida nos textos de apoio.
 - [ ] **P16, Docker** (15 min): abra o Docker Desktop e rode `docker compose up --build`; abra http://127.0.0.1:8000 e depois `docker compose down`. Se der erro, copie a mensagem para mim.
 
 ## Bloco 2: decisões (cerca de 30 min). Eu não consigo decidir por você
 - [ ] **P4, licença do código**: MIT, Apache-2.0 ou GPL? (Para um projeto de portfólio, MIT ou Apache-2.0 são as escolhas comuns.) Me diga e eu coloco o arquivo `LICENSE` e a linha no README.
 - [ ] **P3 e P25, licença das provas**: leia a seção 5 de [pesquisa-licenca.md](../08-relatorios/pesquisa-licenca.md) e escolha a opção da demo (A confirmar com o Inep, B sem imagens, C, D). **Realisticamente o Inep não responde até segunda**, então a demo de segunda provavelmente será a opção B, **que eu já deixei pronta** (`DEMO_NO_IMAGES=1`, ver `demo-hospedada.md`); teste-a amanhã com `python scripts/build_demo_db.py` e `DEMO_MODE=1 DEMO_NO_IMAGES=1 TUTOR_DB=data/db/demo.db python scripts/serve.py`. Se quiser tentar a A, revise e envie o [pedido](../08-relatorios/pedido-autorizacao-inep.md) amanhã mesmo (você confere o canal oficial).
-- [ ] **P5, onde hospedar a demo**: escolha uma (Render parece o mais simples para Docker, mas confira o plano gratuito na página oficial). Sem decidir, a demo fica só no repositório e no vídeo.
+- [ ] **P5, onde hospedar a demo** (na hospedagem, defina `TUTOR_ALLOWED_HOSTS` com o endereço público; sem isso a API responde 400, D28): escolha uma (Render parece o mais simples para Docker, mas confira o plano gratuito na página oficial). Sem decidir, a demo fica só no repositório e no vídeo.
 - [ ] **P9, hora de entrega na segunda**: me diga, para eu planejar o sábado, o domingo e a manhã de segunda.
 
 ## Bloco 3: só se sobrar tempo (opcionais, cada um independente)

@@ -1,0 +1,1625 @@
+{
+  "versao": 1,
+  "gerado_em": "2026-12-19",
+  "verificado_em": "2026-12-19",
+  "meta": {
+    "matriz": {
+      "documento": "Matrizes de Referência do Enem (Inep/MEC, 2026)",
+      "endereco": "https://download.inep.gov.br/enem/outros_documentos/enem_matriz_de_referencia_v1.pdf (Matemática, páginas 15 a 18 do PDF)",
+      "licenca": "É permitida a reprodução total ou parcial desta publicação, desde que citada a fonte (Inep, ficha técnica, p. 4 do PDF)"
+    }
+  },
+  "areas": [
+    {
+      "slug": "linguagens",
+      "nome": "Linguagens",
+      "sigla_matriz": "LC",
+      "ordem": 1
+    },
+    {
+      "slug": "matematica",
+      "nome": "Matemática",
+      "sigla_matriz": "MT",
+      "ordem": 2
+    },
+    {
+      "slug": "natureza",
+      "nome": "Ciências da Natureza",
+      "sigla_matriz": "CN",
+      "ordem": 3
+    },
+    {
+      "slug": "humanas",
+      "nome": "Ciências Humanas",
+      "sigla_matriz": "CH",
+      "ordem": 4
+    },
+    {
+      "slug": "redacao",
+      "nome": "Redação",
+      "sigla_matriz": null,
+      "ordem": 5
+    }
+  ],
+  "habilidades": [
+    {
+      "area": "MT",
+      "codigo": "H1",
+      "competencia": 1,
+      "descricao": "Reconhecer, no contexto social, diferentes significados e representações dos números e operações — naturais, inteiros, racionais ou reais."
+    },
+    {
+      "area": "MT",
+      "codigo": "H2",
+      "competencia": 1,
+      "descricao": "Identificar padrões numéricos ou princípios de contagem."
+    },
+    {
+      "area": "MT",
+      "codigo": "H3",
+      "competencia": 1,
+      "descricao": "Resolver situação-problema envolvendo conhecimentos numéricos."
+    },
+    {
+      "area": "MT",
+      "codigo": "H4",
+      "competencia": 1,
+      "descricao": "Avaliar a razoabilidade de um resultado numérico na construção de argumentos sobre afirmações quantitativas."
+    },
+    {
+      "area": "MT",
+      "codigo": "H5",
+      "competencia": 1,
+      "descricao": "Avaliar propostas de intervenção na realidade utilizando conhecimentos numéricos."
+    },
+    {
+      "area": "MT",
+      "codigo": "H6",
+      "competencia": 2,
+      "descricao": "Interpretar a localização e a movimentação de pessoas/objetos no espaço tridimensional e sua representação no espaço bidimensional."
+    },
+    {
+      "area": "MT",
+      "codigo": "H7",
+      "competencia": 2,
+      "descricao": "Identificar características de figuras planas ou espaciais."
+    },
+    {
+      "area": "MT",
+      "codigo": "H8",
+      "competencia": 2,
+      "descricao": "Resolver situação-problema que envolva conhecimentos geométricos de espaço e forma."
+    },
+    {
+      "area": "MT",
+      "codigo": "H9",
+      "competencia": 2,
+      "descricao": "Utilizar conhecimentos geométricos de espaço e forma na seleção de argumentos propostos como solução de problemas do cotidiano."
+    },
+    {
+      "area": "MT",
+      "codigo": "H10",
+      "competencia": 3,
+      "descricao": "Identificar relações entre grandezas e unidades de medida."
+    },
+    {
+      "area": "MT",
+      "codigo": "H11",
+      "competencia": 3,
+      "descricao": "Utilizar a noção de escalas na leitura de representação de situação do cotidiano."
+    },
+    {
+      "area": "MT",
+      "codigo": "H12",
+      "competencia": 3,
+      "descricao": "Resolver situação-problema que envolva medidas de grandezas."
+    },
+    {
+      "area": "MT",
+      "codigo": "H13",
+      "competencia": 3,
+      "descricao": "Avaliar o resultado de uma medição na construção de um argumento consistente."
+    },
+    {
+      "area": "MT",
+      "codigo": "H14",
+      "competencia": 3,
+      "descricao": "Avaliar proposta de intervenção na realidade utilizando conhecimentos geométricos relacionados a grandezas e medidas."
+    },
+    {
+      "area": "MT",
+      "codigo": "H15",
+      "competencia": 4,
+      "descricao": "Identificar a relação de dependência entre grandezas."
+    },
+    {
+      "area": "MT",
+      "codigo": "H16",
+      "competencia": 4,
+      "descricao": "Resolver situação-problema envolvendo a variação de grandezas, direta ou inversamente proporcionais."
+    },
+    {
+      "area": "MT",
+      "codigo": "H17",
+      "competencia": 4,
+      "descricao": "Analisar informações envolvendo a variação de grandezas como recurso para a construção de argumentação."
+    },
+    {
+      "area": "MT",
+      "codigo": "H18",
+      "competencia": 4,
+      "descricao": "Avaliar propostas de intervenção na realidade envolvendo variação de grandezas."
+    },
+    {
+      "area": "MT",
+      "codigo": "H19",
+      "competencia": 5,
+      "descricao": "Identificar representações algébricas que expressem a relação entre grandezas."
+    },
+    {
+      "area": "MT",
+      "codigo": "H20",
+      "competencia": 5,
+      "descricao": "Interpretar gráfico cartesiano que represente relações entre grandezas."
+    },
+    {
+      "area": "MT",
+      "codigo": "H21",
+      "competencia": 5,
+      "descricao": "Resolver situação-problema cuja modelagem envolva conhecimentos algébricos."
+    },
+    {
+      "area": "MT",
+      "codigo": "H22",
+      "competencia": 5,
+      "descricao": "Utilizar conhecimentos algébricos/geométricos como recurso para a construção de argumentação."
+    },
+    {
+      "area": "MT",
+      "codigo": "H23",
+      "competencia": 5,
+      "descricao": "Avaliar propostas de intervenção na realidade utilizando conhecimentos algébricos."
+    },
+    {
+      "area": "MT",
+      "codigo": "H24",
+      "competencia": 6,
+      "descricao": "Utilizar informações expressas em gráficos ou tabelas para fazer inferências."
+    },
+    {
+      "area": "MT",
+      "codigo": "H25",
+      "competencia": 6,
+      "descricao": "Resolver problema com dados apresentados em tabelas ou gráficos."
+    },
+    {
+      "area": "MT",
+      "codigo": "H26",
+      "competencia": 6,
+      "descricao": "Analisar informações expressas em gráficos ou tabelas como recurso para a construção de argumentos."
+    },
+    {
+      "area": "MT",
+      "codigo": "H27",
+      "competencia": 7,
+      "descricao": "Calcular medidas de tendência central ou de dispersão de um conjunto de dados expressos em uma tabela de frequências de dados agrupados (não em classes) ou em gráficos."
+    },
+    {
+      "area": "MT",
+      "codigo": "H28",
+      "competencia": 7,
+      "descricao": "Resolver situação-problema que envolva conhecimentos de estatística e probabilidade."
+    },
+    {
+      "area": "MT",
+      "codigo": "H29",
+      "competencia": 7,
+      "descricao": "Utilizar conhecimentos de estatística e probabilidade como recurso para a construção de argumentação."
+    },
+    {
+      "area": "MT",
+      "codigo": "H30",
+      "competencia": 7,
+      "descricao": "Avaliar propostas de intervenção na realidade utilizando conhecimentos de estatística e probabilidade."
+    }
+  ],
+  "assuntos": [
+    {
+      "area": "matematica",
+      "slug": "porcentagem-juros",
+      "nome": "Porcentagem e juros",
+      "descricao": "Porcentagem de um valor, aumentos e descontos, variação percentual e juros.",
+      "texto": "## O que é porcentagem\nPorcentagem é uma razão com denominador 100. Dizer 25% é dizer \"25 em cada 100\", ou 25/100 = 0,25. Quase toda questão do Enem sobre o tema se resolve em dois passos: transformar a porcentagem em número decimal e multiplicar pelo valor de referência (a **base**).\n\nExemplo: 15% de R$ 240 é 0,15 × 240 = R$ 36.\n\n## Aumentos e descontos: o fator de multiplicação\nEm vez de calcular o aumento e somar, multiplique direto pelo fator:\n\n- Aumento de 20%: fator 1 + 0,20 = **1,20**.\n- Desconto de 15%: fator 1 − 0,15 = **0,85**.\n\nUma camiseta de R$ 80 com 25% de desconto custa 80 × 0,75 = R$ 60. Se o preço de R$ 60 sobe 10%, passa a custar 60 × 1,10 = R$ 66.\n\n> Variações sucessivas não se somam, elas se multiplicam. Um aumento de 10% seguido de um desconto de 10% não devolve o valor original: 1,10 × 0,90 = 0,99, ou seja, o valor final é 1% menor.\n\n## Variação percentual\nPara saber quanto algo variou em relação ao valor inicial:\n\nvariação = (valor final − valor inicial) ÷ valor inicial\n\nSe o preço foi de R$ 80 para R$ 100, a variação é 20 ÷ 80 = 0,25, isto é, 25% de aumento. Repare que a base é sempre o valor **inicial**. Se o preço voltasse de R$ 100 para R$ 80, a queda seria de 20 ÷ 100 = 20%, e não de 25%.\n\n## Juros simples e juros compostos\nJuros são o \"aluguel\" do dinheiro. Com capital C, taxa i (em decimal) e tempo t:\n\n- **Juros simples:** os juros incidem sempre sobre o capital inicial. J = C · i · t e o montante é M = C · (1 + i · t). O valor cresce em progressão aritmética.\n- **Juros compostos:** os juros de cada período entram na base do período seguinte (\"juros sobre juros\"). M = C · (1 + i)^t. O valor cresce em progressão geométrica.\n\nExemplo: R$ 1.000 a 10% ao mês durante 3 meses. Nos juros simples, M = 1.000 · (1 + 0,10 · 3) = R$ 1.300. Nos compostos, M = 1.000 · 1,1³ = R$ 1.331.\n\nNa vida real (cartão, financiamento, poupança), os juros costumam ser compostos. Quando o Enem pede uma potência difícil, ele normalmente fornece o valor no enunciado.\n\n## Pontos de atenção nas questões\n- Descubra **sobre qual valor** a porcentagem é calculada. É a pegadinha mais comum.\n- Taxa e tempo precisam estar na mesma unidade (ao mês com meses, ao ano com anos).\n- **Pontos percentuais** não são o mesmo que porcentagem: ir de 10% para 12% é um aumento de 2 pontos percentuais, mas de 20% em termos relativos.\n- Em \"desconto para pagamento à vista\" e \"acréscimo no parcelamento\", escreva o fator e monte a equação.\n\n## Como estudar\nTreine converter porcentagem em fator de multiplicação sem pensar. Depois resolva questões de variações sucessivas e de comparação entre juros simples e compostos. Ao conferir a resposta, verifique se o resultado faz sentido: um desconto nunca deixa o valor maior que o original.",
+      "ordem": 1,
+      "habilidades": [
+        "H3",
+        "H4"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "razao-proporcao",
+      "nome": "Razão, proporção e regra de três",
+      "descricao": "Razão entre grandezas, proporção, regra de três simples e composta e grandezas direta e inversamente proporcionais.",
+      "texto": "## Razão e proporção\n**Razão** é a comparação entre duas grandezas por divisão: a ÷ b (ou a/b). Velocidade média (km por hora), densidade (g por cm³) e escala de um mapa são razões. **Proporção** é a igualdade entre duas razões: a/b = c/d. Nela vale que o produto dos \"meios\" é igual ao produto dos \"extremos\": a · d = b · c.\n\n## Grandezas diretamente proporcionais\nDuas grandezas são diretamente proporcionais quando, ao multiplicar uma por um número, a outra fica multiplicada pelo mesmo número. Se 3 kg de arroz custam R$ 21, 6 kg custam R$ 42. A razão entre elas (o preço por quilo) é constante.\n\n## Grandezas inversamente proporcionais\nSão inversamente proporcionais quando, ao multiplicar uma por um número, a outra fica dividida por ele. Se 6 operários fazem uma obra em 12 dias, 12 operários (o dobro) fazem em 6 dias (a metade). Aqui é o **produto** que fica constante: 6 · 12 = 12 · 6.\n\n## Regra de três simples\nMonte uma tabela com as duas grandezas, ponha a incógnita no lugar certo e decida se a relação é direta ou inversa.\n\n- **Direta:** multiplique em cruz. Se 4 litros de tinta cobrem 30 m², quantos metros quadrados 10 litros cobrem? 4/10 = 30/x, então x = 75 m².\n- **Inversa:** inverta uma das razões. Se um carro a 60 km/h faz um trajeto em 3 h, a 90 km/h ele leva x horas. Como velocidade e tempo são inversas, 60/90 = x/3, então x = 2 h.\n\n## Regra de três composta\nQuando há três ou mais grandezas, compare **cada uma** com a grandeza da incógnita, mantendo as outras fixas, para decidir se é direta ou inversa.\n\nExemplo: 4 máquinas produzem 600 peças em 5 dias. Quantas peças 6 máquinas produzem em 10 dias? Peças são diretamente proporcionais ao número de máquinas e ao número de dias, então 600 × (6/4) × (10/5) = 600 × 1,5 × 2 = 1.800 peças.\n\n## Divisão proporcional\nPara dividir 900 em partes proporcionais a 2 e 3, some as partes (2 + 3 = 5), calcule o valor de cada parte (900 ÷ 5 = 180) e multiplique: 2 × 180 = 360 e 3 × 180 = 540. É o raciocínio de dividir lucro entre sócios conforme o que cada um investiu.\n\n## Pontos de atenção\n- Antes de multiplicar, pergunte: \"se uma grandeza aumenta, a outra aumenta ou diminui?\".\n- Confira as unidades (horas e minutos, metros e centímetros) antes de montar a regra.\n- Nem toda relação é proporcional. A idade de uma pessoa e a sua altura, por exemplo, não são.\n- Use a estimativa para checar: se mais máquinas produzem mais peças, a resposta tem de ser maior que 600.\n\n## Como estudar\nResolva problemas curtos classificando a relação como direta ou inversa antes de calcular. Depois passe para a regra composta e para problemas que misturam escala, velocidade e densidade, que o Enem adora combinar.",
+      "ordem": 2,
+      "habilidades": [
+        "H15",
+        "H16",
+        "H17"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "escalas-unidades",
+      "nome": "Escalas e unidades de medida",
+      "descricao": "Leitura de escalas em mapas e plantas e conversão entre unidades de comprimento, área, volume, massa e capacidade.",
+      "texto": "## Escala: a razão entre o desenho e a realidade\nEscala é a razão entre uma medida no desenho (mapa, planta, maquete) e a medida real correspondente, as duas na **mesma unidade**. A escala 1 : 50.000 diz que 1 cm no mapa representa 50.000 cm na realidade, ou seja, 500 m.\n\nPasso a passo para um problema típico:\n\n1. Meça no desenho (digamos, 4 cm).\n2. Multiplique pela escala (4 × 50.000 = 200.000 cm).\n3. Converta para a unidade pedida (200.000 cm = 2.000 m = 2 km).\n\n> Escala é razão de **comprimentos**. Se as medidas lineares são multiplicadas por k, as áreas ficam multiplicadas por k² e os volumes por k³. Numa maquete 1 : 100, um comprimento é 100 vezes menor, mas uma área é 10.000 vezes menor.\n\n## Conversões de comprimento, massa e capacidade\n- Comprimento: 1 km = 1.000 m; 1 m = 100 cm; 1 cm = 10 mm.\n- Massa: 1 t = 1.000 kg; 1 kg = 1.000 g; 1 g = 1.000 mg.\n- Capacidade: 1 L = 1.000 mL.\n\nPara ir de uma unidade maior para uma menor, multiplique. No sentido contrário, divida.\n\n## Área e volume: o cuidado com os expoentes\nComo a área tem duas dimensões, o fator de conversão é elevado ao quadrado:\n\n- 1 m² = 100 × 100 = 10.000 cm².\n- 1 km² = 1.000 × 1.000 = 1.000.000 m².\n- 1 hectare (ha) = 10.000 m².\n\nNo volume, o fator é elevado ao cubo: 1 m³ = 100 × 100 × 100 = 1.000.000 cm³. E há a ponte entre volume e capacidade: **1 dm³ = 1 L**, portanto 1 m³ = 1.000 L e 1 cm³ = 1 mL.\n\n## Exemplos\n- Uma sala aparece com 5 cm por 4 cm numa planta de escala 1 : 100. As medidas reais são 5 m e 4 m, e a área real é 20 m².\n- Uma caixa-d'água de 2 m³ comporta 2.000 litros.\n- Um terreno de 3 hectares tem 30.000 m².\n\n## Outras escalas e unidades do dia a dia\nO Enem também cobra unidades de informática (1 byte = 8 bits; 1 KB ≈ 1.000 bytes na linguagem comum, 1.024 na computação), de tempo (1 h = 60 min = 3.600 s) e de velocidade (para converter km/h em m/s, divida por 3,6; 72 km/h = 20 m/s). Quando houver mais de uma unidade no problema, converta tudo antes de calcular.\n\n## Pontos de atenção\n- Escrever tudo em uma única unidade antes de usar a escala evita a maioria dos erros.\n- Não se esqueça de elevar o fator ao quadrado ou ao cubo em área e volume.\n- Numa escala como 1 : 25.000, o segundo número é sempre a medida real; quanto maior ele, menor o detalhe do mapa.\n\n## Como estudar\nMonte uma tabelinha de conversões e treine até ela ficar automática. Em seguida, resolva questões que partem de uma medida no mapa e pedem uma distância, uma área ou um volume reais.",
+      "ordem": 3,
+      "habilidades": [
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "funcao-1grau",
+      "nome": "Funções do 1º grau",
+      "descricao": "Função afim: lei de formação, gráfico, coeficientes, raiz e aplicações em situações do cotidiano.",
+      "texto": "## A ideia central\nUma função do 1º grau (ou função afim) tem a forma **f(x) = ax + b**, com a ≠ 0. Ela descreve situações em que uma grandeza varia a uma **taxa constante**: a cada unidade a mais em x, f(x) aumenta (ou diminui) sempre o mesmo valor.\n\n## O que cada coeficiente significa\n- **a** (coeficiente angular): é a taxa de variação, a \"inclinação\" da reta. Se a > 0, a função é crescente; se a < 0, é decrescente.\n- **b** (coeficiente linear): é o valor inicial, f(0) = b. No gráfico, é o ponto em que a reta cruza o eixo y.\n- **Raiz (ou zero):** é o x em que f(x) = 0, ou seja, x = −b/a. No gráfico, é onde a reta cruza o eixo x.\n\nO gráfico é sempre uma **reta**. Se b = 0, a função é linear e a reta passa pela origem, como na proporcionalidade direta.\n\n## Como montar a lei a partir de dados\nCom dois pontos (x₁, y₁) e (x₂, y₂), calcule a = (y₂ − y₁) ÷ (x₂ − x₁) e depois ache b substituindo um dos pontos.\n\nExemplo: uma corrida de táxi custa R$ 5,00 de bandeirada mais R$ 2,50 por quilômetro. A função é C(x) = 2,5x + 5. Para 12 km, C = 2,5 · 12 + 5 = R$ 35,00. Aqui 2,5 é a taxa (preço por km) e 5 é o valor inicial.\n\n## Comparando duas situações\nPara saber quando dois planos custam o mesmo valor, iguale as funções. Plano A: 30 + 0,5x; plano B: 10 + 1,0x. Igualando, 30 + 0,5x = 10 + x e então x = 40. Abaixo de 40 unidades o plano B é mais barato; acima, o plano A compensa. No gráfico, é o ponto onde as retas se cruzam.\n\n## Leitura de gráficos\n- O ponto onde a reta cruza o eixo y mostra o valor inicial.\n- Quanto mais inclinada a reta, maior o módulo de a.\n- Duas retas paralelas têm o mesmo coeficiente angular.\n- Um trecho horizontal significa que a grandeza ficou constante.\n\n## Pontos de atenção\n- Confira o **domínio**: tempo, quantidade e distância normalmente só aceitam valores não negativos, e muitas vezes só inteiros.\n- Atenção às unidades do enunciado (reais por mês, litros por minuto) ao interpretar o coeficiente a.\n- Preste atenção em funções definidas por partes: uma tarifa pode mudar de valor depois de certa quantidade.\n\n## Como estudar\nTreine passar do texto para a lei (identificar o valor fixo e a taxa) e da lei para o gráfico. Depois resolva problemas de comparação entre planos e de pontos de interseção, muito cobrados no Enem.",
+      "ordem": 4,
+      "habilidades": [
+        "H19",
+        "H20",
+        "H21"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "funcao-2grau",
+      "nome": "Funções do 2º grau",
+      "descricao": "Função quadrática: parábola, coeficientes, raízes, vértice e problemas de máximo e mínimo.",
+      "texto": "## A ideia central\nA função do 2º grau (ou quadrática) tem a forma **f(x) = ax² + bx + c**, com a ≠ 0. Seu gráfico é uma **parábola**. Ela aparece em lançamentos de objetos, áreas, lucro e qualquer situação em que algo cresce até certo ponto e depois decresce (ou o contrário).\n\n## O que os coeficientes dizem sobre o gráfico\n- **a > 0:** concavidade voltada para cima; a função tem um valor **mínimo**.\n- **a < 0:** concavidade voltada para baixo; a função tem um valor **máximo**.\n- **c:** é o ponto em que a parábola corta o eixo y, pois f(0) = c.\n- **Eixo de simetria:** a parábola é simétrica em relação à reta vertical que passa pelo vértice.\n\n## Raízes e discriminante\nAs raízes são os valores de x em que f(x) = 0, calculadas pela fórmula de Bhaskara:\n\nx = (−b ± √Δ) ÷ (2a), com **Δ = b² − 4ac**.\n\n- Δ > 0: duas raízes reais diferentes (a parábola cruza o eixo x em dois pontos).\n- Δ = 0: uma raiz (a parábola toca o eixo x no vértice).\n- Δ < 0: nenhuma raiz real (a parábola não toca o eixo x).\n\nRelações úteis: a soma das raízes é −b/a e o produto é c/a. Elas permitem achar raízes sem Bhaskara, quando são números inteiros simples.\n\n## Vértice: máximos e mínimos\nO vértice é o ponto de máximo ou de mínimo:\n\n- xᵥ = −b ÷ (2a)\n- yᵥ = −Δ ÷ (4a)\n\nÉ a ferramenta central dos problemas de otimização. Exemplo: com 20 m de tela, quer-se cercar um retângulo de área máxima. Se um lado mede x, o outro mede 10 − x, e a área é A(x) = x(10 − x) = −x² + 10x. O vértice está em x = 5, e a área máxima é 25 m² (um quadrado de lado 5 m).\n\n## Exemplo de lançamento\nA altura de uma bola é h(t) = −5t² + 20t (h em metros, t em segundos). As raízes são t = 0 e t = 4: a bola sai do chão e volta ao chão 4 s depois. O vértice está em t = 2 s, e a altura máxima é h(2) = −20 + 40 = 20 m.\n\n## Pontos de atenção\n- Leia bem a pergunta: ela pede o **valor de x** que maximiza (xᵥ) ou o **valor máximo** da função (yᵥ)?\n- Ao resolver, verifique se as raízes fazem sentido (tempo ou comprimento negativos são descartados).\n- Quando a parábola é dada por gráfico, o vértice e as raízes podem ser lidos direto, sem calcular.\n\n## Como estudar\nDomine a fórmula do vértice e a leitura do gráfico, que resolvem a maior parte das questões. Depois, pratique problemas de máximo e mínimo (área, receita, lucro) e de trajetória.",
+      "ordem": 5,
+      "habilidades": [
+        "H19",
+        "H20",
+        "H21"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "progressoes",
+      "nome": "Progressões aritméticas e geométricas",
+      "descricao": "Sequências com padrão: termo geral e soma de PA e PG, aplicadas a problemas de regularidade.",
+      "texto": "## Sequências com padrão\nUma progressão é uma sequência em que cada termo se relaciona com o anterior por uma regra fixa. No Enem, aparecem em problemas de regularidade: degraus, prestações, populações, depósitos e padrões geométricos.\n\n## Progressão aritmética (PA)\nEm uma PA, cada termo é o anterior **somado** a um valor constante r, a razão.\n\n- Termo geral: **aₙ = a₁ + (n − 1) · r**.\n- Soma dos n primeiros termos: **Sₙ = (a₁ + aₙ) · n ÷ 2**.\n\nExemplo: na PA 3, 7, 11, 15, … a razão é 4. O 10º termo é 3 + 9 · 4 = 39 e a soma dos 10 primeiros é (3 + 39) · 10 ÷ 2 = 210.\n\nPropriedade útil: em uma PA, cada termo é a média aritmética dos vizinhos. Para somar termos igualmente espaçados de um extremo ao outro, a soma do primeiro com o último é igual à do segundo com o penúltimo, e assim por diante.\n\n## Progressão geométrica (PG)\nEm uma PG, cada termo é o anterior **multiplicado** por um valor constante q, a razão.\n\n- Termo geral: **aₙ = a₁ · qⁿ⁻¹**.\n- Soma dos n primeiros termos (q ≠ 1): **Sₙ = a₁ · (qⁿ − 1) ÷ (q − 1)**.\n- Soma infinita, quando |q| < 1: S = a₁ ÷ (1 − q).\n\nExemplo: na PG 2, 6, 18, … a razão é 3 e o 5º termo é 2 · 3⁴ = 162. Propriedade útil: o quadrado de um termo é o produto dos vizinhos (6² = 2 · 18).\n\n## A ligação com as funções\n- Uma **PA** é uma função afim definida nos números naturais: cresce sempre o mesmo valor. É o modelo dos juros simples.\n- Uma **PG** é uma função exponencial definida nos naturais: cresce sempre o mesmo fator. É o modelo dos juros compostos, de uma população que dobra e da desvalorização de um bem.\n\n## Como reconhecer qual usar\n- \"Aumenta R$ 50 por mês\", \"a cada degrau sobe 18 cm\": **soma** o mesmo valor, é PA.\n- \"Dobra a cada hora\", \"perde 10% do valor a cada ano\": **multiplica** pelo mesmo fator, é PG.\n\n## Pontos de atenção\n- Cuidado com a contagem: o termo de número n usa (n − 1) passos a partir do primeiro.\n- Quando o enunciado fala em \"o primeiro dia\" ou \"o ano zero\", defina qual é o a₁ antes de aplicar a fórmula.\n- Em problemas de padrões com figuras, monte uma tabela com a posição e a quantidade de elementos para descobrir se o padrão é aritmético ou geométrico.\n\n## Como estudar\nMemorize as duas fórmulas do termo geral e da soma da PA, e a do termo geral da PG. Depois treine reconhecer o padrão em textos, tabelas e figuras antes de qualquer conta.",
+      "ordem": 6,
+      "habilidades": [
+        "H2",
+        "H19"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "geometria-plana",
+      "nome": "Geometria plana: áreas e perímetros",
+      "descricao": "Áreas e perímetros de triângulos, quadriláteros e círculo, e suas aplicações.",
+      "texto": "## O que a geometria plana cobra\nNo Enem, a geometria plana aparece em problemas práticos: quanto de piso, tinta ou cerca é necessário, qual terreno é maior, quanto custa cobrir uma região. Quase tudo se resolve com **áreas** e **perímetros**, quase sempre combinando figuras simples.\n\n## Perímetro e área das figuras principais\nPerímetro é a soma dos lados (o \"contorno\"); área é a medida da superfície.\n\n- **Retângulo:** A = base × altura; P = 2 · (base + altura).\n- **Quadrado:** A = lado²; P = 4 · lado.\n- **Paralelogramo:** A = base × altura (a altura é perpendicular à base, não o lado inclinado).\n- **Triângulo:** A = base × altura ÷ 2.\n- **Trapézio:** A = (base maior + base menor) × altura ÷ 2.\n- **Losango:** A = diagonal maior × diagonal menor ÷ 2.\n- **Círculo:** A = π · r²; comprimento da circunferência C = 2 · π · r.\n- **Setor circular:** A = (α ÷ 360°) · π · r², sendo α o ângulo central.\n\n## Triângulos: Pitágoras e semelhança\nNo triângulo retângulo vale o **teorema de Pitágoras**: a² = b² + c², em que a é a hipotenusa (o lado oposto ao ângulo reto). O triângulo equilátero de lado ℓ tem altura ℓ√3 ÷ 2 e área ℓ²√3 ÷ 4.\n\nDois triângulos são **semelhantes** quando têm os mesmos ângulos; nesse caso os lados são proporcionais. Isso resolve problemas de sombras, postes e rampas: se uma pessoa de 1,8 m projeta sombra de 1,2 m no mesmo instante em que um poste projeta 4 m, a altura do poste é x/4 = 1,8/1,2, então x = 6 m.\n\n## Figuras compostas\nPara figuras irregulares, **decomponha** em figuras conhecidas e some as áreas, ou **subtraia** uma região de outra maior. Um jardim em forma de \"L\" é um retângulo grande menos um retângulo pequeno. Uma praça com canteiro circular é a área do terreno menos a área do círculo.\n\n## Exemplo\nUm terreno retangular de 20 m por 30 m será cercado e gramado. Para a cerca, usa-se o perímetro: 2 · (20 + 30) = 100 m. Para a grama, usa-se a área: 20 · 30 = 600 m². Perímetro e área são perguntas diferentes, e o erro mais comum é trocar uma pela outra.\n\n## Pontos de atenção\n- Use a **altura**, não o lado inclinado, nas fórmulas do triângulo, do paralelogramo e do trapézio.\n- Se o enunciado fornece o valor de π (3 ou 3,14), use exatamente esse valor.\n- Converta tudo para a mesma unidade antes de calcular, lembrando que a área usa o fator ao quadrado.\n- Em problemas de ladrilhos e pisos, divida a área total pela área de uma peça e depois pense em perdas e arredondamento para cima.\n\n## Como estudar\nMonte uma folha com as fórmulas e desenhe a figura em todo problema, marcando as medidas dadas. Treine decompor figuras compostas e aplicar semelhança e Pitágoras, que são as ferramentas mais combinadas com área.",
+      "ordem": 7,
+      "habilidades": [
+        "H7",
+        "H8",
+        "H12"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "geometria-espacial",
+      "nome": "Geometria espacial: prismas e cilindros",
+      "descricao": "Sólidos geométricos: área da superfície e volume de prismas e cilindros.",
+      "texto": "## Sólidos e as grandezas que importam\nA geometria espacial estuda figuras no espaço. Duas grandezas aparecem o tempo todo no Enem: o **volume** (quanto o sólido comporta) e a **área da superfície** (quanto material é preciso para revesti-lo, pintá-lo ou embalá-lo).\n\n## Prismas\nUm prisma tem duas bases iguais e paralelas e faces laterais retangulares (nos prismas retos). Vale a regra geral:\n\n- **Volume = área da base × altura** (V = A_b · h).\n- **Área total = área lateral + 2 × área da base**.\n\nCasos importantes:\n\n- **Paralelepípedo (caixa) de dimensões a, b, c:** V = a · b · c; A = 2 · (ab + ac + bc).\n- **Cubo de aresta a:** V = a³; A = 6a².\n\n## Cilindro\nO cilindro tem duas bases circulares de raio r e altura h.\n\n- Volume: **V = π · r² · h** (mesma regra: área da base vezes altura).\n- Área lateral: A_l = 2 · π · r · h (um retângulo de lados 2πr e h, se o cilindro for \"aberto\").\n- Área total: A_t = 2 · π · r · (r + h).\n\nExemplo: um reservatório cilíndrico com raio 0,5 m e altura 2 m tem volume π · 0,25 · 2 = 0,5π ≈ 1,57 m³, ou cerca de 1.570 litros.\n\n## Volume e capacidade\nComo 1 dm³ = 1 litro, um volume em m³ vezes 1.000 dá a capacidade em litros. Uma caixa de 2 m × 1,5 m × 1 m tem 3 m³ e comporta 3.000 L. Essa conversão aparece em problemas de caixas-d'água, piscinas e tanques.\n\n## Para ir além dos prismas e cilindros\nOutros sólidos que o Enem também usa:\n\n- Pirâmide: V = A_b · h ÷ 3.\n- Cone: V = π · r² · h ÷ 3.\n- Esfera: V = 4 · π · r³ ÷ 3 e área da superfície 4 · π · r².\n\nVeja que a pirâmide e o cone são \"um terço\" do prisma e do cilindro de mesma base e altura.\n\n## Como a escala afeta volumes\nSe todas as medidas lineares de um sólido são multiplicadas por k, a área da superfície fica multiplicada por k² e o volume por **k³**. Um tanque com o dobro do comprimento, da largura e da altura comporta 8 vezes mais.\n\n## Pontos de atenção\n- Identifique **qual é a base** e **qual é a altura** (perpendicular à base) antes de calcular.\n- Quando o líquido ocupa parte do recipiente, calcule o volume só da parte ocupada (altura do nível, não a altura total).\n- Pergunte-se se o enunciado pede área (revestimento, tinta, embalagem) ou volume (capacidade, quantidade de material).\n- Se um sólido é colocado dentro de um recipiente com água, o nível sobe porque o volume deslocado é igual ao volume do sólido.\n\n## Como estudar\nDesenhe o sólido em perspectiva e destaque a base. Memorize \"volume = área da base × altura\" e treine as conversões de m³ para litros. Depois resolva problemas de sólidos compostos e de líquidos em recipientes.",
+      "ordem": 8,
+      "habilidades": [
+        "H6",
+        "H7",
+        "H8",
+        "H12"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "analise-combinatoria",
+      "nome": "Análise combinatória",
+      "descricao": "Princípio fundamental da contagem e agrupamentos: quantas maneiras há de fazer algo.",
+      "texto": "## Contar sem listar\nA análise combinatória ensina a descobrir **quantas possibilidades** existem sem precisar escrever todas. É a base da probabilidade e aparece em senhas, placas, comissões, filas, anagramas e cardápios.\n\n## Princípio fundamental da contagem\nSe uma decisão pode ser tomada de m maneiras e, para cada uma delas, outra pode ser tomada de n maneiras, o total é **m × n**. Com 3 camisas e 4 bermudas, são 12 combinações de roupa. Para etapas independentes, multiplique; para escolhas alternativas (\"ou\"), some.\n\n> Um truque que organiza tudo: desenhe um traço para cada posição (\"casa\") e escreva quantas opções existem em cada uma. Comece sempre pela casa que tem **restrição**.\n\n## Fatorial\nn! é o produto dos números de n até 1. 5! = 5 · 4 · 3 · 2 · 1 = 120. Por convenção, 0! = 1.\n\n## Permutações\nPermutação é a troca de ordem de elementos em fila.\n\n- **Simples:** n elementos distintos podem ser ordenados de **n!** maneiras. 4 pessoas em fila: 4! = 24.\n- **Com repetição:** se há elementos repetidos, divide-se pelo fatorial de cada repetição. Os anagramas da palavra ARARA são 5! ÷ (3! · 2!) = 10.\n- **Circular:** n elementos em uma mesa redonda formam (n − 1)! arranjos.\n\n## Arranjos e combinações\nAqui se escolhe p elementos entre n. A pergunta decisiva é: **trocar a ordem muda o resultado?**\n\n- **Arranjo (a ordem importa):** A(n, p) = n! ÷ (n − p)!. Escolher presidente e vice entre 8 pessoas: 8 · 7 = 56.\n- **Combinação (a ordem não importa):** C(n, p) = n! ÷ [p! · (n − p)!]. Escolher uma comissão de 3 pessoas entre 8: C(8, 3) = 56.\n\nExemplos de senha: com 4 dígitos de 0 a 9 podendo repetir, são 10⁴ = 10.000 senhas; com dígitos todos diferentes, 10 · 9 · 8 · 7 = 5.040.\n\n## Estratégias que ajudam\n- Quando a restrição é \"pelo menos um\", calcule o total e **subtraia** os casos que não servem.\n- Para \"grupos que ficam juntos\", trate o grupo como um único elemento e depois permute dentro dele.\n- Em problemas com muitas condições, divida em casos separados e some.\n\n## Pontos de atenção\n- Não decore fórmulas sem entender: monte as casas e raciocine, as fórmulas saem naturalmente.\n- Releia o enunciado para descobrir se há repetição permitida, se a ordem importa e se há elementos iguais.\n- Verifique se o resultado faz sentido: uma contagem com restrições nunca é maior que a contagem sem restrições.\n\n## Como estudar\nResolva muitos problemas pequenos desenhando as casas, e só depois associe cada um a arranjo, combinação ou permutação. Em seguida use a contagem como base para os problemas de probabilidade.",
+      "ordem": 9,
+      "habilidades": [
+        "H2"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "graficos-tabelas",
+      "nome": "Gráficos e tabelas",
+      "descricao": "Leitura e interpretação de dados apresentados em gráficos e tabelas, e inferências a partir deles.",
+      "texto": "## Ler dados é uma habilidade, não um detalhe\nBoa parte do Enem apresenta dados em gráficos e tabelas (de economia, saúde, meio ambiente, demografia). A prova quase nunca pede uma conta complicada: o que importa é **ler corretamente**, comparar e tirar conclusões válidas.\n\n## Os tipos mais comuns\n- **Gráfico de colunas ou barras:** compara quantidades entre categorias.\n- **Gráfico de linhas:** mostra a evolução no tempo e as tendências (subida, queda, estabilidade).\n- **Gráfico de setores (\"pizza\"):** mostra a parte de cada categoria no total; as partes somam 100%.\n- **Histograma:** mostra a distribuição de uma variável por faixas de valores.\n- **Gráfico de dispersão:** relaciona duas variáveis, com um ponto para cada observação.\n- **Tabela de dupla entrada:** cruza duas informações (por exemplo, região e ano).\n\n## Roteiro de leitura em cinco passos\n1. Leia o **título** e a **fonte** para saber o que está sendo medido.\n2. Veja os **eixos**, as **unidades** (milhares? milhões? porcentagem?) e a **legenda**.\n3. Confira a **escala**: onde começa o eixo e de quanto em quanto ele anda.\n4. Identifique o que a pergunta quer: um valor, uma comparação, uma tendência, uma variação.\n5. Só então calcule, usando os números lidos.\n\n## O que costuma ser pedido\n- **Leitura direta:** o valor em determinado ano ou categoria.\n- **Comparação:** qual é maior, quantas vezes maior, qual a diferença.\n- **Variação:** quanto cresceu em termos absolutos (diferença) e em termos relativos (porcentagem).\n- **Tendência e previsão:** se continuar assim, o que acontece? Aqui vale a regra: só se pode afirmar o que os dados sustentam.\n\n## Armadilhas frequentes\n> Um eixo que não começa no zero exagera as diferenças. Duas colunas de 98 e 100 podem parecer muito diferentes se o eixo começa em 97.\n\n- Confundir **valor absoluto** com **porcentagem**: \"a participação caiu\" não significa que o número caiu.\n- Esquecer a unidade (valores em milhares ou em milhões).\n- Confundir correlação com causa: duas curvas que sobem juntas não provam que uma causa a outra.\n- Em gráficos de duas escalas (dois eixos verticais), associar a curva ao eixo errado.\n\n## Exemplo\nUma tabela mostra que a produção foi de 200 mil toneladas em 2020 e de 250 mil em 2022. O aumento absoluto é de 50 mil toneladas, e o aumento relativo é 50 ÷ 200 = 25%. Se a pergunta fala em \"percentual de crescimento\", é o segundo valor que interessa.\n\n## Como estudar\nPratique com gráficos reais de jornais e de questões anteriores, sempre perguntando \"o que este gráfico afirma e o que ele não afirma?\". Treine a variação percentual (veja o assunto de porcentagem), pois ela se combina com leitura de gráficos o tempo todo.",
+      "ordem": 10,
+      "habilidades": [
+        "H24",
+        "H25",
+        "H26"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "estatistica",
+      "nome": "Estatística: média, moda e mediana",
+      "descricao": "Medidas de tendência central (média, moda e mediana) de um conjunto de dados.",
+      "texto": "## Resumir dados em poucos números\nA estatística descritiva condensa um conjunto de dados em medidas que ajudam a comparar e a decidir. As mais cobradas são as de **tendência central** (média, mediana e moda) e as de **dispersão** (amplitude, variância e desvio padrão).\n\n## Média aritmética\nSoma de todos os valores dividida pela quantidade de valores. Para as notas 4, 6, 6, 8, 11: a soma é 35 e a média é 35 ÷ 5 = 7.\n\n**Média ponderada:** quando os valores têm pesos diferentes. Se uma prova tem peso 2 e outra peso 3, com notas 6 e 8, a média é (6 · 2 + 8 · 3) ÷ (2 + 3) = 36 ÷ 5 = 7,2. Em tabelas de frequência, a frequência é o peso de cada valor.\n\n## Mediana\nÉ o valor central dos dados **ordenados**. Se a quantidade de dados é ímpar, é o do meio; se é par, é a média dos dois centrais. Em 4, 6, 6, 8, 11 a mediana é 6. Em 3, 5, 7, 9, a mediana é (5 + 7) ÷ 2 = 6.\n\n## Moda\nÉ o valor que mais se repete. Em 4, 6, 6, 8, 11 a moda é 6. Um conjunto pode ter mais de uma moda (bimodal) ou nenhuma, se nada se repete. A moda também serve para dados que não são números (a cor mais vendida, o time mais citado).\n\n## Qual medida usar?\n> A média é sensível a valores extremos; a mediana não. Em salários de uma empresa em que o dono ganha muito mais que todos, a média sobe e passa uma ideia errada do que a maioria recebe. A mediana descreve melhor o \"típico\".\n\n## Medidas de dispersão\nDuas turmas podem ter a mesma média e comportamentos bem diferentes.\n\n- **Amplitude:** diferença entre o maior e o menor valor.\n- **Variância:** média dos quadrados dos desvios em relação à média.\n- **Desvio padrão:** raiz quadrada da variância, na mesma unidade dos dados. Quanto **menor** o desvio padrão, mais os dados estão concentrados em torno da média (mais regular, mais homogêneo).\n\nExemplo: dois atletas com média de 10 pontos por jogo; o de menor desvio padrão é o mais regular.\n\n## Pontos de atenção\n- Ordene os dados antes de procurar a mediana.\n- Em tabelas de frequência, não confunda o valor com a sua frequência.\n- Se acrescentar um valor igual à média, a média não muda; se acrescentar um valor maior, ela sobe.\n- Quando o Enem pergunta \"qual medida representa melhor\", pense em valores extremos e em dispersão.\n\n## Como estudar\nCalcule as três medidas à mão para conjuntos pequenos, depois pratique com tabelas de frequência e com gráficos (histogramas), que também escondem médias e medianas.",
+      "ordem": 11,
+      "habilidades": [
+        "H27",
+        "H28"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "probabilidade",
+      "nome": "Probabilidade",
+      "descricao": "Chance de um evento, espaço amostral, regras do \"e\" e do \"ou\" e eventos independentes.",
+      "texto": "## A ideia\nProbabilidade mede a chance de um evento acontecer. Quando todos os resultados possíveis têm a mesma chance:\n\n**P(evento) = casos favoráveis ÷ casos possíveis**\n\nO resultado fica sempre entre 0 (impossível) e 1 (certo), e costuma ser dado como fração, número decimal ou porcentagem. No lançamento de um dado, a chance de sair um número par é 3/6 = 1/2 = 50%.\n\n## Espaço amostral e evento\nO **espaço amostral** é o conjunto de todos os resultados possíveis; o **evento** é o subconjunto de resultados que interessa. Em dois dados, o espaço amostral tem 6 × 6 = 36 resultados, e o evento \"soma 7\" tem 6 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1). A probabilidade é 6/36 = 1/6.\n\n## Regras principais\n- **Evento complementar:** P(não A) = 1 − P(A). Em \"pelo menos um\", costuma ser mais fácil calcular o contrário e subtrair de 1.\n- **Regra do \"ou\":** P(A ou B) = P(A) + P(B) − P(A e B). Se A e B não podem ocorrer juntos (eventos mutuamente exclusivos), não há o último termo.\n- **Regra do \"e\" (eventos independentes):** P(A e B) = P(A) · P(B). Duas moedas dando duas caras: 1/2 · 1/2 = 1/4.\n- **Probabilidade condicional:** P(A dado B) = P(A e B) ÷ P(B). É a chance de A, já sabendo que B ocorreu. Em urnas sem reposição, o total muda a cada retirada.\n\n## Exemplo com urna\nUma urna tem 3 bolas vermelhas e 2 azuis. Retirando duas, sem reposição, a chance de ambas serem vermelhas é (3/5) · (2/4) = 6/20 = 3/10. Se houvesse reposição, as retiradas seriam independentes e a chance seria (3/5) · (3/5) = 9/25.\n\n## Ligação com a análise combinatória\nEm muitos problemas, os casos favoráveis e possíveis são contados com combinações. A chance de acertar uma sena com um jogo simples, por exemplo, é 1 dividido pelo número de combinações possíveis de 6 números entre 60.\n\n## Pontos de atenção\n- Antes de dividir, confirme que os resultados são **igualmente prováveis**. Se não são, a fração \"favoráveis ÷ possíveis\" não vale.\n- Monte uma tabela ou uma árvore de possibilidades para visualizar o espaço amostral.\n- Cuidado com a palavra \"e\" (multiplica, em eventos independentes) e com a palavra \"ou\" (soma, subtraindo a interseção).\n- Em problemas com porcentagens (chance de chover, de falhar), converta tudo para decimal.\n\n## Como estudar\nComece com dados, moedas e urnas, desenhando o espaço amostral. Depois pratique o complementar e a probabilidade condicional, e por fim as questões que misturam probabilidade com tabelas e gráficos.",
+      "ordem": 12,
+      "habilidades": [
+        "H28",
+        "H29"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "exponencial-logaritmo",
+      "nome": "Função exponencial e logaritmos",
+      "descricao": "Função exponencial, crescimento e decaimento, juros compostos, definição e propriedades dos logaritmos e aplicações (pH, escalas).",
+      "texto": "## Quando o crescimento é por multiplicação\nNa função exponencial, a variável está no **expoente**: f(x) = aˣ, com a > 0 e a ≠ 1. Ela descreve fenômenos que crescem ou diminuem por um **fator constante** a cada período: populações, juros compostos, desvalorização de um bem, decaimento radioativo e propagação de doenças.\n\n## Características da função exponencial\n- Se **a > 1**, a função é crescente (crescimento exponencial). Se **0 < a < 1**, é decrescente (decaimento).\n- O gráfico **sempre passa pelo ponto (0, 1)**, porque a⁰ = 1.\n- Os valores são sempre **positivos**: o gráfico nunca toca o eixo x.\n- Cresce (ou decresce) cada vez mais depressa: não é uma reta.\n\nExemplo: uma colônia de bactérias que dobra a cada hora, começando com 1.000, tem N(t) = 1.000 · 2ᵗ. Em 3 horas, N = 1.000 · 8 = 8.000.\n\n## Modelos que aparecem no Enem\n- **Juros compostos:** M = C · (1 + i)ᵗ.\n- **Depreciação:** um carro que perde 10% do valor por ano vale V · 0,9ᵗ após t anos.\n- **Meia-vida:** a quantidade que resta de uma substância radioativa é N = N₀ · (1/2)^(t/T), em que T é o tempo de meia-vida.\n\n## Logaritmo: a operação inversa\nO logaritmo responde à pergunta \"a que expoente devo elevar a base para obter este número?\".\n\n**log_b a = x ⇔ bˣ = a**, com b > 0, b ≠ 1 e a > 0.\n\nExemplos: log₂ 32 = 5, pois 2⁵ = 32; log₁₀ 1.000 = 3, pois 10³ = 1.000. Além disso, log_b 1 = 0 e log_b b = 1.\n\n## Propriedades dos logaritmos\n- **Produto:** log(a · b) = log a + log b.\n- **Quociente:** log(a ÷ b) = log a − log b.\n- **Potência:** log aⁿ = n · log a.\n- **Mudança de base:** log_b a = log a ÷ log b.\n\nQuase sempre o Enem **fornece valores de logaritmos** no enunciado (por exemplo, log 2 ≈ 0,30 e log 3 ≈ 0,48) e pede que você os combine com essas propriedades.\n\n## Como resolver equações exponenciais\n1. Se der, escreva os dois lados com a **mesma base** e iguale os expoentes: 2ˣ = 32 ⇒ 2ˣ = 2⁵ ⇒ x = 5.\n2. Se não der, **aplique o logaritmo** nos dois lados: 10ˣ = 200 ⇒ x = log 200 = log 2 + 2 ≈ 2,30 (usando log 2 ≈ 0,30).\n\nPara saber em quanto tempo um capital que rende 5% ao ano dobra, resolva 1,05ᵗ = 2, que dá t = log 2 ÷ log 1,05, aproximadamente 14 anos.\n\n## Onde os logaritmos aparecem\nEm escalas em que a grandeza varia muito: o **pH** (pH = −log [H⁺]), a escala **Richter** de terremotos, o **decibel** do som e a magnitude de estrelas. Em todas, aumentar uma unidade na escala significa multiplicar a grandeza por um fator (por exemplo, por 10).\n\n## Pontos de atenção\n- Não confunda a função exponencial (x no expoente) com a potência (x na base).\n- O logaritmo só existe para números **positivos**.\n- Identifique se o problema pede o valor depois de t períodos (potência) ou **o tempo** para atingir um valor (logaritmo).\n- Se o enunciado dá uma tabela de valores, use-a no lugar de calcular com uma calculadora.\n\n## Como estudar\nComece pelo gráfico e pelo significado do fator de crescimento. Depois decore as três propriedades do logaritmo e resolva questões em que o enunciado fornece log 2, log 3 e log 5.",
+      "ordem": 13,
+      "habilidades": [
+        "H19",
+        "H20",
+        "H21"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "trigonometria-triangulo",
+      "nome": "Trigonometria no triângulo retângulo",
+      "descricao": "Seno, cosseno e tangente, ângulos notáveis e aplicações em alturas, rampas e distâncias que não se medem diretamente.",
+      "texto": "## O que a trigonometria resolve\nA trigonometria relaciona **ângulos e lados** de um triângulo. No Enem, ela serve para calcular distâncias e alturas que não podem ser medidas diretamente: a altura de um prédio, a largura de um rio, o comprimento de uma rampa, a inclinação de um telhado.\n\n## Seno, cosseno e tangente\nEm um triângulo retângulo, para um ângulo agudo θ:\n\n- **seno:** sen θ = cateto oposto ÷ hipotenusa\n- **cosseno:** cos θ = cateto adjacente ÷ hipotenusa\n- **tangente:** tg θ = cateto oposto ÷ cateto adjacente\n\nO \"oposto\" é o cateto que está do lado contrário ao ângulo, e o \"adjacente\" é o que forma o ângulo junto com a hipotenusa. Um truque de memória é **SOH-CAH-TOA**: Seno = Oposto/Hipotenusa, Cosseno = Adjacente/Hipotenusa, Tangente = Oposto/Adjacente.\n\nRelações importantes: tg θ = sen θ ÷ cos θ e sen² θ + cos² θ = 1.\n\n## Os ângulos notáveis\nVale decorar estes valores, que o Enem cobra com frequência (e muitas vezes fornece em tabela):\n\n- **30°:** sen = 1/2; cos = √3/2; tg = √3/3\n- **45°:** sen = √2/2; cos = √2/2; tg = 1\n- **60°:** sen = √3/2; cos = 1/2; tg = √3\n\n## Aplicações típicas\n- **Rampa:** uma rampa de 10 m de comprimento forma 30° com o chão. A altura alcançada é 10 · sen 30° = 5 m.\n- **Altura de um prédio:** uma pessoa a 20 m da base vê o topo sob um ângulo de elevação de 45°. Como tg 45° = 1, a altura (acima dos olhos) é 20 m.\n- **Sombra e inclinação do sol:** a tangente relaciona a altura de um objeto à sua sombra.\n\n> **Ângulo de elevação** é medido a partir da horizontal, olhando para cima. **Ângulo de depressão** é medido a partir da horizontal, olhando para baixo.\n\n## Além do triângulo retângulo\n- **Radianos:** π rad = 180°, então 90° = π/2 rad.\n- No **círculo trigonométrico**, seno e cosseno são funções periódicas (período 2π), usadas para descrever fenômenos que se repetem, como ondas, marés e rodas-gigantes.\n- Em triângulos quaisquer, usam-se a **lei dos senos** e a **lei dos cossenos**.\n\n## Pontos de atenção\n- Desenhe a figura e marque o ângulo, o cateto oposto, o adjacente e a hipotenusa antes de escolher a razão.\n- Use a razão que contém **a medida conhecida e a que se quer descobrir**.\n- Confira se a calculadora (ou a tabela) está em graus, não em radianos.\n- Não esqueça de somar a altura dos olhos de quem observa, quando o enunciado informar.\n\n## Como estudar\nMemorize SOH-CAH-TOA e a tabela dos ângulos notáveis, e resolva problemas desenhando sempre o triângulo. Depois pratique questões de altura e distância inacessível.",
+      "ordem": 14,
+      "habilidades": [
+        "H7",
+        "H8",
+        "H12"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "matematica",
+      "slug": "geometria-analitica",
+      "nome": "Geometria analítica: ponto e reta",
+      "descricao": "Plano cartesiano: distância entre pontos, ponto médio, equação da reta, retas paralelas e perpendiculares, distância de ponto a reta e circunferência.",
+      "texto": "## Geometria com coordenadas\nA geometria analítica descreve pontos, retas e circunferências por meio de números e equações no **plano cartesiano**. No Enem, ela aparece em mapas com coordenadas, em localização por GPS, em trajetórias, em áreas de cobertura de antenas e em gráficos de funções.\n\n## Distância entre dois pontos\nPara A(x₁, y₁) e B(x₂, y₂), vem do teorema de Pitágoras:\n\n**d = √[(x₂ − x₁)² + (y₂ − y₁)²]**\n\nExemplo: A(1, 2) e B(4, 6) estão a √(3² + 4²) = √25 = **5** unidades de distância.\n\n## Ponto médio\nO ponto médio do segmento AB é a média das coordenadas: **M = ((x₁ + x₂)/2, (y₁ + y₂)/2)**. Para A(1, 2) e B(4, 6), M = (2,5; 4).\n\n## Equação da reta\n- **Coeficiente angular:** m = (y₂ − y₁) ÷ (x₂ − x₁) = tg α, em que α é o ângulo da reta com o eixo x. Mede a inclinação.\n- **Equação reduzida:** y = mx + n, em que n é onde a reta corta o eixo y.\n- **A partir de um ponto e do coeficiente:** y − y₀ = m · (x − x₀).\n\nExemplo: a reta que passa por (1, 2) e (3, 6) tem m = 4/2 = 2, e sua equação é y − 2 = 2(x − 1), isto é, **y = 2x**.\n\nPosições entre retas:\n\n- **Paralelas:** têm o mesmo coeficiente angular (m₁ = m₂).\n- **Perpendiculares:** m₁ · m₂ = −1.\n- **Concorrentes:** o ponto em que se cruzam é a solução do sistema formado pelas duas equações.\n\n## Distância de ponto a reta\nPara o ponto P(x₀, y₀) e a reta ax + by + c = 0:\n\n**d = |a·x₀ + b·y₀ + c| ÷ √(a² + b²)**\n\nÉ a menor distância, medida na perpendicular. Serve para saber, por exemplo, quão perto uma casa está de uma estrada.\n\n## Circunferência\nA circunferência de centro (a, b) e raio r tem equação **(x − a)² + (y − b)² = r²**. Um ponto está dentro, sobre ou fora dela conforme sua distância ao centro seja menor, igual ou maior que r.\n\nExemplo: uma antena com alcance de 5 km está em (2, 3). O ponto (5, 7) está a √(3² + 4²) = 5 km do centro, ou seja, exatamente na borda da região atendida.\n\n## Pontos de atenção\n- Cuide dos **sinais**, principalmente ao subtrair coordenadas negativas.\n- Verifique a escala dos eixos: um quadradinho do mapa pode valer 1 km, e não 1 unidade.\n- Muitas questões se resolvem com a **distância entre dois pontos** e a **equação da reta**, sem fórmulas mais pesadas.\n- Faça um esboço dos pontos no plano para checar se a resposta é razoável.\n\n## Como estudar\nDomine primeiro distância, ponto médio e equação da reta com dois pontos. Em seguida, pratique a distância ponto-reta e a equação da circunferência. Sempre desenhe o plano cartesiano e marque os pontos do enunciado.",
+      "ordem": 15,
+      "habilidades": [
+        "H6",
+        "H8"
+      ],
+      "competencias_redacao": []
+    },
+    {
+      "area": "linguagens",
+      "slug": "interpretacao-textos",
+      "nome": "Interpretação de textos",
+      "descricao": "Compreender e interpretar textos verbais e não verbais: ideias centrais, inferências e relações de sentido.",
+      "texto": "## O que a prova cobra\nInterpretar um texto é entender o que ele diz **e** o que ele deixa entender, em qualquer linguagem: texto escrito, charge, tirinha, propaganda, infográfico, fotografia, letra de música. No Enem, as questões de Linguagens testam principalmente essa habilidade, e as respostas estão **no texto**, não no que você sabe de fora.\n\n## Informação explícita e implícita\n- **Explícita:** o que está dito com todas as letras. Basta localizar e compreender.\n- **Implícita:** o que o texto sugere sem afirmar (pressupostos, subentendidos, ironia). Para chegar a ela, fazemos **inferências**: conclusões que decorrem do texto e das pistas que ele dá.\n\nUma inferência válida sempre pode ser justificada por trechos do texto. Se você precisa \"inventar\" uma informação para sustentar a alternativa, ela provavelmente é errada.\n\n## Ideia central, tese e argumentos\nEm textos argumentativos, procure:\n\n1. **Tema:** de que o texto trata.\n2. **Tese:** o ponto de vista defendido sobre o tema.\n3. **Argumentos:** razões e exemplos que sustentam a tese.\n\nO título, o primeiro e o último parágrafos e os conectivos de conclusão (\"portanto\", \"assim\") ajudam a achar a tese.\n\n## Pistas de sentido: conectivos, tempos verbais e vocabulário\n- Conectivos indicam a relação entre as ideias: **mas, porém** (oposição), **porque, pois** (causa), **portanto, logo** (conclusão), **embora, ainda que** (concessão).\n- Palavras como **\"talvez\", \"segundo\", \"supostamente\"** marcam dúvida ou o ponto de vista de outra pessoa.\n- Sentidos figurados, ironia e humor pedem leitura do contexto: o que a frase diz literalmente pode ser o contrário do que o autor quer dizer.\n\n## Contexto, gênero e finalidade\nPergunte quem escreveu, para quem, em que situação e para quê. Uma notícia busca informar, um editorial defende uma opinião, uma propaganda quer convencer. Conhecer o gênero ajuda a prever como o texto se organiza e o que ele pretende.\n\n## Textos não verbais e mistos\nEm charges, tirinhas, cartazes e infográficos, observe a **imagem e o texto juntos**: expressões dos personagens, cores, elementos fora de lugar, o que foi exagerado. Muitas vezes a graça ou a crítica está no choque entre o que se vê e o que se lê. Leia sempre legenda, título e fonte.\n\n## Estratégia de prova\n1. Leia o **enunciado** (o que a questão pede) antes do texto.\n2. Leia o texto e marque as palavras-chave e os conectivos.\n3. Antes de olhar as alternativas, pense em uma resposta.\n4. Elimine alternativas que **extrapolam** (dizem mais do que o texto), **contradizem** o texto ou **reduzem** o texto a um detalhe.\n5. Desconfie de palavras radicais, como \"sempre\", \"nunca\", \"somente\", \"todos\".\n\n## Pontos de atenção\n- Não responda com a sua opinião: responda com o que o **texto** sustenta.\n- Observe o comando da questão: \"é possível inferir\", \"o autor critica\", \"o recurso utilizado tem como efeito\".\n- Em textos com dois pontos de vista (diálogos, textos que se contrapõem), identifique quem diz o quê.\n\n## Como estudar\nLeia textos variados todos os dias (jornal, artigos de opinião, crônicas) e, depois de cada um, escreva em uma frase a tese e em outra o argumento principal. Depois resolva questões de provas anteriores justificando cada alternativa com um trecho do texto.",
+      "ordem": 1,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "linguagens",
+      "slug": "funcoes-linguagem",
+      "nome": "Funções da linguagem",
+      "descricao": "As seis funções (referencial, emotiva, poética, fática, conativa e metalinguística) e como reconhecê-las em textos.",
+      "texto": "## Para que serve a linguagem\nSempre que alguém fala ou escreve, a comunicação envolve seis elementos: **emissor** (quem comunica), **receptor** (quem recebe), **mensagem** (o conteúdo), **código** (a língua e suas regras), **canal** (o meio físico ou o veículo) e **contexto ou referente** (o assunto ao qual a mensagem se refere).\n\nSegundo o linguista Roman Jakobson, cada função da linguagem é a que dá **destaque a um desses elementos**. Em um texto podem aparecer várias funções, e a questão quase sempre pede a **predominante**.\n\n## As seis funções\n- **Referencial (ou denotativa):** foca no **contexto**. Informa de forma objetiva, em geral na terceira pessoa. Aparece em notícias, textos científicos e didáticos.\n  *Exemplo: \"A temperatura máxima prevista para hoje é de 34 °C.\"*\n- **Emotiva (ou expressiva):** foca no **emissor**. Expressa sentimentos e opiniões, com a primeira pessoa e marcas de subjetividade. Aparece em diários e na poesia lírica.\n  *Exemplo: \"Estou tão cansado que nem sei por onde recomeçar.\"*\n- **Conativa (ou apelativa):** foca no **receptor**. Procura convencer ou orientar, com verbos no imperativo, vocativos e o pronome \"você\". Aparece em propagandas, discursos e instruções.\n  *Exemplo: \"Doe sangue. Salve vidas.\"*\n- **Fática:** foca no **canal**. Testa, abre, mantém ou encerra a comunicação.\n  *Exemplo: \"Alô? Está me ouvindo?\"*\n- **Metalinguística:** foca no **código**. A linguagem fala da própria linguagem: o dicionário, a gramática e um poema que fala de poesia.\n  *Exemplo: \"Poesia é a arte de brincar com as palavras.\"*\n- **Poética:** foca na **mensagem**, na sua forma. Valoriza o jeito de dizer: sons, ritmo, imagens e jogos de palavras. É típica da literatura, mas também aparece em slogans e propagandas.\n  *Exemplo: \"Tá na mão, tá no ar.\" (rima e ritmo chamam a atenção para a frase.)*\n\n## Como reconhecer: um roteiro\n1. **Quem fala e para quem?** Se o foco é o eu que fala, pense em emotiva; se é o \"você\" que ouve, conativa.\n2. **O texto quer informar fatos?** Referencial.\n3. **O texto fala de si mesmo, de palavras ou de um gênero?** Metalinguística.\n4. **O texto só quer manter ou testar o contato?** Fática.\n5. **O jeito de dizer é tão importante quanto o que se diz?** Poética.\n\n## Misturas comuns\nUma propaganda de refrigerante pode ser **conativa** (porque apela para a compra) e **poética** (por causa da rima e das imagens). Uma crônica pode combinar **emotiva** e **referencial**. Quando houver dúvida, procure o **objetivo principal** do texto e o recurso mais evidente.\n\n## Pontos de atenção\n- Imagens também têm função: uma charge pode ser referencial (retrata um fato) e conativa (pede reflexão).\n- Metalinguagem não é só \"um texto que fala de texto\": pode ser um filme que fala de cinema ou uma pintura que mostra o ateliê do pintor.\n- Não se prenda ao gênero: um poema pode ser metalinguístico, e uma notícia pode ter uma frase emotiva.\n\n## Como estudar\nFaça uma tabela com as seis funções, o elemento destacado, as marcas linguísticas e o exemplo. Depois, em qualquer texto que ler (anúncio, música, post, notícia), pergunte qual é a função predominante e por quê.",
+      "ordem": 2,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "linguagens",
+      "slug": "variacao-linguistica",
+      "nome": "Variação linguística",
+      "descricao": "Variação histórica, regional, social e situacional da língua, norma culta e preconceito linguístico, e como o Enem cobra o tema.",
+      "texto": "## Uma língua, muitas formas\nNenhuma língua é falada de um único jeito. A **variação linguística** é a diversidade de usos de uma mesma língua, que muda de acordo com a região, o grupo social, a época e a situação de comunicação. No Enem, o tema é recorrente: a prova pede para identificar a variante em um texto e perceber o seu efeito, e valoriza o respeito à diversidade.\n\n## Os tipos de variação\n- **Histórica (ou temporal):** a língua muda com o tempo. \"Vosmecê\" virou \"você\"; \"pharmácia\" virou \"farmácia\"; alguns termos viram arcaísmos.\n- **Regional (ou geográfica):** muda conforme o lugar. Inclui os **dialetos** e os **sotaques** e o vocabulário. A raiz da mandioca é chamada de macaxeira, aipim ou mandioca, conforme a região; \"oxente\" e \"uai\" marcam o Nordeste e Minas Gerais.\n- **Social:** muda conforme o grupo (idade, escolaridade, profissão, classe social). Inclui as **gírias** e os **jargões** (termos técnicos de uma profissão, como os da medicina, do direito e da informática).\n- **Situacional (ou de registro):** muda conforme a situação. Falamos de modo mais **formal** em uma entrevista e mais **informal** com amigos; é o grau de monitoramento da fala.\n\n## Norma-padrão, norma culta e variedades\n- A **norma-padrão** é o conjunto de regras da gramática normativa, um modelo idealizado.\n- A **norma culta** é a variedade usada em situações formais por pessoas com muita escolaridade.\n- As demais variedades (populares, regionais, informais) são **igualmente legítimas** como língua.\n\n> Não existe \"falar errado\". Existe falar **adequado ou inadequado ao contexto**. Em uma conversa em família, uma forma informal é adequada; em uma redação do Enem ou em uma entrevista de emprego, pede-se a norma culta.\n\n## Preconceito linguístico\nÉ o julgamento negativo de uma pessoa por causa do seu jeito de falar (o sotaque nordestino, a fala do interior, a fala das periferias). Os estudiosos lembram que ele é, na prática, **preconceito social**: o que se discrimina é a origem de quem fala, não a língua. Esse tema aparece nas questões do Enem como um caso de respeito à diversidade.\n\n## Como o Enem cobra\nAparece em letras de música, poemas, tirinhas e trechos de romances em que o autor usa a fala de uma personagem para caracterizá-la. As perguntas típicas são:\n\n- Que **variante** aparece (regional, social, informal) e que **marcas** a mostram (gírias, contrações como \"pra\", \"tá\", regionalismos, concordância própria)?\n- Qual o **efeito** dessa escolha (aproximar do leitor, retratar uma personagem, criar humor, valorizar a identidade)?\n- Quem fala, com quem fala e em que situação?\n\n## Pontos de atenção\n- Procure as **marcas** no texto (vocabulário, pronúncia escrita, construção das frases) antes de olhar as alternativas.\n- Não julgue a variante como \"errada\": o enunciado costuma considerar legítimo o uso em contexto adequado.\n- Diferencie **gíria** (de um grupo, muda rápido) de **jargão** (técnico, de uma profissão) e de **regionalismo** (de um lugar).\n- Lembre-se de que a escrita nas redes sociais e em mensagens também é variação (a internet cria abreviações e neologismos).\n\n## Como estudar\nColecione exemplos de variantes (músicas, tirinhas, trechos de livros) e classifique cada um por tipo e marca. Depois resolva questões antigas do Enem sobre o tema, justificando cada resposta com uma marca do texto.",
+      "ordem": 3,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "linguagens",
+      "slug": "figuras-linguagem",
+      "nome": "Figuras de linguagem",
+      "descricao": "Sentido denotativo e conotativo e as principais figuras de palavras, de pensamento, de sintaxe e de som, com foco no efeito de sentido.",
+      "texto": "## Sentido literal e sentido figurado\nQuando a palavra tem o seu sentido de dicionário, ela é usada em sentido **denotativo** (literal). Quando ganha um sentido novo, criado pelo contexto, o sentido é **conotativo** (figurado). As **figuras de linguagem** são os recursos que criam esse sentido figurado para dar expressividade ao texto. O Enem quase sempre pergunta o **efeito de sentido** do recurso, e não só o nome dele.\n\n## Figuras de palavras (jogam com o sentido das palavras)\n- **Comparação:** aproxima dois elementos com conectivo (como, tal qual). *\"Seus olhos são como o mar.\"*\n- **Metáfora:** comparação implícita, sem o conectivo. *\"Seus olhos são o mar.\"*\n- **Metonímia:** troca uma palavra por outra que tem relação com ela (o autor pela obra, o continente pelo conteúdo, a parte pelo todo). *\"Li Machado de Assis.\"* *\"Tomei um copo.\"*\n- **Catacrese:** metáfora tão usada que perdeu a novidade. *\"Pé da mesa\", \"braço da cadeira\".*\n- **Sinestesia:** mistura sensações de sentidos diferentes. *\"Voz doce\", \"cor quente\".*\n\n## Figuras de pensamento (jogam com as ideias)\n- **Ironia:** diz o contrário do que se quer dizer, para criticar ou fazer humor. *\"Que ótima ideia, atrasar o prazo de novo.\"*\n- **Hipérbole:** exagero. *\"Já te falei um milhão de vezes.\"*\n- **Eufemismo:** suaviza o que é desagradável. *\"Ele nos deixou\"* (em vez de \"morreu\").\n- **Antítese:** palavras ou ideias opostas. *\"Amor é fogo que arde sem se ver.\"*\n- **Paradoxo:** ideias que parecem contraditórias, mas fazem sentido. *\"Estou perdido e, ao mesmo tempo, me encontrei.\"*\n- **Personificação (prosopopeia):** dá características humanas a seres não humanos. *\"O vento sussurrava segredos.\"*\n- **Gradação:** ideias em ordem crescente ou decrescente de intensidade.\n- **Apóstrofe:** chamamento direto a alguém ou a algo. *\"Ó mar, tu me conheces.\"*\n\n## Figuras de sintaxe (jogam com a construção da frase)\n- **Elipse:** omissão de um termo que se subentende. *\"Ele tomou café; eu, chá.\"* (omitiu \"tomei\")\n- **Zeugma:** omissão de um termo já citado antes.\n- **Pleonasmo:** repetição de ideia para reforçar. *\"Subir para cima.\"*\n- **Anáfora:** repetição de palavra ou expressão no início de frases ou versos.\n- **Polissíndeto e assíndeto:** repetição ou ausência de conectivos.\n- **Inversão (hipérbato):** troca da ordem normal dos termos.\n\n## Figuras de som\n- **Aliteração:** repetição de consoantes. *\"O rato roeu a roupa do rei de Roma.\"*\n- **Assonância:** repetição de vogais.\n- **Onomatopeia:** palavra que imita um som. *\"Tic-tac\", \"miau\".*\n\n## Como descobrir qual figura é\n1. Pergunte: o sentido é **literal ou figurado**?\n2. Se for figurado, a relação é por **semelhança** (metáfora, comparação), por **relação de proximidade** (metonímia), por **oposição** (antítese, ironia) ou por **exagero** (hipérbole)?\n3. Pergunte-se qual é o **efeito** no leitor: humor, crítica, emoção, ênfase, beleza.\n\n## Pontos de atenção\n- Metáfora e comparação se distinguem pelo conectivo: se há \"como\", é comparação.\n- Ironia depende do **contexto**: leia a frase inteira e o texto ao redor.\n- Em charges e propagandas, as figuras de linguagem também estão na imagem.\n- A resposta correta explica o **efeito** (o que o recurso provoca), não apenas o nome.\n\n## Como estudar\nFaça uma lista com as figuras mais cobradas (metáfora, metonímia, ironia, hipérbole, antítese, personificação) e escreva um exemplo seu para cada. Depois resolva questões antigas do Enem e justifique o efeito de cada figura.",
+      "ordem": 4,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "linguagens",
+      "slug": "modernismo-primeira-fase",
+      "nome": "Modernismo: primeira fase (1922–1930)",
+      "descricao": "Semana de Arte Moderna, ruptura com o Parnasianismo, linguagem coloquial, nacionalismo crítico, Antropofagia e os principais autores.",
+      "texto": "## O contexto\nO **Modernismo** brasileiro quer romper com a arte conservadora e criar uma cultura com identidade brasileira. Seu marco é a **Semana de Arte Moderna**, realizada em **fevereiro de 1922**, no Theatro Municipal de São Paulo, no ano do centenário da Independência. A **primeira fase (ou geração)**, chamada de \"heroica\", vai de 1922 a 1930.\n\n## Contra o que se lutava\nOs modernistas criticavam o **Parnasianismo** e o academicismo: a arte presa a regras rígidas, ao vocabulário rebuscado e a modelos europeus. Antes da Semana, já havia sinais de ruptura, como a exposição da pintora **Anita Malfatti**, em 1917, criticada duramente pelo escritor Monteiro Lobato.\n\n## Características da primeira fase\n- **Liberdade formal:** versos livres e brancos (sem rima ou métrica fixas) e quebra de regras.\n- **Linguagem coloquial:** aproxima a escrita da fala brasileira, com humor, ironia e paródia.\n- **Nacionalismo crítico:** busca conhecer e valorizar o Brasil real, a cultura popular, indígena e afro-brasileira, sem esconder seus problemas.\n- **Humor e irreverência:** o \"poema-piada\" e a sátira de valores tradicionais.\n- **Influência das vanguardas europeias** (Futurismo, Cubismo, Surrealismo), reinterpretadas à brasileira.\n\n## Os principais autores\n- **Mário de Andrade:** *Pauliceia Desvairada* (1922), que traz poemas com versos livres e a cidade de São Paulo como tema, e o romance **Macunaíma** (1928), \"herói sem nenhum caráter\", síntese de mitos e de tipos brasileiros.\n- **Oswald de Andrade:** autor dos manifestos **Pau-Brasil** (1924) e **Antropófago** (1928) e de poemas curtos e irônicos que revisitam a história do país.\n- **Manuel Bandeira:** \"Os Sapos\", poema que satiriza o Parnasianismo e foi declamado na Semana; também \"Pneumotórax\" e \"Vou-me embora pra Pasárgada\".\n- **Outros nomes:** Menotti del Picchia, Cassiano Ricardo (movimento verde-amarelo) e, nas artes, Tarsila do Amaral (*Abaporu*, 1928), Di Cavalcanti e o compositor Villa-Lobos.\n\n## As correntes do período\n- **Pau-Brasil:** propõe uma poesia de exportação, com a cor e a simplicidade do país.\n- **Verde-amarelismo:** nacionalismo mais exaltado.\n- **Antropofagia:** propõe \"devorar\" a cultura estrangeira, como faziam os indígenas com os inimigos, e transformá-la em algo novo e brasileiro. É uma das ideias mais lembradas do Enem.\n\n## A Revista Klaxon\nPublicada em 1922, difundiu as ideias do movimento. Seu nome vem do som das buzinas, que simbolizava o barulho da modernidade.\n\n## Como o Enem cobra\n- **Leitura de poemas e de trechos curtos**, com linguagem coloquial, humor e crítica, e a pergunta sobre a **ruptura** com a tradição.\n- **Relação com o contexto:** industrialização, urbanização, imigração e a busca de uma identidade nacional.\n- **Quadros e manifestos:** a obra de Tarsila e de Anita Malfatti, e o sentido da antropofagia.\n\n## Pontos de atenção\n- A primeira fase é de **ruptura**; a segunda (anos 1930–1945) é de **amadurecimento**, com o romance regionalista e a poesia mais reflexiva; a terceira (depois de 1945) tem a poesia experimental.\n- Reconheça o humor e a ironia: é comum que o poema critique o que parece celebrar.\n- Cuidado com a confusão entre **Modernismo** (movimento brasileiro) e **modernidade** (período histórico).\n\n## Como estudar\nLeia pelo menos um poema de cada autor principal (Bandeira, Oswald e Mário) e anote as marcas de linguagem coloquial e de ruptura. Associe cada manifesto ao seu objetivo e cada artista à sua obra mais famosa.",
+      "ordem": 5,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "natureza",
+      "slug": "cinematica",
+      "nome": "Cinemática: velocidade média",
+      "descricao": "Movimento, deslocamento, tempo e velocidade média, com problemas do cotidiano.",
+      "texto": "## Descrever o movimento\nA cinemática estuda o movimento sem perguntar por suas causas (isso é a dinâmica). Os conceitos básicos são **posição** (s), **deslocamento** (Δs, a variação de posição), **tempo** (Δt), **velocidade** e **aceleração**.\n\n## Velocidade média\nA velocidade média é a razão entre o deslocamento e o intervalo de tempo:\n\n**v_m = Δs ÷ Δt**\n\nSe um carro percorre 120 km em 1,5 h, a velocidade média é 120 ÷ 1,5 = 80 km/h. As unidades mais comuns são o m/s e o km/h. Para converter, **divida por 3,6** para ir de km/h a m/s (72 km/h = 20 m/s) e **multiplique por 3,6** para o sentido contrário.\n\n> A velocidade média **não** é a média das velocidades. Se você vai e volta pelo mesmo caminho, indo a 60 km/h e voltando a 40 km/h, a velocidade média no percurso total é 2 · 60 · 40 ÷ (60 + 40) = 48 km/h, e não 50 km/h, porque você passa mais tempo na velocidade menor.\n\n## Movimento uniforme (MRU)\nQuando a velocidade é constante, a posição varia de modo regular:\n\n**s = s₀ + v · t**\n\nNo gráfico da posição pelo tempo, o MRU é uma **reta**, e a inclinação dela é a velocidade. No gráfico da velocidade pelo tempo, é uma reta horizontal.\n\n## Movimento com aceleração constante (MRUV)\nA aceleração mede a rapidez com que a velocidade varia: a = Δv ÷ Δt (em m/s²). No MRUV valem:\n\n- v = v₀ + a · t\n- s = s₀ + v₀ · t + a · t² ÷ 2\n- v² = v₀² + 2 · a · Δs (a equação de Torricelli, que dispensa o tempo)\n\nNa queda livre, a aceleração é a da gravidade, aproximadamente 10 m/s² nas questões do Enem (o enunciado informa o valor a usar).\n\n## Lendo gráficos\n- Em **s × t**: a inclinação é a velocidade (reta inclinada é MRU; curva é MRUV).\n- Em **v × t**: a inclinação é a aceleração, e a **área** sob a curva é o deslocamento.\n- Um trecho horizontal em s × t significa que o objeto está parado; em v × t, que a velocidade é constante.\n\n## Problemas clássicos\n- **Encontro de móveis:** iguale as posições no mesmo instante. Dois carros em sentidos opostos, a 60 e 40 km/h, separados por 200 km, se aproximam a 100 km/h e se encontram em 2 h.\n- **Ultrapassagem e travessia:** some os comprimentos. Um trem de 200 m a 20 m/s atravessa uma ponte de 400 m em (200 + 400) ÷ 20 = 30 s.\n- **Tempo de reação e distância de frenagem:** o carro percorre, sem frear, v · t_reação antes de começar a diminuir a velocidade.\n\n## Pontos de atenção\n- Converta as unidades **antes** de calcular (km/h e m/s, minutos e segundos).\n- Em trajetos com várias partes, some os deslocamentos e some os tempos, e só então divida.\n- Respeite o sinal: movimentos contra o sentido positivo têm velocidade negativa.\n- Verifique o resultado: velocidades muito acima das realistas indicam erro de unidade.\n\n## Como estudar\nComece resolvendo problemas de velocidade média e MRU, e só depois passe ao MRUV e aos gráficos. Desenhe sempre um esquema com o sentido positivo, as posições iniciais e as velocidades de cada móvel.",
+      "ordem": 1,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "natureza",
+      "slug": "ecologia-cadeias",
+      "nome": "Ecologia: cadeias alimentares",
+      "descricao": "Níveis tróficos, cadeias e teias alimentares e fluxo de energia nos ecossistemas.",
+      "texto": "## Quem come quem: os níveis tróficos\nUma cadeia alimentar mostra a sequência de seres vivos em que cada um serve de alimento para o próximo. Cada degrau é um **nível trófico**:\n\n- **Produtores:** seres autótrofos que produzem a própria matéria orgânica, como plantas, algas e cianobactérias (por fotossíntese) e algumas bactérias (por quimiossíntese). São a base da cadeia.\n- **Consumidores primários:** herbívoros, que comem os produtores.\n- **Consumidores secundários:** carnívoros que comem herbívoros.\n- **Consumidores terciários (e seguintes):** carnívoros que comem outros carnívoros.\n- **Decompositores:** fungos e bactérias que degradam restos e cadáveres, devolvendo nutrientes ao ambiente. Atuam em todos os níveis.\n\nExemplo: capim → gafanhoto → sapo → cobra → gavião. A seta aponta para quem **recebe** a matéria e a energia.\n\n## Teia alimentar\nNa natureza, quase nenhum organismo come uma só coisa. Várias cadeias se cruzam e formam uma **teia alimentar**. Uma mesma espécie pode ocupar níveis diferentes: uma onça é consumidora secundária ao comer um veado, mas terciária se comer um animal que se alimenta de herbívoros. Onívoros, como o ser humano, aparecem em mais de um nível.\n\n## O fluxo de energia\nA energia entra no ecossistema pela fotossíntese e **flui em um só sentido**: do Sol para os produtores e destes para os consumidores. Em cada passagem, grande parte é gasta na respiração, no movimento e na produção de calor (que se dissipa). Em média, **só cerca de 10%** da energia de um nível chega ao seguinte.\n\nPor exemplo: se os produtores armazenam 10.000 kJ, os herbívoros ficam com cerca de 1.000 kJ, os carnívoros primários com 100 kJ, e assim por diante. Por isso as cadeias têm poucos níveis: não sobra energia para sustentar muitos predadores de topo.\n\n> A **energia** flui em um só sentido e se perde como calor. Já a **matéria** (carbono, nitrogênio, água) é reciclada: os decompositores a devolvem ao ambiente, que a fornece de novo aos produtores. Energia flui, matéria circula.\n\n## Pirâmides ecológicas\n- **Pirâmide de energia:** sempre tem a forma de pirâmide (a base tem mais energia que os níveis acima).\n- **Pirâmide de biomassa:** normalmente é uma pirâmide, mas pode ser **invertida** em ecossistemas aquáticos, em que o fitoplâncton é pouco em massa, mas se reproduz muito rápido.\n- **Pirâmide de números:** pode ser invertida, por exemplo, quando um só vegetal grande (uma árvore) sustenta milhares de insetos.\n\n## Impactos e desequilíbrios\n- **Magnificação trófica (bioacumulação):** substâncias que não são eliminadas pelo organismo, como mercúrio, pesticidas e metais pesados, vão se acumulando e ficam mais concentradas a cada nível. Os predadores de topo são os mais afetados.\n- **Retirada de um predador:** os animais que ele caçava aumentam em número, consomem mais produtores e podem desequilibrar o ambiente.\n- **Espécies invasoras:** sem predadores naturais, podem eliminar espécies nativas.\n\n## Pontos de atenção\n- Nas cadeias, a **seta** indica o sentido da transferência de matéria e energia (do alimento para quem o come).\n- Confira se o texto trata de energia, de matéria ou de número de indivíduos, porque os resultados diferem.\n- Em questões sobre ação humana, ligue a causa (por exemplo, o desmatamento ou o uso de agrotóxicos) à consequência na teia.\n\n## Como estudar\nDesenhe cadeias e teias de ambientes brasileiros (Cerrado, Pantanal, Mata Atlântica) e simule o que ocorre quando uma espécie some ou aumenta. Pratique contas com a regra dos 10% e a leitura de pirâmides.",
+      "ordem": 2,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "natureza",
+      "slug": "leis-newton",
+      "nome": "Dinâmica: as leis de Newton",
+      "descricao": "Inércia, força resultante e aceleração, ação e reação, peso, normal e atrito, e como montar o diagrama de forças.",
+      "texto": "## Força e movimento\nA dinâmica estuda as **causas** do movimento: as forças. Força é uma grandeza vetorial (tem intensidade, direção e sentido), medida em **newtons (N)**. 1 N é a força que dá a uma massa de 1 kg a aceleração de 1 m/s². As três leis de Newton organizam todo esse estudo.\n\n## 1ª Lei: inércia\nUm corpo em repouso tende a ficar em repouso, e um corpo em movimento retilíneo e uniforme tende a continuar assim, **a menos que a força resultante sobre ele seja diferente de zero**. A **inércia** é essa resistência à mudança de movimento, e a **massa** é a medida dela.\n\nÉ por isso que, quando o ônibus freia, os passageiros são \"jogados\" para a frente: o corpo tende a continuar em movimento. Também explica o uso do cinto de segurança e do encosto de cabeça.\n\n## 2ª Lei: princípio fundamental\nA força resultante é igual ao produto da massa pela aceleração:\n\n**F_R = m · a**\n\nQuanto maior a massa, menor a aceleração para a mesma força. A **força peso** é um caso: P = m · g (g ≈ 10 m/s² nas questões do Enem). Uma pessoa de 60 kg tem peso de 600 N na Terra. Na Lua (g ≈ 1,6 m/s²), a massa continua 60 kg, mas o peso é menor.\n\nExemplo: um bloco de 5 kg é puxado por uma força de 20 N e sofre atrito de 5 N. A resultante é 15 N e a aceleração é 15 ÷ 5 = **3 m/s²**.\n\n## 3ª Lei: ação e reação\nQuando um corpo A exerce uma força sobre um corpo B, B exerce em A uma força de mesma intensidade, mesma direção e **sentido oposto**.\n\n> Ação e reação **atuam em corpos diferentes**, por isso não se anulam. Ao caminhar, você empurra o chão para trás e o chão empurra você para a frente. Um foguete sobe porque expulsa gases para baixo e é empurrado para cima.\n\n## Forças comuns nos problemas\n- **Peso (P):** a atração da Terra, vertical e para baixo.\n- **Normal (N):** a força de contato perpendicular à superfície de apoio.\n- **Atrito:** se opõe ao movimento (ou à tendência de movimento); f = μ · N. O atrito estático, que segura o corpo parado, costuma ser maior que o cinético (de deslizamento).\n- **Tração (T):** a força transmitida por cordas e fios.\n- **Elástica:** a força de molas, proporcional à deformação (F = k · x).\n\n## Como resolver um problema de dinâmica\n1. Desenhe o corpo e **todas as forças** que atuam nele (diagrama de corpo livre).\n2. Escolha o sentido positivo e escreva F_R = m · a em cada direção.\n3. Se há vários corpos ligados, escreva a equação para cada um.\n4. Resolva e confira as unidades.\n\nEm um elevador que **sobe acelerando**, a força normal (que a pessoa sente como \"peso\") é N = m · (g + a), maior que o peso. Se o elevador acelera para baixo, é N = m · (g − a).\n\n## Impulso e segurança\nO airbag e o cinto de segurança aumentam o **tempo** da parada. Como a mudança na quantidade de movimento é a mesma, uma freada em tempo maior significa uma força média menor sobre os ocupantes. É uma aplicação frequente em questões do Enem.\n\n## Pontos de atenção\n- A direção do movimento **não é** necessariamente a da força resultante: um carro em movimento freando tem a resultante contrária à velocidade.\n- Massa e peso são coisas diferentes (kg e N).\n- Não se esqueça do atrito, que muitas questões fornecem por meio do coeficiente μ.\n- Em equilíbrio (repouso ou MRU), a resultante é zero.\n\n## Como estudar\nTreine desenhar o diagrama de forças em todos os problemas. Resolva primeiro os casos de um único bloco e, depois, blocos ligados, planos inclinados e elevadores.",
+      "ordem": 3,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "natureza",
+      "slug": "eletrodinamica",
+      "nome": "Eletrodinâmica: circuitos, potência e consumo",
+      "descricao": "Corrente, tensão e resistência, leis de Ohm, potência e energia elétrica (kWh), associação de resistores em série e em paralelo.",
+      "texto": "## Corrente, tensão e resistência\nA eletrodinâmica estuda as cargas elétricas em movimento. Três grandezas se relacionam:\n\n- **Corrente elétrica (i):** a quantidade de carga que passa por segundo (i = Δq ÷ Δt), em **ampères (A)**.\n- **Tensão (U), ou diferença de potencial:** o \"empurrão\" que a fonte dá às cargas, em **volts (V)**.\n- **Resistência (R):** a oposição do material à passagem da corrente, em **ohms (Ω)**.\n\n## 1ª Lei de Ohm\nPara resistores ôhmicos:\n\n**U = R · i**\n\nExemplo: um resistor de 4 Ω ligado a uma fonte de 12 V é percorrido por uma corrente i = 12 ÷ 4 = **3 A**.\n\n## 2ª Lei de Ohm\nA resistência de um fio depende do material e da geometria: **R = ρ · L ÷ A**, em que ρ é a resistividade do material, L o comprimento e A a área da seção transversal. Fios mais longos têm maior resistência; fios mais grossos, menor. Por isso, os fios de maior bitola são usados em circuitos de grande corrente.\n\n## Potência e energia elétrica\nA **potência** elétrica mede a rapidez com que a energia é transformada:\n\n**P = U · i = R · i² = U² ÷ R** (em watts, W)\n\nNo exemplo acima, P = 12 · 3 = 36 W.\n\nA **energia** consumida é E = P · Δt. Na conta de luz, usa-se o **quilowatt-hora (kWh)**: a energia de um aparelho de 1 kW ligado por 1 hora (1 kWh = 3,6 · 10⁶ J).\n\nExemplo: um chuveiro de 5.000 W ligado 30 minutos por dia, durante 30 dias, consome 5 kW × 0,5 h × 30 = **75 kWh**. Com a tarifa de R$ 0,80 por kWh, custa R$ 60,00 por mês.\n\n## Associação de resistores\n- **Em série:** a mesma corrente passa por todos, as tensões se somam e **R_eq = R₁ + R₂ + …** Se um falha, o circuito é interrompido.\n- **Em paralelo:** todos recebem a mesma tensão, as correntes se somam e **1/R_eq = 1/R₁ + 1/R₂ + …** (para dois resistores, R_eq = R₁·R₂ ÷ (R₁ + R₂)). Se um falha, os outros continuam.\n\nExemplos: 2 Ω e 4 Ω em série dão 6 Ω. 6 Ω e 3 Ω em paralelo dão 18 ÷ 9 = 2 Ω. A resistência equivalente em paralelo é sempre **menor** que a menor das resistências.\n\nAs tomadas de uma casa são ligadas em **paralelo**, de modo que cada aparelho recebe a tensão da rede (127 V ou 220 V) e funciona independentemente.\n\n## Aplicações do dia a dia\n- **Chuveiro elétrico:** na posição \"inverno\", a resistência usada é **menor**, a corrente e a potência são maiores e a água esquenta mais.\n- **Fusíveis e disjuntores:** interrompem o circuito quando a corrente passa do limite, protegendo contra sobrecarga e curto-circuito.\n- **Eficiência energética:** lâmpadas de LED dão a mesma luz com muito menos potência que as incandescentes, e as etiquetas de eficiência dos aparelhos ajudam a economizar.\n\n## Pontos de atenção\n- Converta as unidades (W para kW, minutos para horas) antes de calcular o consumo em kWh.\n- Em um circuito misto, comece pelas associações mais simples e vá \"reduzindo\" o circuito.\n- Não confunda **potência** (taxa de transformação de energia) com **energia** (o total consumido).\n- Cuidado com a segurança: o que machuca é a corrente que passa pelo corpo, e a água e a pele úmida diminuem a resistência.\n\n## Como estudar\nDomine primeiro U = R · i e P = U · i. Treine a conta do consumo em kWh e a associação em série e em paralelo, que são as questões mais comuns do Enem sobre o tema.",
+      "ordem": 4,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "natureza",
+      "slug": "estequiometria",
+      "nome": "Estequiometria: cálculos em reações químicas",
+      "descricao": "Leis ponderais, mol e massa molar, balanceamento e cálculo das quantidades de reagentes e produtos, com limitante, pureza e rendimento.",
+      "texto": "## A matemática das reações\nA estequiometria calcula as **quantidades** de reagentes e produtos em uma reação química. Ela parte de duas ideias: a **conservação da massa** (Lavoisier: nada se cria, nada se perde, tudo se transforma) e as **proporções fixas** entre as substâncias (Proust).\n\n## Mol e massa molar\n- **Mol:** uma quantidade de matéria que contém **6,02 · 10²³** entidades (átomos, moléculas, íons). É a constante de Avogadro.\n- **Massa molar (g/mol):** a massa de 1 mol, que é numericamente igual à massa atômica ou molecular. Com H = 1, C = 12, O = 16: a água (H₂O) tem 18 g/mol e o gás carbônico (CO₂) tem 44 g/mol.\n- **Volume molar:** nas CNTP (0 °C e 1 atm), 1 mol de qualquer gás ocupa **22,4 L**. Em outras condições, o Enem fornece o valor.\n\n## Roteiro de resolução\n1. Escreva a **equação** e faça o **balanceamento** (os coeficientes indicam a proporção em mols).\n2. Identifique o que é **dado** e o que é **pedido**.\n3. Converta o dado para **mols** (massa ÷ massa molar; volume ÷ volume molar).\n4. Use a **proporção dos coeficientes** (regra de três) para achar os mols da substância pedida.\n5. Converta para a unidade que a questão pede.\n\n## Exemplos\n**1. Formação da água:** 2 H₂ + O₂ → 2 H₂O. Se 4 g de H₂ (2 mol) reagem totalmente, formam 2 mol de H₂O, ou 36 g.\n\n**2. Combustão do metano:** CH₄ + 2 O₂ → CO₂ + 2 H₂O. Queimar 16 g de metano (1 mol) produz 1 mol de CO₂, isto é, **44 g de gás carbônico**. Por isso a queima de combustíveis é relevante no Enem: a conta mostra quanto CO₂ cada combustível emite.\n\n**3. Decomposição do calcário:** CaCO₃ → CaO + CO₂. De 100 g de CaCO₃ (1 mol) obtêm-se 56 g de CaO e 44 g de CO₂. A soma (56 + 44 = 100) confirma a conservação da massa.\n\n## Casos especiais\n- **Reagente limitante e em excesso:** quando as quantidades dos reagentes não estão na proporção da equação, o que se acaba primeiro (limitante) determina quanto de produto se forma; o outro sobra.\n- **Rendimento:** o rendimento real costuma ser menor que o teórico. Se o rendimento é de 80%, a massa obtida é 0,8 da calculada.\n- **Pureza:** em uma amostra com 90% de pureza, só 90% da massa participa da reação.\n- **Reações consecutivas:** o produto de uma etapa é o reagente da seguinte; encadeie as proporções.\n\n## Pontos de atenção\n- Sem **balancear** a equação, todas as proporções saem erradas.\n- Confira se a quantidade dada é em **massa, mols ou volume** e converta antes de usar os coeficientes.\n- Os coeficientes dizem a proporção em **mols** (e em volume de gases), não em massa.\n- Se há rendimento ou pureza, aplique-os no momento certo (na massa dada ou no produto obtido).\n\n## Como estudar\nTreine o roteiro de cinco passos com reações simples (combustão, neutralização, decomposição). Depois, passe às questões com reagente limitante, pureza e rendimento, que o Enem usa em contextos de ambiente e indústria.",
+      "ordem": 5,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "natureza",
+      "slug": "genetica-mendel",
+      "nome": "Genética: as leis de Mendel",
+      "descricao": "Genótipo e fenótipo, 1ª e 2ª leis de Mendel, quadro de Punnett, heredogramas, probabilidade e padrões de herança (codominância, ligada ao sexo).",
+      "texto": "## Como as características são herdadas\nA genética estuda a hereditariedade. Gregor Mendel, trabalhando com ervilhas no século XIX, descobriu as regras básicas de como as características passam dos pais para os filhos.\n\n## Vocabulário essencial\n- **Gene:** trecho do DNA que determina uma característica; **alelos** são as formas diferentes de um gene.\n- **Genótipo:** os alelos que o indivíduo possui (AA, Aa, aa). **Fenótipo:** a característica que se manifesta (cor, forma, tipo sanguíneo).\n- **Dominante:** o alelo que se manifesta mesmo em dose única (A). **Recessivo:** só se manifesta em dose dupla (aa).\n- **Homozigoto:** dois alelos iguais (AA ou aa). **Heterozigoto:** dois alelos diferentes (Aa).\n\n## 1ª Lei de Mendel: segregação\nCada característica é determinada por um **par de fatores** (alelos). Na formação dos gametas, esses fatores **se separam**, e cada gameta recebe apenas um deles.\n\nCruzamento de dois heterozigotos (Aa × Aa), feito no quadro de Punnett:\n\n- Genótipos: **1 AA : 2 Aa : 1 aa**\n- Fenótipos: **3 dominantes : 1 recessivo**\n\nExemplo: o albinismo é recessivo. Um casal de heterozigotos (Aa) tem 1/4 de chance (25%) de ter uma criança albina (aa).\n\n## 2ª Lei de Mendel: segregação independente\nOs genes de características diferentes, localizados em **cromossomos diferentes**, se separam de forma independente. O cruzamento de duplo-heterozigotos (AaBb × AaBb) gera fenótipos na proporção **9 : 3 : 3 : 1**. Na prática, calcule cada característica separadamente e **multiplique** as probabilidades.\n\n## Probabilidade na genética\n- Regra do **\"e\"**: ocorrem juntos, **multiplique**.\n- Regra do **\"ou\"**: ocorre um ou outro, **some**.\n- **Probabilidade condicional:** se você já sabe que a pessoa tem fenótipo dominante (e, portanto, é AA ou Aa, na proporção 1 : 2), a chance de ser heterozigota é **2/3**, não 1/2. É uma pegadinha clássica.\n\n## Heredogramas (genealogias)\nSão diagramas da família: quadrados representam homens, círculos mulheres, e o preenchimento indica quem tem a característica. Dicas:\n\n- Pais **sem** a característica com filho **com** ela: a característica é **recessiva** (e os pais são heterozigotos).\n- Pais **com** a característica e filho **sem** ela: é **dominante** (e os pais são heterozigotos).\n- Se afeta mais homens e passa por mães, pense em herança **ligada ao sexo** (cromossomo X), como o daltonismo e a hemofilia.\n\n## Outros padrões de herança\n- **Dominância incompleta:** o heterozigoto tem fenótipo intermediário. Cruzar uma flor vermelha com uma branca pode dar rosa, e rosa × rosa dá 1 vermelha : 2 rosas : 1 branca.\n- **Codominância:** os dois alelos se manifestam. No grupo **sanguíneo ABO**, os alelos Iᴬ e Iᴮ são codominantes (indivíduo AB) e ambos dominam o alelo i (tipo O é ii).\n- **Herança ligada ao X:** como o homem tem um só X, basta um alelo recessivo para manifestar a característica.\n\n## Pontos de atenção\n- Escreva sempre os **genótipos possíveis** dos pais antes de montar o quadro.\n- Veja se o enunciado fala em \"probabilidade de ser\" ou \"de ter filho\" e se já há informação (condição) sobre o indivíduo.\n- Em questões sobre doenças, lembre que fatores ambientais também influenciam o fenótipo.\n- Leia o heredograma de cima para baixo, geração por geração.\n\n## Como estudar\nTreine quadros de Punnett simples até ficarem automáticos. Depois pratique heredogramas e as probabilidades com \"e\" e \"ou\", que reúnem genética e matemática na mesma questão.",
+      "ordem": 6,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "humanas",
+      "slug": "primeira-republica",
+      "nome": "Brasil: Primeira República (1889–1930)",
+      "descricao": "A República Velha: Constituição de 1891, política do café com leite, coronelismo e revoltas do período.",
+      "texto": "## O período em uma linha do tempo\nA Primeira República (ou República Velha) vai da proclamação, em **15 de novembro de 1889**, à Revolução de **1930**. Ela substitui a monarquia, mas mantém por décadas o poder nas mãos de uma elite de grandes proprietários rurais.\n\n## Os primeiros anos: a República da Espada (1889–1894)\nOs primeiros presidentes, **Deodoro da Fonseca** e **Floriano Peixoto**, eram militares. O período foi marcado por disputas políticas e econômicas (como a crise do Encilhamento) e por revoltas, como a Revolta da Armada.\n\n## A Constituição de 1891\nInspirada no modelo dos Estados Unidos, ela estabeleceu:\n\n- República **federativa**: as antigas províncias viraram estados, com muita autonomia.\n- **Presidencialismo**, com mandato de quatro anos.\n- Separação entre **Igreja e Estado** (Estado laico).\n- **Voto aberto** (não secreto) para homens alfabetizados maiores de 21 anos. Ficavam de fora as mulheres, os analfabetos (a maioria da população) e os soldados rasos, o que mantinha a participação política muito pequena.\n\n## A República das Oligarquias (1894–1930)\nCom **Prudente de Morais**, o poder passa aos civis. Os grandes cafeicultores de São Paulo e os pecuaristas de Minas Gerais se revezam na presidência, na chamada **política do café com leite**. Esse arranjo se apoiava em:\n\n- **Política dos governadores** (Campos Sales, 1898–1902): o presidente apoia as oligarquias estaduais, e elas elegem deputados e senadores que o apoiam.\n- **Coronelismo:** o poder local de grandes proprietários, os \"coronéis\", que controlavam o voto da população dependente deles (o **voto de cabresto**).\n- **Fraudes eleitorais:** votos falsos, atas \"a bico de pena\" e a \"degola\" de adversários na hora de reconhecer os eleitos.\n\n## Economia\nA economia dependia da exportação do **café**. Para sustentar os preços, o governo comprava o excedente, como previa o **Convênio de Taubaté** (1906). Com o café, cresceram as ferrovias, os portos e as primeiras indústrias, e com a imigração (italianos, espanhóis, japoneses e outros), formou-se uma classe operária urbana.\n\n## Revoltas e contestação\n- **Canudos (1896–1897):** comunidade sertaneja liderada por Antônio Conselheiro, destruída pelo Exército.\n- **Revolta da Vacina (1904):** reação popular no Rio de Janeiro contra a vacinação obrigatória e contra as reformas urbanas que expulsaram os pobres do centro.\n- **Revolta da Chibata (1910):** marinheiros, liderados por João Cândido, protestaram contra os castigos físicos.\n- **Contestado (1912–1916):** disputa por terra e por religião, entre Paraná e Santa Catarina.\n- **Greves operárias**, como a greve geral de 1917, e a fundação do Partido Comunista (1922).\n- **Tenentismo:** jovens oficiais contra as oligarquias, com a Revolta dos 18 do Forte (1922) e a Coluna Prestes (1925–1927).\n- **Semana de Arte Moderna (1922):** ruptura cultural que pedia uma arte brasileira.\n\n## O fim da República Velha\nA quebra da Bolsa de Nova York, em 1929, derrubou o preço do café. Em 1930, o rompimento do acordo do café com leite (o presidente Washington Luís indicou outro paulista, Júlio Prestes) levou à candidatura de **Getúlio Vargas**. Com a derrota nas urnas e o assassinato de João Pessoa, ocorreu a **Revolução de 1930**, que levou Vargas ao poder.\n\n## Pontos de atenção\n- Relacione cada revolta a sua causa social ou econômica, não apenas à data.\n- Fique atento ao **voto**: quem podia votar e como se votava são temas recorrentes.\n- Compare o discurso da República (progresso, ordem) com a realidade da exclusão política.\n\n## Como estudar\nMonte uma linha do tempo com os presidentes, as revoltas e os eventos econômicos, e ligue cada fato ao poder das oligarquias. Pratique questões com charges e textos da época, sempre perguntando quem se beneficia do sistema.",
+      "ordem": 1,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "humanas",
+      "slug": "urbanizacao-ambiente",
+      "nome": "Urbanização e meio ambiente",
+      "descricao": "Crescimento das cidades e seus problemas ambientais: ilhas de calor, inversão térmica, chuvas ácidas e segregação.",
+      "texto": "## Cidades que crescem rápido\nA **urbanização** é o aumento da proporção da população que vive nas cidades. No Brasil, o processo foi muito veloz a partir de meados do século XX, com a industrialização e o êxodo rural: o país passou de predominantemente rural a mais de 80% urbano. O crescimento rápido e pouco planejado gera impactos sociais e ambientais, muito cobrados no Enem.\n\n## Ilhas de calor\nNas áreas centrais das cidades, a temperatura é maior do que nas áreas arborizadas ou rurais ao redor. Isso ocorre porque:\n\n- o asfalto e o concreto absorvem e guardam calor;\n- há pouca vegetação e pouca água, que refrescam o ar por evaporação;\n- prédios altos dificultam a circulação do vento;\n- carros, indústrias e aparelhos de ar-condicionado liberam calor.\n\n**Soluções:** arborização, parques, telhados verdes, materiais claros e áreas permeáveis.\n\n## Inversão térmica\nNormalmente o ar mais quente, que é mais leve, sobe e leva a poluição consigo. Na inversão térmica, uma camada de ar frio fica **presa sob uma camada de ar mais quente**. O ar poluído não se dispersa e fica concentrado perto do chão. É mais comum nas manhãs frias do inverno e agrava doenças respiratórias, sobretudo em cidades cercadas por morros, como São Paulo e as de vales industriais.\n\n## Chuva ácida\nGases lançados por veículos, usinas e indústrias, como óxidos de enxofre e de nitrogênio, reagem com a água da atmosfera e formam ácidos (sulfúrico e nítrico). A chuva fica mais ácida que o normal, com pH abaixo de 5,6, e causa danos a florestas, rios e lagos, e corrói construções e monumentos. Pode ser levada pelo vento para regiões distantes da fonte.\n\n## Impermeabilização, enchentes e resíduos\n- Asfalto, calçadas e telhados impedem a infiltração da água. Ela escorre rápido para os rios e causa **enchentes e alagamentos**, que se agravam com a ocupação de várzeas e encostas.\n- O **lixo** mal destinado (lixões e aterros inadequados) contamina o solo e a água.\n- A falta de **saneamento** (esgoto e água tratada) polui os rios e causa doenças.\n\n## Desigualdade e segregação\nOs problemas ambientais não atingem todos da mesma forma. A **segregação socioespacial** leva as famílias de menor renda a áreas periféricas, encostas, margens de rios e áreas de risco, enquanto os bairros mais ricos concentram infraestrutura, áreas verdes e segurança. A **especulação imobiliária** e a gentrificação reforçam esse padrão.\n\n## Políticas e soluções\n- **Planejamento urbano:** Plano Diretor e o Estatuto da Cidade (2001), que prevê a função social da propriedade.\n- **Mobilidade:** transporte público de qualidade, ciclovias e menor uso do carro.\n- **Saneamento, coleta seletiva e reciclagem.**\n- **Áreas verdes**, parques lineares e proteção de nascentes.\n- **Participação popular** nas decisões.\n\n## Pontos de atenção\n- Em questões de causa e consequência, relacione o fenômeno (inversão térmica, ilha de calor) ao fator que o produz e ao grupo mais atingido.\n- Diferencie **inversão térmica** (ar parado e poluído) de **ilha de calor** (temperatura mais alta) e de **chuva ácida** (acidez da precipitação).\n- Em propostas de solução, o Enem valora medidas que combinam **ação do poder público e participação da sociedade**.\n\n## Como estudar\nAssocie cada problema ambiental a um exemplo de cidade brasileira e a uma solução possível. Esses mesmos exemplos servem de repertório na redação.",
+      "ordem": 2,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "humanas",
+      "slug": "escravidao-brasil-colonial",
+      "nome": "Escravidão no Brasil colonial",
+      "descricao": "Do trabalho indígena ao tráfico africano, formas de resistência (quilombos), leis até a abolição em 1888 e o legado da escravidão.",
+      "texto": "## Um sistema que moldou o país\nA escravidão marcou mais de 300 anos da história do Brasil: do início da colonização, no século XVI, até a Lei Áurea, em **1888**. O país foi um dos que mais receberam africanos escravizados no mundo (estima-se algo próximo de 5 milhões de pessoas trazidas à força) e o **último das Américas a abolir** a escravidão. O tema é um dos mais cobrados do Enem, que pede atenção ao trabalho, à resistência e às marcas que ficaram até hoje.\n\n## Da escravização indígena à africana\nNo início da colonização, os portugueses usaram o trabalho de indígenas (inclusive por meio do \"escambo\" e, depois, de escravização direta e das expedições de caça aos índios, as bandeiras). Mas a escravização indígena enfrentou a resistência dos povos, a oposição de parte da Igreja (os jesuítas) e as doenças trazidas pelos europeus. Com o **lucro do tráfico negreiro** (um negócio de grande rentabilidade para comerciantes e para a Coroa), a mão de obra africana passou a predominar a partir de meados do século XVI.\n\n## O tráfico atlântico\nAfricanos de diversas regiões (da África Centro-Ocidental, como Angola e Congo, e da África Ocidental, como Nigéria e Benim) eram capturados, vendidos e transportados em navios negreiros, em condições terríveis (os \"tumbeiros\"), e muitos morriam na viagem. Povos de culturas, línguas e religiões diferentes eram misturados e separados de suas famílias.\n\n## Onde e como trabalhavam\n- **Engenhos de açúcar** no Nordeste (principalmente Bahia e Pernambuco): trabalho pesado nas lavouras e nas casas de moenda.\n- **Mineração** (séc. XVIII, em Minas Gerais, Goiás e Mato Grosso): extração de ouro e diamantes.\n- **Fazendas de café** (séc. XIX), no Vale do Paraíba e no Oeste Paulista.\n- **Cidades:** serviços domésticos, ofícios, carregadores e o \"escravo de ganho\", que trabalhava na rua e entregava parte do dinheiro ao senhor.\n\n## Justificativas e violência\nA escravidão se sustentava na **violência** (castigos físicos e a vigilância) e em ideias que a justificavam: argumentos religiosos, ideias sobre a suposta inferioridade de africanos e o interesse econômico. Essas ideias deixaram **racismo** e desigualdade que persistem.\n\n## Resistência\nOs escravizados nunca foram passivos. Formas de resistência:\n\n- **Fugas** e formação de **quilombos**. O mais famoso foi o **Quilombo dos Palmares** (Alagoas e Pernambuco), liderado por Ganga Zumba e depois por **Zumbi**, destruído em 1694–1695. Zumbi morreu em 20 de novembro de 1695, data lembrada como Dia Nacional da Consciência Negra.\n- **Revoltas**, como a dos Malês (Bahia, 1835).\n- **Resistência cultural:** a preservação de religiões, da música, da culinária e da **capoeira**.\n- **Compra de alforria** (liberdade) e irmandades religiosas, que ajudavam seus membros.\n\n## O caminho para a abolição\nA pressão interna (movimento abolicionista, fugas em massa, nomes como Luís Gama, José do Patrocínio e André Rebouças) e externa (a Inglaterra, que combatia o tráfico) levou a leis graduais:\n\n- **1850 — Lei Eusébio de Queirós:** proíbe o tráfico de africanos (e é seguida por um tráfico interno).\n- **1871 — Lei do Ventre Livre:** filhos de escravizadas nascidos a partir da lei seriam livres, com muitas restrições.\n- **1885 — Lei dos Sexagenários:** liberta os maiores de 60 anos.\n- **1888 — Lei Áurea:** abolição da escravidão, sem nenhuma política de apoio aos libertos (terra, trabalho, educação).\n\n## O legado\nA falta de políticas de inclusão contribuiu para a desigualdade racial. A herança africana, por outro lado, está na língua, na religiosidade, na música, na culinária e nas festas brasileiras.\n\n## Pontos de atenção\n- Os africanos e seus descendentes foram **sujeitos da história**: trabalharam, resistiram e criaram cultura. Evite a visão do escravizado apenas como \"vítima passiva\".\n- Relacione a escravidão ao **pacto colonial** e ao mercantilismo (o tráfico enriquecia a metrópole).\n- Em textos e imagens (como as gravuras de Debret e de Rugendas), pergunte quem produziu a imagem e com que olhar.\n- O fim do tráfico (1850) e a abolição (1888) são **datas distintas**.\n\n## Como estudar\nMonte uma linha do tempo com as quatro leis e relacione cada uma à pressão que a provocou. Associe cada forma de resistência a um exemplo e leia trechos de fontes da época (jornais, relatos, cartas de alforria).",
+      "ordem": 3,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "humanas",
+      "slug": "era-vargas",
+      "nome": "Era Vargas (1930–1945)",
+      "descricao": "Governo Provisório, Constituição de 1934, Estado Novo, direitos trabalhistas e controle, industrialização e fim da ditadura.",
+      "texto": "## Quem foi Getúlio Vargas e por que o período importa\nA **Era Vargas** (1930–1945) é o período em que Getúlio Vargas governou o Brasil de forma contínua, primeiro por vias constitucionais e depois como ditador. Vargas voltaria à presidência pelo voto em 1951 e morreria em 1954, mas o núcleo cobrado no Enem é o primeiro governo. O período transformou o Estado, a economia e os direitos do trabalhador.\n\n## Governo Provisório (1930–1934)\nVargas assume depois da **Revolução de 1930**, que derrubou a República Velha. Principais pontos:\n\n- **Centralização do poder:** os governadores são substituídos por interventores nomeados.\n- Criação dos **ministérios do Trabalho** e da Educação.\n- **Código Eleitoral de 1932:** voto **secreto** e **voto feminino**, e a Justiça Eleitoral.\n- **Revolução Constitucionalista de 1932:** São Paulo se levanta e exige uma nova Constituição. É derrotado militarmente, mas a Constituinte é convocada.\n\n## Governo Constitucional (1934–1937)\n- **Constituição de 1934:** garante direitos trabalhistas, voto feminino e ensino primário gratuito, e fortalece o Estado.\n- **Polarização política:** de um lado, a **Aliança Nacional Libertadora (ANL)**, de esquerda, e, de outro, a **Ação Integralista Brasileira (AIB)**, de extrema-direita, inspirada no fascismo europeu.\n- **Intentona Comunista (1935):** levante fracassado, usado pelo governo para justificar a repressão.\n- **Plano Cohen (1937):** um falso plano comunista, forjado, que serviu de pretexto para o golpe.\n\n## Estado Novo (1937–1945)\nEm novembro de 1937, Vargas dá um golpe e impõe uma nova Constituição (a \"Polaca\", inspirada em modelos autoritários europeus).\n\n- **Ditadura:** fechamento do Congresso, extinção dos partidos, **censura** e repressão a opositores.\n- **Propaganda:** o DIP (Departamento de Imprensa e Propaganda) constrói a imagem de Vargas como \"pai dos pobres\" e controla a imprensa, o rádio e o cinema.\n- **Legislação trabalhista:** salário mínimo (1940), Justiça do Trabalho e a **CLT (1943)**. Os sindicatos ficam atrelados ao Estado (imposto sindical). Os direitos foram reais, mas apresentados como uma **concessão do governo**, e acompanhados de controle sobre os trabalhadores.\n- **Nacionalismo e industrialização:** incentivo à indústria de base, como a **Companhia Siderúrgica Nacional** (Volta Redonda) e a Companhia Vale do Rio Doce.\n\n## Economia\nA crise de 1929 afetou o café, e o governo comprou e queimou o excedente para sustentar os preços. A industrialização cresceu pelo modelo de **substituição de importações** e pelo papel ativo do Estado na economia.\n\n## O fim do Estado Novo\nO Brasil entrou na **Segunda Guerra Mundial** ao lado dos Aliados, enviando a Força Expedicionária Brasileira à Itália (1944). A contradição de lutar contra o fascismo no exterior mantendo uma ditadura em casa enfraqueceu o regime. Em **1945**, Vargas foi deposto pelos militares.\n\n## Retorno\nEleito presidente em 1950, Vargas governou de 1951 a 1954, com uma política nacionalista (criação da **Petrobras**, em 1953). Cercado por crises políticas, suicidou-se em 24 de agosto de 1954.\n\n## Pontos de atenção\n- Não trate o período como um bloco único: são **três fases** com características diferentes.\n- Avalie os direitos trabalhistas junto com o **controle** sobre os sindicatos.\n- Relacione as ideias de **populismo** (relação direta entre líder e povo) e de **nacionalismo** à propaganda do Estado Novo.\n- O mundo da época (crise de 1929, fascismo e Segunda Guerra) explica muitas escolhas do governo.\n\n## Como estudar\nFaça um quadro com as três fases (data, regime, medidas, oposição) e ligue cada medida trabalhista, política e econômica a um contexto. Treine a leitura de cartazes e discursos de propaganda do período.",
+      "ordem": 4,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "humanas",
+      "slug": "revolucao-industrial",
+      "nome": "Revolução Industrial",
+      "descricao": "Origem na Inglaterra, as fases da industrialização, o mundo do trabalho, as classes sociais, as reações operárias e as consequências.",
+      "texto": "## O que foi\nA **Revolução Industrial** foi o conjunto de mudanças que transformaram a produção artesanal em produção mecanizada, em fábricas. Começou na **Inglaterra**, por volta de **1760**, e mudou o trabalho, as cidades, a economia e a vida cotidiana no mundo inteiro.\n\n## Por que começou na Inglaterra\n- **Capital acumulado** com o comércio e a exploração colonial.\n- **Mão de obra disponível:** os **cercamentos** (enclosures) expulsaram camponeses do campo, e eles foram trabalhar nas cidades.\n- **Recursos naturais:** grandes reservas de **carvão** e de ferro.\n- **Mercado consumidor** amplo, no país e nas colônias, e uma marinha poderosa.\n- **Estabilidade política** e liberdade para os negócios (após a Revolução Gloriosa de 1688).\n\n## As fases da industrialização\n- **1ª fase (c. 1760–1860):** energia do **carvão** e da **máquina a vapor** (James Watt), indústria **têxtil** (máquina de fiar, tear mecânico), ferrovias e navios a vapor.\n- **2ª fase (c. 1860–1914):** **aço**, **eletricidade**, **petróleo** e motor a combustão, indústria química, a linha de montagem. Entram na disputa os **Estados Unidos, a Alemanha e o Japão**. Surgem as grandes empresas e os monopólios.\n- **3ª fase (a partir da metade do século XX):** eletrônica, informática, telecomunicações, automação e robótica, energia nuclear. Também chamada de Revolução Técnico-Científica.\n- Fala-se hoje em uma **4ª revolução**, com inteligência artificial, internet das coisas e automação avançada, ainda em debate.\n\n## Mudanças no trabalho\n- **Fábricas** com jornadas de 12 a 16 horas, disciplina rígida, salários baixos, e **trabalho infantil e feminino** com condições precárias.\n- **Divisão do trabalho:** cada operário faz uma etapa, o que aumenta a produção e retira o controle do trabalhador sobre o produto. Na 2ª fase, o **taylorismo** e o **fordismo** levaram essa lógica ao extremo.\n- Nascem duas classes sociais centrais: a **burguesia industrial** (donos dos meios de produção) e o **proletariado** (que vende a sua força de trabalho).\n\n## Reações dos trabalhadores\n- **Ludismo:** a destruição de máquinas, vistas como causa do desemprego.\n- **Sindicatos e o cartismo:** organização para pedir melhores salários, redução da jornada e direitos políticos.\n- **Ideias socialistas e anarquistas:** críticas ao capitalismo, como as de Marx e Engels no **Manifesto Comunista** (1848).\n- O **liberalismo** (Adam Smith) defendia a livre concorrência e a pouca intervenção do Estado.\n\n## Consequências\n- **Urbanização acelerada:** as cidades cresceram sem infraestrutura, com moradias precárias, poluição e doenças.\n- **Impactos ambientais:** poluição do ar e dos rios, e o aumento da emissão de gases do efeito estufa.\n- **Imperialismo (neocolonialismo):** a busca por matérias-primas e mercados levou as potências a dominar a África e a Ásia no século XIX.\n- **Divisão internacional do trabalho:** países industrializados fabricam e vendem produtos; os outros fornecem matérias-primas.\n\n## E o Brasil?\nO país se industrializou tarde, a partir do final do século XIX, com os recursos do café e depois, com mais intensidade, na Era Vargas e no governo de Juscelino Kubitschek.\n\n## Pontos de atenção\n- Distinga as **fases** pelas fontes de energia e pelas inovações: carvão e vapor, depois eletricidade e petróleo, depois informática.\n- Relacione a Revolução Industrial a temas atuais: **trabalho**, **automação**, **meio ambiente** e **desigualdade**.\n- Em textos e imagens (gravuras de fábricas, relatos de operários), identifique o ponto de vista de quem os produziu.\n\n## Como estudar\nMonte uma tabela com as fases (período, energia, setores, países, consequências) e outra com as classes sociais e suas reações. Depois pratique a comparação com a automação de hoje.",
+      "ordem": 5,
+      "habilidades": [],
+      "competencias_redacao": []
+    },
+    {
+      "area": "redacao",
+      "slug": "competencias",
+      "nome": "As cinco competências da redação",
+      "descricao": "O que a banca avalia: norma culta, tema e tipo textual, argumentação, coesão e proposta de intervenção.",
+      "texto": "## Como a redação é corrigida\nA redação do Enem vale de 0 a 1.000 pontos. Ela é avaliada em **cinco competências**, cada uma de 0 a 200, com notas em níveis de 40 em 40 pontos (0, 40, 80, 120, 160 e 200). Dois corretores avaliam o texto de forma independente; a nota é a média das notas deles, e um terceiro corretor entra se houver uma discrepância grande entre os dois.\n\n## As cinco competências\n- **Competência 1: domínio da norma culta.** Avalia o uso da modalidade escrita formal da língua portuguesa: ortografia, acentuação, pontuação, concordância, regência, crase, escolha de palavras e estrutura das frases. Um texto com poucos desvios e com boa construção das orações vai bem aqui. Evite gírias e marcas de oralidade.\n- **Competência 2: compreensão da proposta e tipo textual.** Verifica se você entendeu o **tema**, se desenvolveu o texto com **argumentação**, no modelo **dissertativo-argumentativo**, e se usou **repertório** de diversas áreas do conhecimento (história, sociologia, filosofia, literatura, ciência, atualidades). Fugir do tema leva à nota zero em toda a redação; abordar só parte dele é \"tangenciar\" e reduz bastante a nota.\n- **Competência 3: seleção e organização de argumentos.** Avalia se há um **ponto de vista claro** (tese) e se as informações, os fatos e as opiniões estão selecionados, relacionados e organizados de forma coerente para defendê-lo. Argumentos soltos, repetidos ou contraditórios derrubam a nota.\n- **Competência 4: coesão.** Avalia o uso dos **mecanismos linguísticos** que ligam as partes do texto: conectivos entre frases e parágrafos, pronomes e outros elementos de retomada, e a organização em parágrafos. Importa a **variedade** e a adequação dos conectivos, não a quantidade.\n- **Competência 5: proposta de intervenção.** Avalia se há uma proposta de solução para o problema discutido, **detalhada**, relacionada ao tema e **respeitando os direitos humanos**. Veja o assunto \"Proposta de intervenção\".\n\n## Situações que zeram a redação\nAlgumas situações levam a nota zero em todo o texto, entre elas: **fuga ao tema**, **não atender ao tipo dissertativo-argumentativo**, **texto de até sete linhas**, **cópia dos textos motivadores** sem pelo menos oito linhas próprias, **impropérios**, **parte desconectada do tema** e **folha em branco**. A lista completa está na Cartilha do Participante do Inep, que você deve ler antes da prova.\n\n> Em todas as competências, a pergunta do corretor é a mesma: \"o que está no papel mostra que o participante domina isto?\". Escreva para ser entendido.\n\n## Como usar as competências para estudar\n- Depois de escrever, corrija-se **uma competência por vez**, relendo o texto com um foco só (primeiro a gramática, depois os argumentos e assim por diante).\n- Use a grade das competências como lista de conferência: tem tese? Cada parágrafo tem uma ideia? Há conectivos variados? A proposta tem agente, ação, meio, finalidade e detalhamento?\n- Compare o seu texto com as redações nota 1.000 divulgadas pelo Inep.\n\n## Pontos de atenção\n- A redação é **dissertativo-argumentativa**: não é narração, nem carta, nem poema.\n- Use a **terceira pessoa** e uma linguagem formal, sem se dirigir ao leitor.\n- Texto escrito com pouca letra legível ou fora do espaço da folha também compromete a avaliação.\n- Treinar com o **tempo** é essencial: a prova tem pouco tempo para planejar, escrever e passar a limpo.\n\n## Como estudar\nEscreva uma redação por semana, autoavalie com as cinco competências e anote os erros que mais se repetem. Troque os textos com colegas ou professores para ter um segundo olhar.",
+      "ordem": 1,
+      "habilidades": [],
+      "competencias_redacao": [
+        {
+          "numero": 1,
+          "titulo": "Demonstrar domínio da modalidade escrita formal da língua portuguesa."
+        },
+        {
+          "numero": 2,
+          "titulo": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+        },
+        {
+          "numero": 3,
+          "titulo": "Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+        },
+        {
+          "numero": 4,
+          "titulo": "Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+        },
+        {
+          "numero": 5,
+          "titulo": "Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+        }
+      ]
+    },
+    {
+      "area": "redacao",
+      "slug": "estrutura-texto",
+      "nome": "Estrutura do texto dissertativo-argumentativo",
+      "descricao": "Introdução, desenvolvimento e conclusão em um texto dissertativo-argumentativo.",
+      "texto": "## O texto dissertativo-argumentativo\nÉ o tipo de texto pedido no Enem: você defende um **ponto de vista** (tese) sobre um tema e o sustenta com **argumentos**. Ele é impessoal e formal, e costuma ter de **quatro a cinco parágrafos**, em uma folha de 30 linhas.\n\n## Introdução: apresentar o tema e a tese\nO primeiro parágrafo faz três coisas:\n\n1. **Contextualiza** o tema (um dado, um fato histórico, uma citação ou um conceito).\n2. Mostra que você **entendeu o recorte** da proposta.\n3. Apresenta a **tese**: o ponto de vista que será defendido, muitas vezes já antecipando os argumentos.\n\nExemplo de tese: \"Assim, a persistência da desigualdade de acesso à educação no Brasil decorre da omissão estatal e da herança histórica de exclusão.\"\n\n## Desenvolvimento: argumentar\nEm geral são **dois parágrafos**, cada um com um argumento. Um bom parágrafo de desenvolvimento tem:\n\n- **Tópico frasal:** uma frase que anuncia a ideia do parágrafo.\n- **Argumentação:** explicação, causa e consequência, comparação, exemplo, dado estatístico ou fato.\n- **Repertório sociocultural:** referência de outra área (obra, filósofo, fato histórico, lei, notícia) que apoie a argumentação. Para valer, o repertório deve ser **legitimado** (verdadeiro), **pertinente** (ligado ao tema) e **produtivo** (usado para sustentar o argumento, e não colado como enfeite).\n- **Fechamento:** uma frase que retome a ideia e a ligue à tese.\n\n> Um argumento não é uma opinião solta (\"a escola é importante\"). É uma razão que explica **por que** a tese é verdadeira, apoiada em algo concreto.\n\n## Conclusão: retomar e propor\nO último parágrafo retoma a tese e apresenta a **proposta de intervenção** (agente, ação, meio, finalidade e detalhamento). É a hora de mostrar que a discussão leva a uma solução viável, respeitando os direitos humanos.\n\n## Ligação entre as partes\nUse **conectivos** variados entre parágrafos e dentro deles (\"Em primeiro lugar\", \"Ademais\", \"Por conseguinte\", \"Nesse sentido\", \"Dessa forma\"). Cada conectivo deve indicar a relação certa: adição, oposição, causa, conclusão. Retome ideias com pronomes e sinônimos para evitar repetição.\n\n## Planejamento antes de escrever\nGaste os primeiros minutos em um **rascunho de ideias**: tese, dois argumentos, repertório para cada um e a proposta de intervenção. Um texto planejado é mais coerente (Competência 3) e mais fácil de escrever com o tempo curto da prova.\n\n## Erros comuns\n- Introdução longa demais ou sem tese.\n- **Parágrafo de desenvolvimento sem argumento** (só repete a tese).\n- Uso de repertório decorado, que não conversa com o tema.\n- Generalizações (\"todo mundo\", \"sempre\") e clichês (\"desde os primórdios\", \"nos dias atuais\").\n- Conclusão sem proposta, ou proposta que não resolve o problema discutido.\n- Texto em primeira pessoa com opiniões do tipo \"eu acho\".\n\n## Como estudar\nTreine só a **introdução** com vários temas, depois só o **desenvolvimento** e, por fim, a **conclusão**. Releia redações nota 1.000 e marque onde estão a tese, os argumentos, o repertório e a proposta. Com isso, a estrutura vira hábito.",
+      "ordem": 2,
+      "habilidades": [],
+      "competencias_redacao": [
+        {
+          "numero": 2,
+          "titulo": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+        },
+        {
+          "numero": 3,
+          "titulo": "Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+        }
+      ]
+    },
+    {
+      "area": "redacao",
+      "slug": "proposta-intervencao",
+      "nome": "Proposta de intervenção",
+      "descricao": "Como elaborar a proposta de intervenção: agente, ação, meio, finalidade e detalhamento (Competência 5).",
+      "texto": "## O que é e por que vale tanto\nA proposta de intervenção é a parte da redação em que você apresenta uma solução para o problema que discutiu. Ela é avaliada na **Competência 5** e vale até 200 pontos (um quinto da nota). Também é o lugar onde mais se perdem pontos por esquecimento de elementos.\n\n## Os cinco elementos\nUma proposta completa traz:\n\n1. **Agente:** quem vai agir (o Ministério da Educação, o governo estadual, a mídia, as escolas, as empresas, as famílias, as ONGs).\n2. **Ação:** o que será feito (criar, ampliar, fiscalizar, promover, investir).\n3. **Meio ou modo:** como a ação será feita (por meio de campanhas, de leis, de parcerias, de plataformas digitais).\n4. **Finalidade ou efeito:** para que serve a ação, qual o resultado esperado (\"a fim de\", \"para que\", \"com o intuito de\").\n5. **Detalhamento:** uma informação extra que explica ou exemplifica qualquer um dos elementos anteriores (por exemplo, como funcionará o meio ou quem será beneficiado).\n\nQuanto mais elementos presentes, mais alta a nota; o detalhamento é o que costuma diferenciar a nota máxima.\n\n## Exemplo\nTema: \"Desafios para a valorização de comunidades tradicionais no Brasil.\"\n\n> \"Portanto, cabe ao Ministério da Educação (agente) incluir, no currículo escolar, conteúdos sobre a história e a cultura dessas comunidades (ação), por meio de materiais didáticos produzidos em parceria com os próprios povos (meio), a fim de combater o preconceito e fortalecer o reconhecimento da diversidade (finalidade). Essa medida, aplicada desde o ensino fundamental, formará cidadãos mais respeitosos (detalhamento).\"\n\n## Regras que não podem ser quebradas\n- A proposta deve **respeitar os direitos humanos**. Propostas que defendem violência, tortura, pena de morte, \"justiça com as próprias mãos\" ou a exclusão de grupos são penalizadas na Competência 5.\n- Deve ter **relação com o tema e com o que foi discutido** no texto. Uma solução genérica, que serviria para qualquer tema, perde pontos.\n- Deve ser **viável** e detalhar **como** será feita, não só \"o que deve ser feito\".\n- Não basta dizer \"o governo deve resolver o problema\": falta ação, meio e finalidade.\n\n## Como organizar o parágrafo\nCabe em um parágrafo final, de uns 5 a 8 linhas, e pode ser introduzido por expressões como \"Portanto\", \"Diante do exposto\", \"Dessa forma, cabe...\". Algumas redações bem avaliadas dividem a proposta em **duas ações**, cada uma com seu agente, o que permite mais detalhamento.\n\n## Erros comuns\n- Agente vago (\"a sociedade\", \"todos nós\") ou ausente.\n- Verbos fracos (\"deve haver\", \"é preciso\") sem dizer quem faz o quê.\n- Proposta que nada tem a ver com os argumentos do texto.\n- Frases como \"só assim o Brasil será um país melhor\", que não são uma finalidade concreta.\n- Proposta irreal (\"zerar a pobreza em um ano\").\n\n## Roteiro de conferência\nAntes de entregar, sublinhe no seu texto: **quem** age, **o que** faz, **como** faz, **para quê** e **que detalhe** foi acrescentado. Se faltar algum, complete. Veja também se a proposta responde ao problema que você apontou na introdução e no desenvolvimento.\n\n## Como estudar\nPara cada tema que treinar, escreva duas propostas diferentes com os cinco elementos. Compare as suas com as dos textos nota 1.000 do Inep e observe como eles detalham o meio e o efeito.",
+      "ordem": 3,
+      "habilidades": [],
+      "competencias_redacao": [
+        {
+          "numero": 5,
+          "titulo": "Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+        }
+      ]
+    },
+    {
+      "area": "redacao",
+      "slug": "coesao-conectivos",
+      "nome": "Coesão e conectivos",
+      "descricao": "Coesão referencial e sequencial, conectivos por relação de sentido, uso entre parágrafos e erros que baixam a nota da Competência 4.",
+      "texto": "## Coesão e coerência\n**Coesão** é a ligação entre as partes do texto por meio de **elementos da língua** (conectivos, pronomes, repetições e substituições). **Coerência** é a relação de **sentido** entre as ideias: que o texto \"faça sentido\" como um todo. A Competência 4 do Enem avalia a **coesão**, isto é, a articulação entre as frases, os períodos e os parágrafos.\n\n## Os dois tipos de coesão\n- **Coesão referencial:** retoma ou antecipa termos já citados, para evitar repetição. Usa-se: **pronomes** (\"este problema\", \"tal cenário\", \"o qual\"), **sinônimos**, **expressões resumitivas** (\"essa realidade\", \"esse quadro\") e a **elipse**.\n- **Coesão sequencial:** organiza a sequência das ideias, em geral com **conectivos** (conjunções, advérbios e locuções).\n\n## Conectivos por relação de sentido\n- **Adição:** além disso, ademais, ainda, bem como, não só... mas também.\n- **Oposição:** mas, porém, contudo, entretanto, no entanto, todavia.\n- **Concessão:** embora, ainda que, mesmo que, apesar de, conquanto.\n- **Causa:** porque, pois, visto que, já que, uma vez que, em virtude de.\n- **Consequência:** de modo que, de forma que, tanto que, por isso.\n- **Conclusão:** portanto, logo, por conseguinte, assim, dessa forma, diante disso.\n- **Finalidade:** para que, a fim de que, com o intuito de.\n- **Comparação:** assim como, tal qual, do mesmo modo.\n- **Exemplificação:** por exemplo, a saber, como (em)...\n- **Condição:** se, caso, desde que, a menos que.\n- **Tempo:** quando, enquanto, após, desde que, antes que.\n\n## Onde usar\n- **Entre os parágrafos:** o início de cada parágrafo deve ligá-lo ao anterior (\"Em primeiro lugar\", \"Ademais\", \"Por outro lado\", \"Portanto\").\n- **Dentro do parágrafo:** entre os períodos e entre as orações, para explicar causa, consequência, oposição.\n- **Retomada:** ao começar o parágrafo, retome uma ideia do anterior (\"Esse panorama...\", \"Tal problemática...\").\n\n## O que o corretor valoriza\nO nível máximo da Competência 4 pede que o texto articule bem as partes e tenha **repertório diversificado de recursos coesivos**, sem inadequações. Ou seja, a **variedade** e o **uso correto** valem mais que a quantidade. Repetir \"além disso\" em todo parágrafo mostra pouca variedade; colocar um conectivo que não corresponde à relação de sentido é uma inadequação.\n\n## Erros frequentes\n- Usar \"mas\", \"porém\" ou \"contudo\" sem haver oposição.\n- Abusar de um só conectivo (principalmente \"pois\", \"além disso\", \"portanto\").\n- Começar período com \"pois\" (em geral vem depois do verbo ou no meio da oração).\n- Confundir **\"por que\"**, **\"porque\"**, **\"por quê\"** e **\"porquê\"**.\n- Usar \"onde\" sem se referir a lugar físico.\n- Esquecer a **vírgula** antes ou depois de conectivos como \"portanto\", \"contudo\" e \"entretanto\".\n- Deixar parágrafos \"soltos\", sem nenhuma ligação com o anterior.\n\n## Exercício simples\nPegue duas frases: \"O país investe pouco em educação. A desigualdade persiste.\" Ligue de três formas: causa (\"A desigualdade persiste porque o país investe pouco em educação\"), consequência (\"O país investe pouco em educação, de modo que a desigualdade persiste\") e concessão (\"Embora o país invista pouco em educação, ...\", se a segunda frase for uma oposição). Perceba como o sentido muda com cada conectivo.\n\n## Pontos de atenção\n- Primeiro decida a **relação** entre as ideias (causa, oposição, conclusão) e só depois escolha o conectivo.\n- Evite o excesso de conectivos: o texto precisa respirar.\n- Prefira pronomes e expressões resumitivas a repetir a mesma palavra.\n- Releia o texto e confira se cada parágrafo \"conversa\" com o anterior.\n\n## Como estudar\nMonte uma lista pessoal de conectivos por relação, com pelo menos três opções por tipo, e consulte-a quando escrever. Depois reescreva redações antigas trocando conectivos repetidos e conferindo se cada um respeita a relação de sentido.",
+      "ordem": 4,
+      "habilidades": [],
+      "competencias_redacao": [
+        {
+          "numero": 4,
+          "titulo": "Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+        }
+      ]
+    },
+    {
+      "area": "redacao",
+      "slug": "repertorio-sociocultural",
+      "nome": "Repertório sociocultural",
+      "descricao": "O que é repertório legitimado, pertinente e produtivo, tipos de repertório, como usá-lo no parágrafo e como montar o seu banco.",
+      "texto": "## O que é repertório sociocultural\nÉ o conjunto de informações, referências e conhecimentos que você traz de **fora do texto motivador** para sustentar o seu argumento: um fato histórico, uma lei, um autor, uma obra de literatura ou de cinema, um dado estatístico, um conceito de filosofia ou de sociologia, uma notícia relevante. Ele é cobrado principalmente na **Competência 2** (uso de conhecimentos de várias áreas) e ajuda a dar credibilidade à argumentação.\n\n## Os três critérios\nPara valer pontos, o repertório precisa ser:\n\n1. **Legitimado:** verdadeiro e reconhecido em uma área do conhecimento. Não vale inventar citações, números ou fatos, nem atribuir uma frase a quem não a disse.\n2. **Pertinente:** ligado ao tema da proposta. Um repertório fora do assunto não ajuda, mesmo que seja correto.\n3. **Usado de forma produtiva:** integrado ao argumento, e não só \"colado\". Você apresenta a referência, explica o que ela significa e a relaciona com o tema e com a tese.\n\n> Citar um autor e passar para o assunto seguinte é \"enfeite\". Citar, explicar e **usar a ideia para provar o seu ponto** é repertório produtivo.\n\n## Tipos de repertório\n- **Histórico:** fatos e períodos (a Revolução Industrial, a Era Vargas, a escravidão).\n- **Filosófico e sociológico:** conceitos (Platão e a caverna, Hannah Arendt e a banalidade do mal, Zygmunt Bauman e a modernidade líquida, Durkheim e a anomia, Foucault e o poder disciplinar).\n- **Legal:** a **Constituição Federal de 1988**, o Estatuto da Criança e do Adolescente, o Marco Civil da Internet e os tratados de direitos humanos.\n- **Literário e artístico:** romances, poemas, filmes, séries, músicas e pinturas.\n- **Dados e pesquisas:** números do IBGE, da ONU, da OMS, de institutos de pesquisa (cite a fonte e o ano, quando souber, e só se tiver certeza).\n- **Atualidades:** notícias e fatos recentes.\n\n## Como usar em três passos\n1. **Apresente:** \"Segundo o sociólogo Zygmunt Bauman, a sociedade contemporânea vive uma *modernidade líquida*, em que os laços são frágeis.\"\n2. **Explique/Relacione:** \"Nesse sentido, o uso excessivo das redes sociais ilustra essa fragilidade, pois substitui vínculos presenciais por contatos superficiais.\"\n3. **Feche com a tese:** \"Logo, a dependência digital compromete a saúde mental dos jovens.\"\n\n## Como construir o seu banco de repertório\n- Organize por **eixos temáticos** (educação, meio ambiente, tecnologia, saúde, desigualdade social, cultura, violência, direitos humanos, trabalho).\n- Para cada eixo, guarde **dois ou três** repertórios fortes, com os pontos principais e como relacioná-los.\n- Aproveite o que você já estuda em História, Filosofia, Sociologia, Geografia, Literatura e Ciências.\n- Acompanhe notícias e leia/assista a obras diversas, e anote a fonte para confirmar depois.\n\n## Cuidados\n- **Não decore** um repertório e force-o em qualquer tema. Um repertório \"coringa\" só serve se você o adaptar com cuidado ao assunto.\n- Referências que vêm apenas dos **textos motivadores** da prova costumam valer menos do que as que você traz por conta própria.\n- Em caso de **dúvida** sobre um dado ou uma citação, prefira referir-se à ideia (sem inventar números exatos) ou escolha outro repertório.\n- Pouco, mas bom, vale mais que muito e solto: **dois repertórios bem explicados** são melhores que cinco apenas citados.\n\n## Pontos de atenção\n- A repetição do mesmo repertório em todas as redações treinadas empobrece o seu texto; varie o banco.\n- Coloque o repertório no **início do parágrafo** de desenvolvimento ou na introdução, e retome-o no fim para mostrar a ligação com a tese.\n- Não use repertório que **desrespeite os direitos humanos** (por exemplo, textos que justifiquem violência).\n\n## Como estudar\nEscolha um tema por semana, liste três repertórios possíveis (um histórico, um filosófico ou sociológico, um de dados ou de legislação) e escreva um parágrafo para cada um no modelo \"apresentar, explicar, relacionar\". Compare com as redações nota 1.000 do Inep.",
+      "ordem": 5,
+      "habilidades": [],
+      "competencias_redacao": [
+        {
+          "numero": 2,
+          "titulo": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+        }
+      ]
+    }
+  ],
+  "aulas": [
+    {
+      "area": "matematica",
+      "assunto": "porcentagem-juros",
+      "titulo": "Porcentagem e juros: do zero ao avançado",
+      "youtube_id": "elhxA-qB0-s",
+      "canal": "Professor Lucas Marques - Assimilando a Matemática",
+      "titulo_video": "REVISÃO ENEM 2026: PORCENTAGEM e JUROS do ZERO ao AVANÇADO | Aula 1",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 1,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "porcentagem-juros",
+      "titulo": "Porcentagem no Enem: questões resolvidas",
+      "youtube_id": "HpKO7E2fqt0",
+      "canal": "Escola de Números com Thyago Araujo",
+      "titulo_video": "Porcentagem  no ENEM | Questões resolvidas",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 2,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "razao-proporcao",
+      "titulo": "Razão, proporção e regra de três",
+      "youtube_id": "RjaV8XhZYJQ",
+      "canal": "Professor Victor Polillo - Matemática",
+      "titulo_video": "Razão, Proporção e Regra de 3 - Matemática para Vestibular.",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 3,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "razao-proporcao",
+      "titulo": "Regra de três simples no Enem",
+      "youtube_id": "5jvYGGhiLWg",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Regra de Três Simples para o Enem - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 4,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "escalas-unidades",
+      "titulo": "Escalas: aulão completo",
+      "youtube_id": "0MmJxvxjq7M",
+      "canal": "Prof. Caio - Matemática do ENEM",
+      "titulo_video": "Tudo sobre ESCALA para o ENEM - AULÃO COMPLETO",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 5,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "escalas-unidades",
+      "titulo": "Transformações de unidades de medida",
+      "youtube_id": "DJy93yz_wio",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Transformações de Unidades de Medida no Enem - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 6,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "funcao-1grau",
+      "titulo": "Função afim (1º grau): aulão",
+      "youtube_id": "hvuFvG24FdQ",
+      "canal": "Professor Ferretto | ENEM e Vestibulares",
+      "titulo_video": "AULÃO AO VIVO: FUNÇÃO AFIM - ENEM 2020 - Aula #11",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 7,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "funcao-1grau",
+      "titulo": "Função afim no Enem: questões resolvidas",
+      "youtube_id": "E5v4d0Q8pXU",
+      "canal": "Escola de Números com Thyago Araujo",
+      "titulo_video": "Função Afim no ENEM | Questões resolvidas",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 8,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "funcao-2grau",
+      "titulo": "Função quadrática: gráfico e parábola",
+      "youtube_id": "U9I1LFFcUkw",
+      "canal": "Professor Ferretto | ENEM e Vestibulares",
+      "titulo_video": "Função do Segundo Grau (Função Quadrática): Gráfico Parábola (Aula 6 de 9)",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 9,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "funcao-2grau",
+      "titulo": "Função quadrática, Bhaskara e parábola no Enem",
+      "youtube_id": "ZZO9jwHdl40",
+      "canal": "Segue a Matemática",
+      "titulo_video": "ENEM: FUNÇÃO QUADRÁTICA, EQUAÇÃO DO 2º GRAU, FÓRMULA DE BHÁSKARA, PLANO CARTESIANO E PARÁBOLA",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 10,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "progressoes",
+      "titulo": "Progressões aritméticas e geométricas (PA e PG)",
+      "youtube_id": "oDuC3kY7hC8",
+      "canal": "Filadd Brasil",
+      "titulo_video": "📚 Aula de Progressões Aritméticas e Geométricas (PA e PG) para o ENEM 2025 e vestibulares!",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 11,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "progressoes",
+      "titulo": "Progressão geométrica no Enem",
+      "youtube_id": "musTspI14_0",
+      "canal": "TV Oficina",
+      "titulo_video": "Progressão Geométrica PG Matemática no ENEM I",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 12,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "geometria-plana",
+      "titulo": "Área e perímetro de figuras planas",
+      "youtube_id": "f2pzqgDgKQU",
+      "canal": "Matemática & CIA",
+      "titulo_video": "Área e Perímetro - Momento ENEM 14 - Geometria Plana",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 13,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "geometria-plana",
+      "titulo": "Áreas de figuras planas: questão do Enem",
+      "youtube_id": "fxVgNES1CRY",
+      "canal": "Matemática com Rafa Jesus - Tá Lembrando?",
+      "titulo_video": "Caiu no ENEM! Geometria plana: Áreas de figuras planas",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 14,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "geometria-espacial",
+      "titulo": "Prismas e cilindros no Enem",
+      "youtube_id": "KStpGtnPpps",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Prismas e Cilindros no Enem - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 15,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "geometria-espacial",
+      "titulo": "Principais prismas",
+      "youtube_id": "VlpHM4Y1gvU",
+      "canal": "Fique Tranquilo - Matemática com prof. Bruno",
+      "titulo_video": "Geometria espacial (ENEM) - Aula 9: Principais Prismas",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 16,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "analise-combinatoria",
+      "titulo": "Princípio fundamental da contagem",
+      "youtube_id": "0kayGI7ldQ8",
+      "canal": "Aprendi Matemática",
+      "titulo_video": "💡 Princípio Fundamental da Contagem - PFC (Análise Combinatória) | Matemática do ENEM       (parte1)",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 17,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "analise-combinatoria",
+      "titulo": "Princípio fundamental da contagem: questão do Enem",
+      "youtube_id": "dxk5UVbRopc",
+      "canal": "Matemática com PH",
+      "titulo_video": "Princípio Fundamental da Contagem - Questão do ENEM",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 18,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "graficos-tabelas",
+      "titulo": "Dicas para questões com gráficos e tabelas",
+      "youtube_id": "so_am2i9ZgU",
+      "canal": "Proenem - Enem 2027",
+      "titulo_video": "DICAS PARA RESOLVER QUESTÕES COM GRÁFICOS E TABELAS | Prof. Diego Viug",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 19,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "graficos-tabelas",
+      "titulo": "Gráficos e tabelas (Competência 6 da Matriz)",
+      "youtube_id": "Rv9GPi5jF3o",
+      "canal": "ENEM por Mateus Prado",
+      "titulo_video": "ENEM - MATEMÁTICA - AULA 01 - Competência 6: Gráficos e tabelas",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 20,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "estatistica",
+      "titulo": "Média, moda e mediana: revisão",
+      "youtube_id": "TBHsdCCXTuU",
+      "canal": "Descomplica",
+      "titulo_video": "Revisão ENEM 2026: Média, Moda e Mediana, Estatística e Gráficos | Caio de Britto",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 21,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "estatistica",
+      "titulo": "Média, moda e mediana no Enem",
+      "youtube_id": "X5BUC6Lc8gw",
+      "canal": "Dicasdemat Sandro Curió",
+      "titulo_video": "ESTATÍSTICA ENEM I MÉDIA, MODA e MEDIANA",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 22,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "probabilidade",
+      "titulo": "Probabilidade no Enem",
+      "youtube_id": "0pUhSVQrIZo",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Probabilidade no Enem - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 23,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "probabilidade",
+      "titulo": "Probabilidade: aula completa",
+      "youtube_id": "WjonxRW7EBI",
+      "canal": "Fabrício Pessoa",
+      "titulo_video": "PROBABILIDADE - AULA COMPLETA - ENEM - FABRÍCIO PESSOA",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 24,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "matematica",
+      "assunto": "exponencial-logaritmo",
+      "titulo": "Exponencial e logaritmo no Enem: como resolver",
+      "youtube_id": "TOkKxmbmRcs",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Como resolver questões de função exponencial no Enem? - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 25,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "matematica",
+      "assunto": "exponencial-logaritmo",
+      "titulo": "Logaritmo e exponencial: aula com questões do Enem",
+      "youtube_id": "mIQLgn0bMFU",
+      "canal": "Prof. Caio - Matemática do ENEM",
+      "titulo_video": "LIVE019 - Logaritmo e Exponencial - Matemática ENEM",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 26,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "matematica",
+      "assunto": "trigonometria-triangulo",
+      "titulo": "Seno, cosseno e tangente",
+      "youtube_id": "xkMKPDqPEjE",
+      "canal": "Fique Tranquilo - Matemática com prof. Bruno",
+      "titulo_video": "TRIGONOMETRIA NO TRIÂNGULO RETÂNGULO (ENEM) - Aula 1: Seno, cosseno e tangente",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 27,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "matematica",
+      "assunto": "trigonometria-triangulo",
+      "titulo": "Trigonometria: questões do Enem",
+      "youtube_id": "QgDMJ0NPmL8",
+      "canal": "Fique Tranquilo - Matemática com prof. Bruno",
+      "titulo_video": "TRIGONOMETRIA NO TRIÂNGULO RETÂNGULO (ENEM) Aula 7: Questões do ENEM 🔥🔥🔥",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 28,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "matematica",
+      "assunto": "geometria-analitica",
+      "titulo": "Geometria analítica: estudo do ponto e da reta",
+      "youtube_id": "pbqRGHNjUsY",
+      "canal": "Waldemática",
+      "titulo_video": "GEOMETRIA ANALÍTICA: Estudo do Ponto e da Reta | Revisão ENEM + Questões Resolvidas (Vídeo 13/20)",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 29,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "matematica",
+      "assunto": "geometria-analitica",
+      "titulo": "Distância entre dois pontos",
+      "youtube_id": "6UbzRo5ooQQ",
+      "canal": "Não Perca a Cabeça",
+      "titulo_video": "Geometria Analítica: Distância entre Dois Pontos | Matemática #23 | prof. Maximvs | Enem",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 30,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "linguagens",
+      "assunto": "interpretacao-textos",
+      "titulo": "Compreensão e interpretação de texto",
+      "youtube_id": "XsN0e_xPyNI",
+      "canal": "Professor Noslen",
+      "titulo_video": "Compreensão e Interpretação de Texto – Revisão ENEM [Prof. Noslen]",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 1,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "linguagens",
+      "assunto": "interpretacao-textos",
+      "titulo": "Introdução à interpretação de texto",
+      "youtube_id": "R-mCZpm9iTI",
+      "canal": "MundoEdu ENEM",
+      "titulo_video": "Introdução à interpretação - Mundo Português - ENEM",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 2,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "linguagens",
+      "assunto": "funcoes-linguagem",
+      "titulo": "Funções da linguagem: resumo",
+      "youtube_id": "WHTBn3Nc6O4",
+      "canal": "Descomplica",
+      "titulo_video": "Quais são as funções da Linguagem? - Resumo para o ENEM: Português | Descomplica",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 3,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "linguagens",
+      "assunto": "funcoes-linguagem",
+      "titulo": "Funções da linguagem: o que mais cai",
+      "youtube_id": "0DsrlD3WQHM",
+      "canal": "Professor Noslen",
+      "titulo_video": "FUNÇÕES DA LINGUAGEM no ENEM: o que MAIS CAI NA PROVA - Teoria + exercícios",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 4,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "linguagens",
+      "assunto": "variacao-linguistica",
+      "titulo": "Variações linguísticas no Enem",
+      "youtube_id": "TtnJBWvECz0",
+      "canal": "Portal do Enem",
+      "titulo_video": "Linguagens no ENEM: Variações Linguísticas",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 5,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "linguagens",
+      "assunto": "variacao-linguistica",
+      "titulo": "Variações social, regional e temporal",
+      "youtube_id": "BXe3cKC83CE",
+      "canal": "Não Perca a Cabeça",
+      "titulo_video": "Variações Linguísticas: Social, Regional e Temporal | Português e Linguagens #02 | Enem 2020",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 6,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "linguagens",
+      "assunto": "figuras-linguagem",
+      "titulo": "Figuras de linguagem no Enem",
+      "youtube_id": "ouVgU2H8Xyg",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Figuras de linguagem no Enem - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 7,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "linguagens",
+      "assunto": "figuras-linguagem",
+      "titulo": "Figuras de linguagem mais cobradas no Enem",
+      "youtube_id": "S8kdKKdwv6E",
+      "canal": "Professor Noslen",
+      "titulo_video": "FIGURAS DE LINGUAGEM mais COBRADAS NO ENEM + EXERCÍCIOS",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 8,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "linguagens",
+      "assunto": "modernismo-primeira-fase",
+      "titulo": "1ª fase do Modernismo no Enem",
+      "youtube_id": "EidWKUcxEi4",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Literatura no Enem: 1ª Fase do Modernismo (Parte 1) - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 9,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "linguagens",
+      "assunto": "modernismo-primeira-fase",
+      "titulo": "Modernismo: características da primeira fase",
+      "youtube_id": "NmIKmcdTxq4",
+      "canal": "Scribs - Redação ENEM",
+      "titulo_video": "Literatura - Modernismo Brasileiro - 1ª Geração - Características gerais da primeira fase | ENEM",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 10,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "natureza",
+      "assunto": "cinematica",
+      "titulo": "Velocidade média",
+      "youtube_id": "zIxf6sox_hg",
+      "canal": "Me Salva! ENEM",
+      "titulo_video": "Me Salva! CIN01 - Velocidade Média",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 1,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "natureza",
+      "assunto": "cinematica",
+      "titulo": "Velocidade média: conceito e fórmulas",
+      "youtube_id": "dJrTfWs7cN0",
+      "canal": "Professor Edivan",
+      "titulo_video": "Velocidade Média - Conceito e Fórmulas | Física do Zero | ENEM | Aula 01",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 2,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "natureza",
+      "assunto": "ecologia-cadeias",
+      "titulo": "Ecologia: conceitos e cadeias alimentares",
+      "youtube_id": "_p9O7WoVyhw",
+      "canal": "BemnaBIO",
+      "titulo_video": "Enem 2023 - Biologia - Aula 8 - Ecologia - Conceitos e Cadeias Alimentares",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 3,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "natureza",
+      "assunto": "ecologia-cadeias",
+      "titulo": "Cadeias e teias alimentares e relações ecológicas",
+      "youtube_id": "PbhsV902j3M",
+      "canal": "Professor Manoelzito",
+      "titulo_video": "AULA - ECOLOGIA: Cadeias e Teias Alimentares/Relações Ecologógicas entre os Seres Vivos",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 4,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "natureza",
+      "assunto": "leis-newton",
+      "titulo": "Leis de Newton no Enem",
+      "youtube_id": "sjmKS1Bdwas",
+      "canal": "Portal do Enem",
+      "titulo_video": "Leis de Newton no ENEM - Física com Fabrício Alves",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 5,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "natureza",
+      "assunto": "leis-newton",
+      "titulo": "Aplicação das leis de Newton",
+      "youtube_id": "vZLju-c0VoI",
+      "canal": "Não Perca a Cabeça",
+      "titulo_video": "Aplicação das Leis de Newton | Física - aula #9 | prof. Yuri Alves | Extensivo Enem 2020 NPAC",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 6,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "natureza",
+      "assunto": "eletrodinamica",
+      "titulo": "Eletrodinâmica: Lei de Ohm, corrente e circuitos",
+      "youtube_id": "y_rpp8FT2fE",
+      "canal": "Não Perca a Cabeça",
+      "titulo_video": "Eletrodinâmica: Lei de Ohm, Corrente Elétrica, Resistor e Circuito Elétrico | Física #26 | Enem",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 7,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "natureza",
+      "assunto": "eletrodinamica",
+      "titulo": "Energia elétrica, potência e resistores",
+      "youtube_id": "yEHp2zi4e74",
+      "canal": "Exatas com Francisco Medeiros",
+      "titulo_video": "Aula 3 - ENEM: Energia Elétrica, Potência e Resistores.",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 8,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "natureza",
+      "assunto": "estequiometria",
+      "titulo": "Cálculo estequiométrico para o Enem",
+      "youtube_id": "KqN4bDmt5TY",
+      "canal": "Stoodi",
+      "titulo_video": "QUÍMICA NO ENEM: CÁLCULO ESTEQUIOMÉTRICO MATADOR",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 9,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "natureza",
+      "assunto": "estequiometria",
+      "titulo": "Leis ponderais e cálculo estequiométrico",
+      "youtube_id": "y-EWiwHLQKc",
+      "canal": "Centro de Mídias Educacionais do Acre - CEMEAC",
+      "titulo_video": "Pré-Enem - Química - Leis Ponderais - Cálculo Estequiométrico",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 10,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "natureza",
+      "assunto": "genetica-mendel",
+      "titulo": "Primeira lei de Mendel com questões",
+      "youtube_id": "sn2WtXRH-cs",
+      "canal": "Luix Nascimento Biologia",
+      "titulo_video": "PRIMEIRA LEI DE MENDEL + Questões - Genética - Fácil de Aprender - ENEM - Luix Nascimento Biologia",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 11,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "natureza",
+      "assunto": "genetica-mendel",
+      "titulo": "1ª lei de Mendel: conceito e particularidades",
+      "youtube_id": "wfov7RjcM3U",
+      "canal": "BIOLOGIA com o TUBARÃO",
+      "titulo_video": "1ª LEI DE MENDEL - Genética - Biologia com o Tubarão - Prof. Andrey Freire",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 12,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "humanas",
+      "assunto": "primeira-republica",
+      "titulo": "Primeira República (1889–1930)",
+      "youtube_id": "a-8YrDLncwM",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Primeira República (1889-1930) - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 1,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "humanas",
+      "assunto": "primeira-republica",
+      "titulo": "República oligárquica e política do café com leite",
+      "youtube_id": "LdW-PhTK6B0",
+      "canal": "Não Perca a Cabeça",
+      "titulo_video": "Primeira República (Oligárquica) e Política do Café com Leite | História do Brasil #28 | Enem 2020",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 2,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "humanas",
+      "assunto": "urbanizacao-ambiente",
+      "titulo": "Problemas ambientais urbanos",
+      "youtube_id": "Ijxf5vvQgY4",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Problemas Ambientais Urbanos no Enem - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 3,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "humanas",
+      "assunto": "urbanizacao-ambiente",
+      "titulo": "Urbanização",
+      "youtube_id": "Dp0tVflXgUc",
+      "canal": "areadoenem",
+      "titulo_video": "Geografia ENEM - Urbanização - Aula 01",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 4,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "humanas",
+      "assunto": "escravidao-brasil-colonial",
+      "titulo": "Escravidão no Brasil",
+      "youtube_id": "CUadm9Sh9Bw",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Escravidão no Brasil  - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 5,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "humanas",
+      "assunto": "escravidao-brasil-colonial",
+      "titulo": "Brasil Colônia: os africanos",
+      "youtube_id": "FDhD96eMjoU",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Brasil Colônia no Enem: Africanos - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 6,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "humanas",
+      "assunto": "era-vargas",
+      "titulo": "Toda a Era Vargas em uma aula",
+      "youtube_id": "fezEYzkg8z8",
+      "canal": "Dr. Renato Palmeira | ENEM Medicina",
+      "titulo_video": "(AULÃO ENEM 2026) TODA A ERA VARGAS EM APENAS UMA AULA",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 7,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "humanas",
+      "assunto": "era-vargas",
+      "titulo": "Características do Estado Novo",
+      "youtube_id": "NL72CE0h3co",
+      "canal": "Prof. Luis Cleber",
+      "titulo_video": "Principais características do ESTADO NOVO",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 8,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "humanas",
+      "assunto": "revolucao-industrial",
+      "titulo": "As fases da Revolução Industrial",
+      "youtube_id": "cFmnvhr3vQw",
+      "canal": "vaicairnoenem",
+      "titulo_video": "Conheça as fases da Revolução Industrial para o Enem",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 9,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "humanas",
+      "assunto": "revolucao-industrial",
+      "titulo": "Revolução Industrial",
+      "youtube_id": "EtUQxUqYQws",
+      "canal": "Descomplica",
+      "titulo_video": "Revolução Industrial",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 10,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "redacao",
+      "assunto": "competencias",
+      "titulo": "As cinco competências da redação do Enem",
+      "youtube_id": "TCdiXzPI8UI",
+      "canal": "Toda Matéria",
+      "titulo_video": "5 competências da redação do ENEM: domine os critérios da correção",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 1,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "redacao",
+      "assunto": "competencias",
+      "titulo": "Conhecendo a redação e as competências avaliadas",
+      "youtube_id": "AuELWBKawuM",
+      "canal": "ENEM em curso",
+      "titulo_video": "Conhecendo a redação do Enem e as 5 competências avaliadas - Aula 01",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 2,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "redacao",
+      "assunto": "estrutura-texto",
+      "titulo": "Estrutura do texto dissertativo-argumentativo",
+      "youtube_id": "ZkxleE1VPes",
+      "canal": "Canal Futura",
+      "titulo_video": "Estrutura do texto dissertativo-argumentativo​ - Redação - Ensino Médio",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 3,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "redacao",
+      "assunto": "estrutura-texto",
+      "titulo": "Estrutura do texto na redação nota 1000",
+      "youtube_id": "uJwZgtCd1b8",
+      "canal": "Português de Sucesso",
+      "titulo_video": "ESTRUTURA DO TEXTO DISSERTATIVO NA REDAÇÃO NOTA 1000",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 4,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "redacao",
+      "assunto": "proposta-intervencao",
+      "titulo": "Proposta de intervenção",
+      "youtube_id": "R3zrHPb0gC4",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Redação no Enem: Proposta de Intervenção - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 5,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "redacao",
+      "assunto": "proposta-intervencao",
+      "titulo": "Proposta de intervenção completa: Competência 5",
+      "youtube_id": "zAYcJnpwSrw",
+      "canal": "Estadão",
+      "titulo_video": "Redação do Enem: como fazer uma proposta de intervenção completa; entenda a Competência 5",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 6,
+      "publicada": true,
+      "revisada": true
+    },
+    {
+      "area": "redacao",
+      "assunto": "coesao-conectivos",
+      "titulo": "O que é coesão textual",
+      "youtube_id": "dkYCoffMk0g",
+      "canal": "Não Perca a Cabeça",
+      "titulo_video": "O que é COESÃO Textual? Como ligar os parágrafos da Redação | aula #14 | Maria Queiroga | Enem 2020",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 7,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "redacao",
+      "assunto": "coesao-conectivos",
+      "titulo": "Conectivos para a redação do Enem",
+      "youtube_id": "DYVjEjbn0wU",
+      "canal": "Brasil Escola Oficial",
+      "titulo_video": "Conectivos para a redação do Enem - Brasil Escola",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 8,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "redacao",
+      "assunto": "repertorio-sociocultural",
+      "titulo": "Como organizar o seu repertório sociocultural",
+      "youtube_id": "NL420nFSFKo",
+      "canal": "Juliana Moreira - Redação para o ENEM",
+      "titulo_video": "COMO ORGANIZAR O SEU REPERTÓRIO SOCIOCULTURAL - REDAÇÃO ENEM",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 9,
+      "publicada": true,
+      "revisada": false
+    },
+    {
+      "area": "redacao",
+      "assunto": "repertorio-sociocultural",
+      "titulo": "Repertório sociocultural no Enem",
+      "youtube_id": "SrJrI9AqzFQ",
+      "canal": "Profinho",
+      "titulo_video": "Repertório sociocultural Enem (veja logo)",
+      "duracao_min": null,
+      "inicio_seg": 0,
+      "ordem": 10,
+      "publicada": true,
+      "revisada": false
+    }
+  ]
+}

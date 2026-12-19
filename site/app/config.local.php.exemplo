@@ -1,0 +1,26 @@
+<?php
+/**
+ * Copie este arquivo para  site/app/config.local.php  (o Git ignora esse nome) e preencha.
+ * NUNCA coloque a chave secreta em outro lugar, nem no chat, nem no código.
+ */
+return [
+    // Login com Google: Google Cloud > APIs e serviços > Credenciais > ID do cliente OAuth (aplicativo da Web)
+    'google_client_id'     => 'COLE-AQUI-O-ID.apps.googleusercontent.com',
+    'google_client_secret' => 'COLE-AQUI-A-CHAVE-SECRETA',
+    // E-mail que aparece na página de privacidade (o Google exige uma página pública de privacidade).
+    'contato_email'        => 'COLE-AQUI-O-SEU-EMAIL@exemplo.com',
+
+    // NÃO ative a linha abaixo se você usa o iniciar-publico.cmd: ele já define o endereço certo (com a porta) sozinho,
+    // e uma linha aqui o SOBRESCREVERIA. Só serve para o teste no seu próprio computador (127.0.0.1) ou em hospedagem.
+    // Precisa ser IGUAL ao "URI de redirecionamento autorizado" cadastrado no Google.
+    // 'google_redirect_uri'  => 'http://127.0.0.1:8090/google-callback.php',
+
+    // Lembretes por e-mail (opcional). Sem isto, as mensagens viram arquivos em database/outbox/.
+    // Exemplo com uma conta Gmail e "senha de app" (não use a senha normal): host smtp.gmail.com, porta 587, starttls.
+    // 'smtp_host'      => 'smtp.gmail.com',
+    // 'smtp_port'      => 587,
+    // 'smtp_seguranca' => 'starttls',
+    // 'smtp_usuario'   => 'seu-email@gmail.com',
+    // 'smtp_senha'     => 'senha-de-app-de-16-letras',
+    // 'smtp_remetente' => 'seu-email@gmail.com',
+];

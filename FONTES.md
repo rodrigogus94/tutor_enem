@@ -59,6 +59,10 @@ Nenhum nome de modelo está no código: `config/provedores.yaml` vem com `modelo
 ### Vídeos e fontes didáticas (A3, parcial)
 Busca em 17/12/2026: **nenhuma licença publicada** foi encontrada para os vídeos da UNIVESP e da TV Escola no YouTube; o texto do ProEdu/MEC cita CC BY-SA como padrão para os materiais dele, não para a TV Escola. Candidato anotado (não carregado): "Matemática Básica - Porcentagem - Parte 1", canal UNIVESP, https://www.youtube.com/watch?v=aM0WcERZZ44 (título e canal confirmados pelo oEmbed do YouTube; duração, licença e assunto **não** confirmados).
 
+### Videoaulas do site (`config/site_conteudo.yaml`, 18/12/2026)
+42 vídeos do YouTube, de cerca de 30 canais diferentes (o que mais aparece é o Brasil Escola Oficial, com 7), escolhidos por busca para cada assunto. Para cada um, a consulta pública **oEmbed do YouTube** (`https://www.youtube.com/oembed?url=...`) respondeu 200, ou seja, o vídeo existe e permite incorporação; dela vieram o canal e o título real, gravados em `canal` e `titulo_video`. Dois candidatos foram descartados (404 e 403).
+**Revisão:** em 18/12/2026 o Rodrigo assistiu aos 42 vídeos e confirmou que tratam do assunto em que estão (`revisada: true`, `revisado_por: Rodrigo`). **Não foi confirmado:** revisão por um professor, a duração, a licença do vídeo (**sem licença de reuso conhecida**: o site só incorpora o player oficial, não copia nem baixa nada) e a atualidade para a prova. A aula mostra o chip "Revisada". A ligação de cada assunto com habilidades da Matriz é uma sugestão (o texto das habilidades é o da Matriz, com a fonte e a licença da seção 1).
+
 ### Redação (documentos do Inep, baixados em 17/12/2026 para `data/raw/redacao/`, fora do Git)
 | Arquivo | Origem | sha256 |
 |---|---|---|
@@ -143,3 +147,5 @@ TODO: verificar link e licença de cada item antes de usar. Nenhum item delas es
 - [x] Baixar a Matriz, calcular o hash e registrá-la como fonte.
 - [x] Encontrar links diretos dos PDFs de provas e gabaritos.
 - [x] Ler o Leia-me dos microdados 2023.
+
+**Atualização de 19/12/2026 (D35):** foram acrescentados 15 assuntos com 30 vídeos de canais como Brasil Escola Oficial, Não Perca a Cabeça, Stoodi, Fique Tranquilo, Portal do Enem e outros, achados por busca e conferidos no oEmbed (existem e permitem incorporação). **Ninguém assistiu a esses 30**: ficam `revisada: false`. Cada assunto (os 21 antigos e os 15 novos) tem um **texto de apoio** em `config/site_textos/`, escrito para o projeto a partir de conhecimento geral dos conteúdos do Ensino Médio e, na Redação, das regras já adotadas da Cartilha do Participante; nenhuma fonte foi copiada e nada foi revisado por um professor.

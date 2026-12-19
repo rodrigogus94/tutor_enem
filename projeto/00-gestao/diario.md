@@ -71,3 +71,79 @@
 - **Achados pelos prints:** (1) a palavra "null" aparecia na tela (Plano, Redação, feedback) porque o `replaceChildren` nativo escreve "null"; (2) rolagem horizontal no celular em todas as telas (menu largo, endereço longo sem quebra); (3) o Plano repetia cada habilidade em duas linhas; (4) imagem da questão colada à esquerda no desktop; (5) botões do provão desalinhados no celular; (6) tela de redação enorme.
 - **Bug de privacidade (não visual):** o modo demonstração herdava do banco real o provão aberto e as redações salvas; apareceu como um cronômetro estranho. Corrigido, com teste.
 - **Mudanças:** menu em grade no celular; plano com uma linha por habilidade e etiquetas; imagem centralizada; barras de porcentagem por alternativa no feedback (verde = gabarito, ◂ = sua resposta); domínio colorido pelo estágio da política (âmbar = precisa de explicação, azul = reforço, verde = dominada), vindo da API; botões do provão em linha; competências e situações de nota zero recolhidas, mostrando o nível escolhido. Resultado: nenhum erro de console e nenhuma rolagem horizontal nas 10 telas, nos dois tamanhos.
+
+## 18/12/2026 (telas no README e modo escuro)
+- Conferi o **modo escuro** nas telas (prints em `tools/visual/shots/escuro/`): estava bom, salvo o link "Abrir a prova original", que usava o azul padrão do navegador (ilegível no escuro). Agora links usam a cor da marca.
+- Gerei as **telas do README** (`docs/img/`, 6 imagens) com o modo sem imagens de questões, para quem avaliar o repositório ver o app sem instalar nada e sem expor questões das provas. Teste de higiene confere que as imagens existem e que o README avisa a origem.
+
+## 18/12/2026 (diagrama de arquitetura e guia para quem avalia)
+- Diagrama de arquitetura em SVG autossuficiente (`docs/img/arquitetura.svg`, claro e escuro, sem script nem recurso externo), conferido por renderização. Mostra o caminho do estudo, a montagem online e a camada opcional de IA desligada por padrão.
+- README ganhou a seção "Para quem está avaliando (10 minutos)", com a ordem em que vale ler o projeto, e a seção "Arquitetura".
+
+## 18/12/2026 (revisão de segurança da camada web)
+- Revisão achou: nenhuma checagem de Host nem de Origem (risco de CSRF nas rotas POST sem corpo e de DNS rebinding), nenhum cabeçalho de segurança, esquema da API exposto. Sem `innerHTML` na página (bom).
+- Corrigido (D28): checagem de Host e de origem, CSP com `script-src 'self'`, cabeçalhos, página dividida em HTML, CSS e JS, esquema desligado. Navegador percorre as 10 telas sem violação; `pip-audit` limpo nas versões fixas.
+- Efeito para a hospedagem: é preciso definir `TUTOR_ALLOWED_HOSTS` na demo pública. Entrou no checklist e no `docker-compose.yml`.
+
+## 18/12/2026 (site de aulas em PHP integrado ao projeto)
+- Rodrigo pediu para trazer o site `tutor-enem-demo` (PHP, layout completo) para dentro do projeto, deixá-lo funcional e associar cada vídeo do YouTube ao assunto da disciplina. A cópia foi para `site/` (sem o banco, os logs e as capturas da pasta original).
+- **Modelo:** área > assunto > aula. Conteúdo com fonte única em `config/site_conteudo.yaml`, validado por `src/tutor/site_seed.py` e exportado para `site/database/semente.json`, que o instalador PHP carrega. 5 áreas, 21 assuntos, 42 aulas (2 por assunto), 30 habilidades de Matemática da Matriz ligadas aos assuntos (sugestão).
+- **Vídeos:** achei por busca, conferi cada um no oEmbed do YouTube (existe e permite incorporar) e gravei canal e título reais. Dois candidatos caíram (404 e 403) e foram trocados. **Ninguém assistiu**: tudo `revisada: false`, e a aula diz "Vídeo sugerido, ainda não revisado". Duração em branco, nada inventado.
+- **Funcional:** todos os dados fictícios saíram (aluna "Ana", cronograma, simulados, exercícios de exemplo). Progresso real (Nova, Em andamento, Concluída, com CSRF), painel com "continuar", progresso por área e plano e provões lidos em modo somente leitura do banco do app Python, admin de aulas e de assuntos, filtro por assunto na biblioteca.
+- **Achados na verificação:** rolagem horizontal no celular por causa do endereço longo do PDF da Matriz (corrigido com quebra de linha); link da área "Redação" azul sobre fundo escuro (corrigido); números sem rótulo no cartão da página inicial (corrigido); o teste mandava acentos pelo curl do Windows e o servidor recusava o texto (UTF-8 inválido), então os dados de teste ficaram sem acento.
+- **Testes:** `tests/test_site_seed.py` (23) e `tests/test_site.py` (15); `site/testes/teste-crud.sh` (137 verificações, 0 falhas); capturas em celular e desktop, claro e escuro, sem erro de console. Total do pytest: **412 passam**.
+- **Pendência nova:** P26, revisar os 42 vídeos e a sugestão assunto > habilidade. Decisão registrada em D29.
+
+## 18/12/2026 (primeira rodada de testes manuais do site)
+- Rodrigo (ou quem testou por ele) rodou as seções 1 a 10 do checklist: 1 erro confirmado, 3 pontos a verificar e várias melhorias.
+- **Erro:** ordenar a biblioteca por Duração dava erro 500 (a expressão `COALESCE(a.duracao_min, 0)` tem vírgula e eu separava as colunas por vírgula). Corrigido, com teste para as 5 colunas nos dois sentidos.
+- **Achado de segurança (do relatório):** login com e-mail inexistente demorava quase o dobro (97 ms contra 54 ms), o que revelava quais e-mails existem. Causa: o hash falso era "static", mas o PHP não guarda static entre pedidos, então era gerado a cada pedido. Agora é uma constante; medido depois: 59 ms contra 60 ms.
+- **Pontos que não eram erro do site:** o plano do painel "não batia" porque o app na porta 8000 estava em **modo demonstração** (perfil de exemplo em memória) e o painel lê o banco real; o plano real começa em 19/12 (por isso não há atividades para hoje, agora dito na tela); "3 questões respondidas" e "diagnóstico 0 de 12" fecham, porque as 12 ficaram em branco e em branco não conta. O app voltou a subir em modo normal, e o checklist foi corrigido (era erro meu).
+- **Melhorias feitas:** busca sem acento e sem diferença de maiúscula (função SQLite `norm`, ou a collation no MySQL); aviso de filtro inválido; campo "Ordenar por" (resolve a ordenação no celular); âncoras da home no celular; Esc fecha o menu; "Voltar para Nova" em aula em andamento; botão "Pratique no app" em toda aula de Matemática (antes só nas com habilidades) e escondido nas outras áreas, com a explicação; mensagem única de "nenhuma aula"; erro de nome vazio no assunto não vira erro de endereço; rótulos "Diagnóstico" e "1 questão"; admin vê rascunho na URL pública; 429 com Retry-After; limite de login por (e-mail + IP) mais tetos por e-mail e por IP; sem `X-Powered-By`; `noindex` fora da home e meta description; script `database/trocar-senha.php` (a senha do admin passou pelo chat).
+- **Não alterado (e por quê):** 404 em inglês e home para qualquer caminho sem extensão são do servidor embutido do PHP (registrado no README). Três vídeos têm "Enem 2020/2023" no título (são resoluções de prova feitas por terceiros): entram na revisão P26. Zoom de 200% e navegação só por teclado de ponta a ponta continuam para você conferir.
+- Testes: pytest 38 no site; `teste-crud.sh` com 149 verificações.
+
+## 18/12/2026 (segunda rodada de testes do site)
+- Passaram: ordenação, busca sem acento, avisos de filtro, 429 com Retry-After, rascunho para o admin, navegação por teclado, 360 px e janela de 640 px (simulando zoom de 200%) sem rolagem horizontal.
+- **Plano do painel "deslocado":** não era erro de dados. A aba Plano do app calcula um plano novo a partir de hoje e só grava ao clicar em "Gravar e recalcular"; o plano gravado (o que o painel lê) é feito "a partir de amanhã". O painel agora diz que mostra o plano gravado. Para conferir, clique em "Gravar e recalcular" no app e recarregue o painel.
+- **Corrigido:** título ordenava com acento fora de lugar ("Área e perímetro" ia para o fim); `roteador.php` (usado pelo `iniciar.cmd`) dá 404 em português e não devolve a home para qualquer endereço; meta `robots noindex` também no HTML (o cabeçalho HTTP já existia); atalho "Pular o vídeo" antes do player; o foco vai para a mensagem de resultado depois de marcar uma aula.
+- **Não é erro:** a senha antiga do admin continua valendo porque `database/trocar-senha.php` é um script de linha de comando e só vale quando executado (cabe ao Rodrigo).
+- pytest: 412 passam.
+
+- **Vídeos revisados (18/12/2026):** o Rodrigo assistiu aos 42 e aprovou todos. Marquei `revisada: true` e `revisado_por: Rodrigo` em `config/site_conteudo.yaml`, regenerei a semente e atualizei o banco do site sem apagar nada. Ajustei rodapé, FAQ, README, D29, FONTES e testes (412 passam). Continua valendo: não foram revisados por um professor e as durações não foram anotadas.
+
+## 18/12/2026 (calendário e questões como texto)
+- Rodrigo pediu: (1) calendário visual com envio ao Google, (2) questões como texto no lugar da imagem, com fórmulas, (3) login com Google (**ficou para depois**, combinado).
+- **Calendário** (D31): grade mensal estilo agenda, plano agrupado por habilidade, aulas concluídas e provões; `.ics` e link do Google Agenda sem OAuth. 16 testes novos. Achado do caminho: o fuso do PHP era UTC (às 21h o "hoje" virava amanhã); agora `America/Sao_Paulo`.
+- **Questões como texto** (D30): medi antes de decidir. Das 270 questões, 97 são só texto, 75 têm expoentes ou índices, 125 têm imagens embutidas; em 2024 e 2025 a questão é uma imagem com texto invisível por cima; 60 têm trechos com texto embaralhado pela fonte. Em vez de OCR, li a posição de cada trecho do PDF. Foram cerca de 20 rodadas de ajuste olhando lado a lado com a imagem. Erros que apareceram e foram corrigidos: figuras vetoriais não recortadas, "A" de artigo confundido com marcador, rótulos de eixo soltos, fórmulas de alternativas vizinhas misturadas, tabela partida em duas imagens, enfeite do título engolindo o enunciado, "fi xadas".
+- **Honestidade:** quase todos os problemas que achei só apareceram **olhando**, não pelos números; por isso há alarmes e queda para a imagem. Nada foi enviado a terceiros e nenhum modelo de OCR foi instalado.
+- **Cuidado de repositório:** `data/proto/` (texto e figuras de provas) entrou no `.gitignore` antes de gerar qualquer coisa.
+- Testes: 449 passam.
+
+## 18/12/2026 (login com Google, progresso por usuário e lembretes)
+- Rodrigo decidiu deixar as questões como **imagem** (o protótipo de texto fica guardado, D30), aprovou o calendário e pediu o login com Google.
+- **Feito** (D32): OpenID Connect com PKCE, `state` e `nonce`; progresso por usuário; página Minha conta (lembretes, exclusão da conta e dos dados); lembretes por e-mail (SMTP ou arquivo `.eml`); migração do banco existente (`database/migrar.php`, rodada no banco real com cópia de segurança).
+- **Verificação sem credenciais reais:** um "Google falso" local que valida client_id/secret, redirect_uri, PKCE e código de uso único; 18 testes de login (token de outro app, expirado, nonce trocado, e-mail não verificado, state errado, repetição, e-mail de administrador, isolamento do progresso) e 5 de lembretes (SMTP falso, injeção de cabeçalho, uma vez por dia).
+- **Achado importante:** `TUTOR_ALUNO_UNICO=0` nunca funcionou (`'0'` é falso em PHP). Corrigido.
+- **Achado de ambiente:** o PHP desta máquina não verifica HTTPS (sem bundle de certificados); o site agora usa o bundle do Git, sem desligar a verificação.
+- **Falta para funcionar de verdade:** as credenciais do Google (P29), que só o Rodrigo pode criar.
+- **Uso por outras pessoas:** escrevi `site/GOOGLE.md` e a página `/privacidade.php`. Ao revisar para o modo público achei que o painel e o calendário ainda leriam o banco do app local (plano e provões do dono do computador); fechado e testado. Pendência nova: hospedagem com domínio HTTPS (P5), sem a qual só o `127.0.0.1` do próprio computador funciona.
+- **Teste público pelo computador do Rodrigo:** `iniciar-publico.cmd` e `parar-publico.cmd` (Tailscale Funnel), com a opção `TUTOR_FORCAR_HTTPS`. Testado com um Tailscale de mentira; o real fica como o teste final dele.
+- **Gerenciar contas no admin:** lista só o e-mail, exclusão com confirmação (apaga a conta e o progresso e derruba a sessão). Testes: só administrador acessa, nada além do e-mail aparece, administrador não é listado nem excluível. **Achado:** o `config.local.php` com as credenciais reais passou a valer nos testes por cima do ambiente; mudei a prioridade para ambiente > arquivo local > padrão.
+
+## 19/12/2026 (cadastro e login com e-mail e senha)
+- Rodrigo pediu uma página de entrar/cadastrar com e-mail qualquer e senha qualquer, mantendo o Google (D33). Feito: `entrar.php`, `cadastrar.php`, `conta.php` para os dois tipos de conta, coluna `email_verificado`, migração (o `iniciar-publico.cmd` roda sozinho), proteção contra sequestro prévio, limites de login e de cadastro, política de privacidade atualizada.
+- **Limitações assumidas e ditas na tela:** e-mail não confirmado (sem e-mail do site para contas com senha) e sem "esqueci a senha".
+- Banco de desenvolvimento migrado (cópia de segurança `tutor.sqlite.bak-contas`).
+- **Recomendação de conectar ao Google (D34):** aviso no Painel para contas de senha (some com "Agora não" por 14 dias), botão "Conectar com o Google" que liga à conta aberta mantendo o progresso, só com o mesmo e-mail. Os testes passaram a ignorar o `config.local.php` real do desenvolvedor.
+
+## 19/12/2026 (texto de apoio e mais conteúdo)
+- Rodrigo achou o "Sobre o assunto" simples e pediu mais detalhe e mais conteúdo em todas as áreas (D35). Feito: texto de apoio por assunto em `config/site_textos/` (21 antigos + 15 novos), formatador seguro, campo no admin, aviso na aula.
+- 15 assuntos e 30 vídeos novos (conferidos no oEmbed, **não assistidos**: `revisada: false`). Total: 36 assuntos, 72 aulas.
+- `database/atualizar-conteudo.php` leva o conteúdo novo para o banco que já existe sem apagar conta nem progresso; `iniciar-publico.cmd` chama o script. Banco de desenvolvimento atualizado (cópia `tutor.sqlite.bak-conteudo`); o banco do teste público se atualiza na próxima vez que o `iniciar-publico.cmd` rodar.
+- Testes: 522 passam (9 novos em `tests/test_site_conteudo.py`). Conferi no navegador (celular e desktop) que o texto cabe sem rolagem horizontal.
+
+## 19/12/2026 (tema claro/escuro, trilha e check-up)
+- Corrigida a trilha de navegação da aula (atalho "pular o vídeo" cobrindo "Biblioteca / ..."; barra "/" solta no celular). Botão de modo claro/escuro no site e no app de questões (D36).
+- Check-up geral: 998 páginas rastreadas por robô sem erro de PHP, link quebrado, id duplicado nem campo sem rótulo; achado e corrigido o botão ".ics" que levava a 404 no modo público; `teste-crud.sh` atualizado (149 ok); `pyflakes` limpo no código do app; sem segredos no repositório.
+- 531 testes passam.
