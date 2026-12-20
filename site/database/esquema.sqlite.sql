@@ -138,3 +138,38 @@ CREATE TABLE IF NOT EXISTS login_tentativas (
     criado_em  INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_login_tentativas ON login_tentativas (chave, criado_em);
+
+-- Questões do Enem para praticar no próprio site (D47). O conteúdo vem de database/questoes.json (python scripts/export_site_questoes.py):
+-- o id é o mesmo da questão no app de questões. Nada aqui guarda o enunciado: a questão é a imagem em public/assets/questoes/.
+CREATE TABLE IF NOT EXISTS matriz_habilidades (
+    chave        TEXT    PRIMARY KEY,                 -- "MT-H3": área do app + código da Matriz de Referência
+    area         TEXT    NOT NULL,
+    codigo       TEXT    NOT NULL,
+    competencia  INTEGER NULL,
+    descricao    TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS questoes (
+    id          INTEGER PRIMARY KEY,
+    area        TEXT    NOT NULL,                     -- MT, LC, CN ou CH
+    ano         INTEGER NOT NULL,
+    numero      INTEGER NOT NULL,
+    gabarito    TEXT    NOT NULL CHECK (gabarito IN ('A', 'B', 'C', 'D', 'E')),
+    habilidade  TEXT    NOT NULL REFERENCES matriz_habilidades (chave),
+    imagem      TEXT    NOT NULL,                     -- nome do arquivo em public/assets/questoes/
+    link_prova  TEXT    NULL                          -- a prova original no site do Inep
+);
+CREATE INDEX IF NOT EXISTS idx_questoes_habilidade ON questoes (habilidade);
+CREATE INDEX IF NOT EXISTS idx_questoes_area ON questoes (area);
+
+-- Respostas de cada pessoa (usuario_id = 0 é o aluno local, sem login). Várias tentativas da mesma questão são permitidas.
+CREATE TABLE IF NOT EXISTS respostas_questoes (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id  INTEGER NOT NULL DEFAULT 0,
+    questao_id  INTEGER NOT NULL REFERENCES questoes (id) ON DELETE CASCADE,
+    marcada     TEXT    NOT NULL CHECK (marcada IN ('A', 'B', 'C', 'D', 'E')),
+    acertou     INTEGER NOT NULL CHECK (acertou IN (0, 1)),
+    criado_em   INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_respostas_questoes ON respostas_questoes (usuario_id, questao_id);
+

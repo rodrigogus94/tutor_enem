@@ -147,3 +147,38 @@ CREATE TABLE IF NOT EXISTS chat_mensagens (
     KEY idx_chat_usuario_assunto (usuario_id, assunto_id, id),
     CONSTRAINT fk_chat_assunto FOREIGN KEY (assunto_id) REFERENCES assuntos (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Questões do Enem para praticar no próprio site (D47). O conteúdo vem de database/questoes.json (python scripts/export_site_questoes.py).
+CREATE TABLE IF NOT EXISTS matriz_habilidades (
+    chave        VARCHAR(12)  NOT NULL PRIMARY KEY,
+    area         VARCHAR(2)   NOT NULL,
+    codigo       VARCHAR(6)   NOT NULL,
+    competencia  INT UNSIGNED NULL,
+    descricao    TEXT         NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS questoes (
+    id          INT UNSIGNED NOT NULL PRIMARY KEY,
+    area        VARCHAR(2)   NOT NULL,
+    ano         INT UNSIGNED NOT NULL,
+    numero      INT UNSIGNED NOT NULL,
+    gabarito    ENUM('A', 'B', 'C', 'D', 'E') NOT NULL,
+    habilidade  VARCHAR(12)  NOT NULL,
+    imagem      VARCHAR(120) NOT NULL,
+    link_prova  VARCHAR(255) NULL,
+    KEY idx_questoes_habilidade (habilidade),
+    KEY idx_questoes_area (area),
+    CONSTRAINT fk_questoes_habilidade FOREIGN KEY (habilidade) REFERENCES matriz_habilidades (chave)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS respostas_questoes (
+    id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    usuario_id  INT UNSIGNED NOT NULL DEFAULT 0,
+    questao_id  INT UNSIGNED NOT NULL,
+    marcada     ENUM('A', 'B', 'C', 'D', 'E') NOT NULL,
+    acertou     TINYINT UNSIGNED NOT NULL,
+    criado_em   INT UNSIGNED NOT NULL,
+    KEY idx_respostas_questoes (usuario_id, questao_id),
+    CONSTRAINT fk_respostas_questao FOREIGN KEY (questao_id) REFERENCES questoes (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

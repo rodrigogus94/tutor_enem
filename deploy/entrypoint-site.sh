@@ -19,6 +19,7 @@ fi
 
 php database/migrar.php --db="${DB}"
 php database/atualizar-conteudo.php --db="${DB}"
+php database/carregar-questoes.php --db="${DB}"      # questões do Enem (D47); sem o arquivo, só avisa e segue
 
 echo "Tutor Enem (site) ouvindo em 0.0.0.0:8080 dentro do contêiner."
 exec php -S 0.0.0.0:8080 -t public roteador.php

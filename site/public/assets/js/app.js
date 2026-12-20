@@ -48,3 +48,11 @@ document.querySelectorAll('form[data-ir-app]').forEach((f) => {
     location.href = base + '?' + q.toString();
   });
 });
+
+// Prática de questões: as teclas A a E marcam a alternativa (o formulário continua funcionando sem JavaScript).
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
+  const botao = document.querySelector(`button.pratica__alt[data-letra="${e.key.toUpperCase()}"]`);
+  if (botao) botao.click();
+});

@@ -5,6 +5,7 @@
 !site/database/*.php
 !site/database/*.sql
 !site/database/semente.json
+!site/database/questoes.json
 !site/roteador.php
 !deploy/entrypoint-site.sh
 # exclusões (valem por último)

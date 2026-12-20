@@ -76,7 +76,7 @@ def test_toda_estrutura_de_pagina_tem_o_botao_e_carrega_o_script_antes_do_desenh
     linha_tema = next(l for l in head.splitlines() if "{$jsTema}" in l)
     linha_app = next(l for l in head.splitlines() if "{$js}" in l)
     assert "defer" not in linha_tema and "defer" in linha_app, "tema.js sem defer (aplica o tema antes do desenho); app.js com defer"
-    assert head.index("{$jsTema}") > head.index("app.css") and head.index("{$jsTema}") < head.index("{$js}")
+    assert head.index("{$jsTema}") > head.index("{$cssApp}") and head.index("{$jsTema}") < head.index("{$js}")
     assert "assets/js/tema.js" in LAYOUT
 
 

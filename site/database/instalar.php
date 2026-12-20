@@ -22,7 +22,7 @@ if (PHP_SAPI !== 'cli') {
     exit('Somente linha de comando.');
 }
 
-$opcoes = getopt('', ['db::', 'email::', 'semente::']);
+$opcoes = getopt('', ['db::', 'email::', 'semente::', 'questoes::']);
 if (!empty($opcoes['db'])) {
     putenv('TUTOR_DB_DSN=sqlite:' . $opcoes['db']);
 }
@@ -176,9 +176,22 @@ try {
     falhar('Falha ao carregar a semente: ' . $e->getMessage() . "\nO banco foi mantido vazio de dados. Apague o arquivo e tente de novo.");
 }
 
+// questões do Enem (opcional): se o arquivo existir, entram junto
+$arquivoQuestoes = (string) ($opcoes['questoes'] ?? (getenv('TUTOR_SEM_QUESTOES') === '1' ? '' : __DIR__ . '/questoes.json'));
+$resumoQuestoes = '';
+if ($arquivoQuestoes !== '' && is_file($arquivoQuestoes)) {
+    require_once __DIR__ . '/../app/questoes_carga.php';
+    try {
+        [$nh, $nq] = carregar_questoes($pdo, json_decode((string) file_get_contents($arquivoQuestoes), true) ?: []);
+        $resumoQuestoes = "Questões do Enem: $nq (habilidades: $nh)\n";
+    } catch (Throwable $e) {
+        $resumoQuestoes = 'Questões do Enem NÃO carregadas: ' . $e->getMessage() . "\n";
+    }
+}
+
 echo "Banco criado: $dsn\n";
 echo 'Áreas: ' . count($semente['areas']) . ' | Assuntos: ' . count($semente['assuntos'])
-   . ' | Aulas: ' . count($semente['aulas']) . ' | Habilidades: ' . count($semente['habilidades'] ?? []) . "\n\n";
+   . ' | Aulas: ' . count($semente['aulas']) . ' | Habilidades: ' . count($semente['habilidades'] ?? []) . "\n" . $resumoQuestoes . "\n";
 echo "Administrador criado. Anote agora (a senha não será mostrada de novo):\n";
 echo "  e-mail: $email\n";
 echo "  senha:  $senha\n";

@@ -2,8 +2,8 @@
 
 Serve para uma hospedagem comum (cPanel, hPanel, Plesk ou parecida): você sobe os arquivos pelo **Gerenciador de arquivos** ou por **FTP** e o site funciona com **PHP e SQLite**. Não precisa de Docker, de SSH nem de MySQL.
 
-**O que funciona nela:** aulas, textos de apoio, biblioteca, contas (e-mail e senha, e Google se você configurar), progresso, calendário, cronograma com datas calculadas, painel de administração.
-**O que não funciona nela:** o chat de dúvidas e o cronograma ajustado por IA (precisam do serviço de IA em Python) e o app de questões. Sem a IA, esses botões não aparecem e o resto não muda. O chat e o cronograma com IA podem ser ligados de graça, mantendo a IA no seu computador: passo 11. O app de questões continua só local.
+**O que funciona nela:** aulas, textos de apoio, biblioteca, contas (e-mail e senha, e Google se você configurar), progresso, calendário, cronograma com datas calculadas, painel de administração e **as questões do Enem com as imagens dentro do próprio site** (praticar por área ou por assunto, histórico por conta; D47).
+**O que não funciona nela:** o chat de dúvidas e o cronograma ajustado por IA (precisam do serviço de IA em Python) e o app de questões adaptativo (esse continua só local; as questões do site, não). Sem a IA, esses botões não aparecem e o resto não muda. O chat e o cronograma com IA podem ser ligados de graça, mantendo a IA no seu computador: passo 11. O app de questões continua só local.
 
 ## Antes de começar (5 minutos)
 
@@ -26,6 +26,8 @@ Os nomes dos menus mudam um pouco entre planos; se algum não bater, procure pel
 
 ### 1. Gerar o pacote (neste computador)
 
+Antes, uma vez (e sempre que o banco de questões mudar): `python scripts/export_site_questoes.py`. Ele cria a lista de questões (`site/database/questoes.json`) e as imagens (`site/public/assets/questoes/`, em WebP, ~55 MB); nenhum dos dois vai para o Git.
+
 ```
 python scripts/empacotar_hospedagem.py --email-admin SEU@EMAIL --dominio estudo.seudominio.com.br
 ```
@@ -43,7 +45,7 @@ Se o painel não deixar escolher a pasta, deixe a padrão (`public_html`) e siga
 
 ### 4. Enviar o pacote
 
-**Gerenciador de arquivos** > vá à pasta pai da raiz do documento (a que contém `estudo/`) > **Enviar** o `tutor-enem-hospedagem.zip` > clique com o botão direito > **Extrair**. Deve aparecer `tutor-enem/` com `app`, `database`, `public`. Apague o zip do servidor depois. (Por FTP: extraia o zip aqui e envie a pasta `tutor-enem` inteira, em modo binário.)
+**Gerenciador de arquivos** > vá à pasta pai da raiz do documento (a que contém `estudo/`) > **Enviar** o `tutor-enem-hospedagem.zip` > clique com o botão direito > **Extrair**. Deve aparecer `tutor-enem/` com `app`, `database`, `public`. Apague o zip do servidor depois. **Questões do Enem:** se existir o arquivo `tutor-enem-questoes.zip` (cerca de 55 MB, as imagens das questões), envie e extraia **na mesma pasta pai**, por cima: ele cria `tutor-enem/public/assets/questoes/`. Sem ele o site funciona, mas as questões aparecem sem imagem. (Por FTP: extraia o zip aqui e envie a pasta `tutor-enem` inteira, em modo binário.)
 
 ### 5. Conferir o PHP
 

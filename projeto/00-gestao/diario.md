@@ -199,4 +199,4 @@
 - O lote novo (escrito depois do glossário) deu 34/40 na 1ª rodada; os ajustes seguintes foram feitos olhando esses erros. Embeddings (bge-m3) não medidos: o modelo não está baixado.
 - Menu do celular: ícone de sanduíche (3 traços, vira X) no lugar da palavra "Menu", no site e no app de questões. 708 testes.
 - Questões no fluxo de estudo (D46): item **Questões** no menu (escolha de áreas, várias ao mesmo tempo, e lista de assuntos), cartão "E agora?" na aula (5 questões do assunto ou próxima aula) e prática dirigida no app, com progresso, resultado e volta à aula. Vale só no uso local. Mapa assunto → habilidades das três áreas que não tinham ligação foi escolhido por mim (P41). 724 testes.
-
+- Questões dentro do site, com imagens (D47): `praticar.php` e a página Questões funcionam sem o app Python e sem o computador ligado (hospedagem e link público). 1.041 imagens em WebP (55 MB), pacote da hospedagem com segundo zip. A licença das provas segue em aberto (P42); o Rodrigo vai resolver nos próximos dias. 735 testes.

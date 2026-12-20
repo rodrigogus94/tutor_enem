@@ -141,3 +141,8 @@ PHP 8.2 ou mais novo com as extensões `pdo_sqlite`, `sqlite3`, `mbstring` (já 
 
 - `questoes.php` (item **Questões** do menu): escolha de áreas (várias) e de assuntos; abre o app de questões em prática dirigida.
 - Na aula, o cartão **E agora?** leva a 5 questões do assunto ou à próxima aula. O mapa assunto → habilidades é `app/pratica_assuntos.json` (gerado de `config/pratica_assuntos.yaml` por `scripts/export_pratica_assuntos.py`). Some quando o aluno único está desligado ou o app não está configurado (hospedagem pública).
+
+## Questões dentro do site (D47)
+
+- `python scripts/export_site_questoes.py` gera `database/questoes.json` e `public/assets/questoes/` (imagens WebP); `php database/carregar-questoes.php` carrega no banco (o `instalar.php` e o Docker já fazem). Nada disso vai para o Git.
+- `questoes.php` escolhe áreas ou assunto; `praticar.php` faz a rodada (5, 10 ou 20 questões). O histórico é por conta. Com o app de questões local ligado, o padrão continua sendo o app (adaptativo); `TUTOR_QUESTOES=interno` força as do site.

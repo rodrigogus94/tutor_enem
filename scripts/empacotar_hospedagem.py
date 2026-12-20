@@ -105,9 +105,11 @@ return [
 """
 
 
-def copy_tree(src: Path, dst: Path) -> None:
+def copy_tree(src: Path, dst: Path, skip_prefix: tuple[str, ...] = ()) -> None:
     for p in sorted(src.rglob("*")):
         rel = p.relative_to(src)
+        if skip_prefix and rel.parts[:len(skip_prefix)] == skip_prefix:
+            continue
         if any(part in SKIP_DIRS for part in rel.parts) or p.name in SKIP_FILES or p.suffix in SKIP_SUFFIXES or ".bak" in p.name:
             continue
         target = dst / rel
@@ -125,10 +127,13 @@ def build(out_dir: Path, email_admin: str, contato: str = "", dominio: str = "",
         shutil.rmtree(out_dir)
     (stage / "database").mkdir(parents=True)
     copy_tree(SITE / "app", stage / "app")
-    copy_tree(SITE / "public", stage / "public")
+    copy_tree(SITE / "public", stage / "public", skip_prefix=("assets", "questoes"))       # as imagens das questões vão num zip à parte (são ~55 MB)
     for name in DB_SCRIPTS:
         shutil.copy2(SITE / "database" / name, stage / "database" / name)
     (stage / "database" / "outbox").mkdir()
+    questoes = SITE / "database" / "questoes.json"
+    if questoes.is_file():                                      # questões do Enem do site (D47): gerado por scripts/export_site_questoes.py
+        shutil.copy2(questoes, stage / "database" / "questoes.json")
     (stage / "app" / "config.local.php").write_text(config_local(contato or email_admin, dominio), encoding="utf-8")
     (stage / ".htaccess").write_text(HTACCESS_RAIZ, encoding="utf-8")
     (stage / "app" / ".htaccess").write_text(HTACCESS_NEGA, encoding="utf-8")
@@ -156,6 +161,15 @@ def build(out_dir: Path, email_admin: str, contato: str = "", dominio: str = "",
             if p.is_file():
                 z.write(p, Path("tutor-enem") / p.relative_to(stage))
     info["zip"] = zip_path
+    imgs = SITE / "public" / "assets" / "questoes"
+    info["zip_questoes"] = None
+    if imgs.is_dir() and any(imgs.iterdir()):
+        zq = out_dir.parent / "tutor-enem-questoes.zip"
+        with zipfile.ZipFile(zq, "w", zipfile.ZIP_STORED) as z:            # WebP já é comprimido: guardar sem recomprimir é mais rápido
+            for p in sorted(imgs.rglob("*")):
+                if p.is_file():
+                    z.write(p, Path("tutor-enem") / "public" / "assets" / "questoes" / p.relative_to(imgs))
+        info["zip_questoes"] = zq
     info["sha256"] = hashlib.sha256(zip_path.read_bytes()).hexdigest()
     return info
 
@@ -172,6 +186,10 @@ def main() -> None:
     print("\n" + "=" * 70)
     print(f"Pacote pronto: {info['zip']}")
     print(f"sha256: {info['sha256']}")
+    if info.get("zip_questoes"):
+        print(f"Imagens das questões (envie e extraia por cima, na mesma pasta do primeiro zip): {info['zip_questoes']}")
+    else:
+        print("Sem imagens de questões (rode python scripts/export_site_questoes.py antes, se quiser a prática de questões no site).")
     print(f"Página de conferência (apague depois de usar): public/{info['verificar']}")
     print("A senha do administrador aparece UMA vez, acima. Anote agora.")
     print("=" * 70)

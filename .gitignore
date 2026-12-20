@@ -48,3 +48,8 @@ data/run/
 
 # Pacotes gerados (contêm o banco do site)
 dist/
+
+# Questões do site (D47): imagens e lista das questões do Inep, geradas por scripts/export_site_questoes.py (licença em confirmação, ver D27)
+site/public/assets/questoes/
+site/database/questoes.json
+

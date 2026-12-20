@@ -202,5 +202,5 @@ echo flash_html();
   </form>
 </section>
 <?php endif; ?>
-<script src="<?= h(u('assets/js/cronograma.js')) ?>" defer></script>
+<script src="<?= h(asset('assets/js/cronograma.js')) ?>" defer></script>
 <?php fechar_app();

@@ -93,4 +93,15 @@ if (!in_array('usuario_id', $colunas('progresso'), true)) {
     $pdo->commit();
     $feito[] = 'progresso.usuario_id';
 }
+// tabelas das questões do Enem (D47): só cria o que falta, a partir do próprio arquivo de esquema
+$semQuestoes = $pdo->query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'questoes'")->fetchColumn() === false;
+foreach (array_filter(array_map('trim', explode(';', (string) file_get_contents(__DIR__ . '/esquema.sqlite.sql')))) as $comando) {
+    $limpo = trim(preg_replace('/^--.*$/m', '', $comando) ?? '');
+    if ($limpo !== '' && preg_match('/\b(matriz_habilidades|questoes|respostas_questoes)\b/', $limpo)) {
+        $pdo->exec($limpo);                     // todos usam IF NOT EXISTS
+    }
+}
+if ($semQuestoes) {
+    $feito[] = 'tabelas de questões';
+}
 echo $feito === [] ? "Nada a fazer: o banco já está atualizado.\n" : 'Atualizado: ' . implode(', ', $feito) . "\n";

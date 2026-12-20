@@ -45,6 +45,8 @@ cp deploy/.env.example deploy/.env
 ```
 Abra `deploy/.env` e preencha: `TS_AUTHKEY`, `TUTOR_AI_TOKEN` (gere com `openssl rand -hex 24` ou `python -c "import secrets;print(secrets.token_hex(24))"`) e, se quiser o chat com IA, `DEEPSEEK_API_KEY`. Para entrar com o Google, preencha as três variáveis `TUTOR_GOOGLE_*` e cadastre no Google Cloud, em "URIs de redirecionamento autorizados", `https://tutor-enem.<sua-rede>.ts.net/google-callback.php`.
 
+**2b. Questões do Enem no site (D47)** — antes de construir a imagem, rode no computador `python scripts/export_site_questoes.py`: gera `site/database/questoes.json` e as imagens em `site/public/assets/questoes/` (~55 MB), que entram na imagem do site. Sem isso a imagem sobe normalmente, só sem a prática de questões. Ao subir, o contêiner carrega as questões sozinho (idempotente, não apaga respostas).
+
 **3. Subir**
 ```bash
 docker compose -f deploy/docker-compose.yml up -d --build

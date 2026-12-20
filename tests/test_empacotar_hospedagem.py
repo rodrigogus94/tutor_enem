@@ -84,3 +84,19 @@ def test_database_is_fresh_with_content_and_one_admin(tmp_path):
     assert con.execute("select count(*) from assuntos").fetchone()[0] >= 30
     assert con.execute("select count(*) from usuarios").fetchone()[0] == 1
     assert "senha:" in info["saida_instalador"]
+
+
+def test_question_images_go_in_a_separate_zip_and_the_list_goes_with_the_site(pacote):
+    """D47: as imagens (~55 MB) não entram no zip principal; a lista das questões entra. Sem os arquivos gerados, o pacote sai sem questões."""
+    nomes = _nomes(pacote)
+    assert not [n for n in nomes if "/assets/questoes/" in n]
+    site = ROOT / "site"
+    if (site / "database" / "questoes.json").is_file():
+        assert "tutor-enem/database/questoes.json" in nomes
+    imgs = site / "public" / "assets" / "questoes"
+    if imgs.is_dir() and any(imgs.iterdir()):
+        with zipfile.ZipFile(pacote["zip_questoes"]) as z:
+            ns = z.namelist()
+        assert ns and all(n.startswith("tutor-enem/public/assets/questoes/") for n in ns)
+    else:
+        assert pacote["zip_questoes"] is None

@@ -67,6 +67,7 @@ function config(string $chave, mixed $padrao = null): mixed
             'sessao_ociosa_seg'    => 7200,   // encerra a sessão após 2 h sem atividade
             'login_max_tentativas' => 5,      // por e-mail, dentro da janela
             'login_janela_seg'     => 900,    // 15 min
+            'questoes_modo'        => 'auto', // auto (o app local, se ligado; senão as questões do site) | interno | app | nenhum
         ];
         // 2) arquivo local (fora do Git): pode mudar qualquer chave
         $local = [];
@@ -88,7 +89,7 @@ function config(string $chave, mixed $padrao = null): mixed
             'smtp_host' => 'TUTOR_SMTP_HOST', 'smtp_usuario' => 'TUTOR_SMTP_USUARIO', 'smtp_senha' => 'TUTOR_SMTP_SENHA',
             'smtp_seguranca' => 'TUTOR_SMTP_SEGURANCA', 'smtp_remetente' => 'TUTOR_SMTP_REMETENTE',
             'ia_url' => 'TUTOR_IA_URL', 'ia_token' => 'TUTOR_IA_TOKEN', 'ia_limite_diario' => 'TUTOR_IA_LIMITE_DIARIO', 'cronograma_data_enem' => 'TUTOR_DATA_ENEM',
-            'ia_cofre_segredo' => 'TUTOR_IA_COFRE', 'openrouter_auth_url' => 'TUTOR_OPENROUTER_AUTH_URL',
+            'ia_cofre_segredo' => 'TUTOR_IA_COFRE', 'questoes_modo' => 'TUTOR_QUESTOES', 'openrouter_auth_url' => 'TUTOR_OPENROUTER_AUTH_URL',
             'openrouter_keys_url' => 'TUTOR_OPENROUTER_KEYS_URL',
         ];
         $env = [];

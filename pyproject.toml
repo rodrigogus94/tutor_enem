@@ -12,6 +12,7 @@ dependencies = [
 ingest = [
     "pymupdf==2.2",
     "inflate64==1.0.4",   # só para ler o ZIP dos resultados de 2025 (Deflate64)
+    "pillow==13.0.0",     # só para gerar as imagens WebP das questões do site (scripts/export_site_questoes.py)
 ]
 # Interface web local (`scripts/serve.py`).
 web = [

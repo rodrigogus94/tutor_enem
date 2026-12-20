@@ -14,6 +14,7 @@ require_once __DIR__ . '/contas.php';
 require_once __DIR__ . '/cadastro.php';
 require_once __DIR__ . '/ia.php';
 require_once __DIR__ . '/cronograma.php';
+require_once __DIR__ . '/pratica.php';
 
 // Erros nunca aparecem para o visitante; ficam no registro do servidor.
 ini_set('display_errors', '0');
@@ -41,6 +42,19 @@ header_remove('X-Powered-By');   // não anuncia a versão do PHP
 // Retoma a sessão só de quem já tem o cookie (visitante anônimo não ganha sessão).
 iniciar_sessao(false);
 
+/** Endereço de um arquivo de assets com ?v=data de modificação: ao mudar o arquivo, o navegador e a CDN buscam o novo em vez de usar a cópia guardada por 7 dias. */
+function asset(string $arquivo): string
+{
+    $raiz = dirname(__DIR__);
+    foreach (['public_html', 'public'] as $pasta) {
+        $f = $raiz . '/' . $pasta . '/' . $arquivo;
+        if (is_file($f)) {
+            return u($arquivo) . '?v=' . filemtime($f);
+        }
+    }
+    return u($arquivo);
+}
+
 function cabeca(string $titulo, bool $indexavel = false): void
 {
     if (!$indexavel) {
@@ -49,9 +63,11 @@ function cabeca(string $titulo, bool $indexavel = false): void
     $t = h($titulo);
     $robots = $indexavel ? '' : "
   <meta name=\"robots\" content=\"noindex, nofollow\">";
-    $css = h(u('assets/css/'));
-    $js = h(u('assets/js/app.js'));
-    $jsTema = h(u('assets/js/tema.js'));
+    $cssTokens = h(asset('assets/css/tokens.css'));
+    $cssComp = h(asset('assets/css/componentes.css'));
+    $cssApp = h(asset('assets/css/app.css'));
+    $js = h(asset('assets/js/app.js'));
+    $jsTema = h(asset('assets/js/tema.js'));
     echo <<<HTML
 <!doctype html>
 <html lang="pt-BR">
@@ -66,9 +82,9 @@ function cabeca(string $titulo, bool $indexavel = false): void
   <meta property="og:title" content="{$t} · Tutor Enem">
   <meta property="og:description" content="Videoaulas do Enem organizadas por área e assunto, com acompanhamento do seu progresso.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="{$css}tokens.css">
-  <link rel="stylesheet" href="{$css}componentes.css">
-  <link rel="stylesheet" href="{$css}app.css">
+  <link rel="stylesheet" href="{$cssTokens}">
+  <link rel="stylesheet" href="{$cssComp}">
+  <link rel="stylesheet" href="{$cssApp}">
   <script src="{$jsTema}"></script>
   <script src="{$js}" defer></script>
 </head>
@@ -102,7 +118,7 @@ function abrir_publico(string $titulo): void
     $rotuloPainel = $logado !== null ? 'Meu painel' : 'Painel';
     if ($logado !== null) {    // quem já entrou vê o próprio nome (atalho para a conta) e o Sair, em vez de "Entrar"
         $google = '<span class="usuario" id="logado"><a class="usuario__nome" href="' . h(u('conta.php')) . '" title="Minha conta">' . h((string) $logado['nome']) . '</a>'
-                . '<form method="post" action="' . h(u('admin/sair.php')) . '">' . csrf_campo() . '<button type="submit" class="btn btn--sutil">Sair</button></form></span>';
+                . '<form method="post" action="' . h(u('sair.php')) . '">' . csrf_campo() . '<button type="submit" class="btn btn--sutil">Sair</button></form></span>';
     } else {
         $google = contas_ativas() ? '<a class="btn btn--secundario" href="' . h(u('entrar.php')) . '">Entrar</a>' : '';
     }
@@ -153,7 +169,7 @@ function abrir_app(string $titulo, string $ativo): void
         'calendario' => [u('calendario.php'), 'Calendário'],
         'biblioteca' => [u('biblioteca.php'), 'Biblioteca de aulas'],
     ];
-    if (questoes_disponiveis()) {          // só no uso local: na hospedagem pública o app de questões não está no ar
+    if (questoes_modo() !== null) {          // o app local (se ligado) ou as questões do próprio site (carregadas por database/carregar-questoes.php)
         $itens['questoes'] = [u('questoes.php'), 'Questões'];
     }
     if ($continuar !== null) {
@@ -176,7 +192,7 @@ function abrir_app(string $titulo, string $ativo): void
 
     if ($usuario !== null) {
         $quem = '<div class="usuario"><a href="' . h(u('conta.php')) . '">' . h($usuario['nome']) . '</a>'
-              . '<form method="post" action="' . h(u('admin/sair.php')) . '">' . csrf_campo()
+              . '<form method="post" action="' . h(u('sair.php')) . '">' . csrf_campo()
               . '<button type="submit" class="btn btn--sutil">Sair</button></form></div>';
     } elseif (contas_ativas()) {
         $quem = '<div class="usuario"><a class="btn btn--sutil" href="' . h(u('entrar.php')) . '">Entrar</a>'
@@ -194,7 +210,7 @@ function abrir_app(string $titulo, string $ativo): void
     <div class="app__topo-in">
 {$logo}
       <details class="menu-movel">
-        <summary><svg class="menu-movel__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></svg><span class="so-leitor">Menu</span></summary>
+        <summary><svg class="menu-movel__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></svg><span class="so-leitor">Menu</span></summary>
         <nav aria-label="Principal (celular)"><ul>{$nav}</ul></nav>
       </details>
       <div class="app__topo-dir">{$tema}{$quem}</div>

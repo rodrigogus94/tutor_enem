@@ -26,11 +26,10 @@ $statusMapa = status_das_aulas();
 $fonteMatriz = metadado('matriz_documento');
 $enderecoMatriz = metadado('matriz_endereco');
 $licencaMatriz = metadado('matriz_licenca');
-$praticaUrl = null;                       // prática de questões do assunto (só com o app local ligado)
-$chavesHab = chaves_do_assunto((string) $aula['area_slug'], (string) $aula['assunto_slug'], (int) $aula['assunto_id']);
-if (questoes_disponiveis() && $chavesHab !== [] && (int) $aula['publicada'] === 1 && questoes_das_habilidades($chavesHab) !== 0) {
-    $praticaUrl = questoes_url(['habilidades' => $chavesHab, 'n' => 5, 'titulo' => $aula['assunto_nome'],
-        'voltar' => u('aula.php?id=' . (int) $aula['id']), 'proxima' => $proxima !== null ? u('aula.php?id=' . (int) $proxima['id']) : null]);
+$praticaUrl = null;                       // 5 questões do assunto: o app local (se ligado) ou as questões do próprio site
+if ((int) $aula['publicada'] === 1) {
+    $praticaUrl = link_pratica_assunto((string) $aula['area_slug'], (string) $aula['assunto_slug'], (int) $aula['assunto_id'], (string) $aula['assunto_nome'],
+        u('aula.php?id=' . (int) $aula['id']), $proxima !== null ? u('aula.php?id=' . (int) $proxima['id']) : null, 5);
 }
 
 abrir_app($aula['titulo'], 'aula');
@@ -97,12 +96,12 @@ echo flash_html();
       <h2 id="t-fixar">E agora?</h2>
       <p>Quer fixar <strong><?= h($aula['assunto_nome']) ?></strong> antes de seguir? Responda 5 questões do Enem sobre este assunto ou continue assistindo.</p>
       <div class="aula__fixar-acoes">
-        <a class="btn" href="<?= h($praticaUrl) ?>" rel="noopener">Responder 5 questões sobre este assunto</a>
+        <a class="btn" href="<?= h($praticaUrl) ?>">Responder 5 questões sobre este assunto</a>
         <?php if ($proxima !== null): ?>
           <a class="btn btn--secundario" href="<?= h(u('aula.php?id=' . (int) $proxima['id'])) ?>">Continuar assistindo<span class="so-leitor">: <?= h($proxima['titulo']) ?></span></a>
         <?php endif; ?>
       </div>
-      <p class="meta">As questões abrem no app de questões e ele traz você de volta a esta aula. <a href="<?= h(u('questoes.php')) ?>">Escolher outras áreas ou assuntos</a>.</p>
+      <p class="meta"><?= questoes_modo() === 'app' ? 'As questões abrem no app de questões e ele traz você de volta a esta aula.' : 'Ao terminar, você volta a esta aula.' ?> <a href="<?= h(u('questoes.php')) ?>">Escolher outras áreas ou assuntos</a>.</p>
     </section>
     <?php endif; ?>
   </article>
@@ -221,6 +220,6 @@ echo flash_html();
     <?php endif; ?>
   </div>
 </aside>
-<script src="<?= h(u('assets/js/chat.js')) ?>" defer></script>
+<script src="<?= h(asset('assets/js/chat.js')) ?>" defer></script>
 <?php endif; ?>
 <?php fechar_app();

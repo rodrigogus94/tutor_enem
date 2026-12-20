@@ -33,6 +33,10 @@ function excluir_conta_aluno(int $id): bool
         $pdo->prepare('DELETE FROM progresso WHERE usuario_id = :id')->execute([':id' => $id]);
         $pdo->prepare('DELETE FROM chat_mensagens WHERE usuario_id = :id')->execute([':id' => $id]);
         $pdo->prepare('DELETE FROM cronogramas WHERE usuario_id = :id')->execute([':id' => $id]);
+        try {
+            $pdo->prepare('DELETE FROM respostas_questoes WHERE usuario_id = :id')->execute([':id' => $id]);
+        } catch (Throwable $e) {      // banco sem as tabelas de questões (ainda não migrado): nada a apagar
+        }
         $del = $pdo->prepare("DELETE FROM usuarios WHERE id = :id AND papel = 'aluno'");
         $del->execute([':id' => $id]);
         $ok = $del->rowCount() > 0;

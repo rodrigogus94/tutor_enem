@@ -33,7 +33,7 @@ Tutor individual para o Enem, com questões oficiais de **Linguagens, Ciências 
 | De onde vem cada dado e o que sei sobre a licença | [FONTES.md](FONTES.md) e a [pesquisa de licença](projeto/08-relatorios/pesquisa-licenca.md) |
 | O motor contra uma regra simples, com ablation | [comparação do motor](eval/results/comparacao-motor.md) e [avaliação do sistema](eval/results/avaliacao-sistema.md) |
 | O app funcionando | as telas abaixo, ou `python scripts/serve.py --demo` |
-| Os testes | `pytest` (724, incluindo sessão, provão, API com a rede bloqueada e o site de aulas) |
+| Os testes | `pytest` (735, incluindo sessão, provão, API com a rede bloqueada e o site de aulas) |
 
 ## Arquitetura
 
@@ -68,7 +68,7 @@ python scripts/import_exam.py --year todos --area todas      # Linguagens, Human
 python scripts/serve.py                # http://127.0.0.1:8000
 python scripts/serve.py --demo         # demonstração (ou DEMO_MODE=1)
 python scripts/plan.py --so-mostrar    # agenda de 7 dias no terminal
-pytest                                 # 724 testes
+pytest                                 # 735 testes
 ```
 
 **Docker** (não executei o build nesta máquina: o serviço do Docker estava desligado; veja `projeto/00-gestao/pendencias.md`, P16):
