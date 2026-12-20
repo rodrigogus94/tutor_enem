@@ -58,6 +58,7 @@ function config(string $chave, mixed $padrao = null): mixed
             'ia_token'             => '',            // o mesmo segredo de TUTOR_AI_TOKEN do serviço
             'ia_limite_perguntas'  => 20,            // por pessoa, dentro da janela
             'ia_janela_seg'        => 900,
+            'ia_limite_diario'     => 30,             // chamadas pagas ao modelo, por pessoa, nas últimas 24 h (0 = sem limite); só vale para quem usa a chave do dono
             // "Usar a minha conta" (OpenRouter, OAuth com PKCE): desligado por padrão. Precisa de um segredo para cifrar a chave do aluno.
             'ia_conta_propria'     => false,
             'ia_cofre_segredo'     => '',
@@ -86,7 +87,7 @@ function config(string $chave, mixed $padrao = null): mixed
             'contato_email' => 'TUTOR_CONTATO_EMAIL', 'ca_bundle' => 'TUTOR_CA_BUNDLE',
             'smtp_host' => 'TUTOR_SMTP_HOST', 'smtp_usuario' => 'TUTOR_SMTP_USUARIO', 'smtp_senha' => 'TUTOR_SMTP_SENHA',
             'smtp_seguranca' => 'TUTOR_SMTP_SEGURANCA', 'smtp_remetente' => 'TUTOR_SMTP_REMETENTE',
-            'ia_url' => 'TUTOR_IA_URL', 'ia_token' => 'TUTOR_IA_TOKEN', 'cronograma_data_enem' => 'TUTOR_DATA_ENEM',
+            'ia_url' => 'TUTOR_IA_URL', 'ia_token' => 'TUTOR_IA_TOKEN', 'ia_limite_diario' => 'TUTOR_IA_LIMITE_DIARIO', 'cronograma_data_enem' => 'TUTOR_DATA_ENEM',
             'ia_cofre_segredo' => 'TUTOR_IA_COFRE', 'openrouter_auth_url' => 'TUTOR_OPENROUTER_AUTH_URL',
             'openrouter_keys_url' => 'TUTOR_OPENROUTER_KEYS_URL',
         ];

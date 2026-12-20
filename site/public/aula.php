@@ -203,7 +203,7 @@ echo flash_html();
         <textarea id="chat-pergunta" name="pergunta" rows="2" maxlength="600" required placeholder="Ex.: não entendi como se calcula…"></textarea>
         <button type="submit" class="btn" id="chat-enviar">Enviar</button>
       </form>
-      <p class="chat__aviso">Resposta gerada por inteligência artificial, conferida só contra as fontes do projeto e não revisada por um professor. Pode errar: confirme na aula. Para dúvidas aprofundadas, procure um professor.</p>
+      <p class="chat__aviso">Resposta gerada por inteligência artificial, conferida só contra as fontes do projeto e não revisada por um professor. Pode errar: confirme na aula. Para dúvidas aprofundadas, procure um professor.<?php if (ia_limite_diario() > 0 && !eh_admin()): ?> Cada pessoa tem até <?= (int) ia_limite_diario() ?> respostas com IA por dia.<?php endif; ?></p>
     <?php endif; ?>
   </div>
 </aside>

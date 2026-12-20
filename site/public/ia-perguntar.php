@@ -36,10 +36,15 @@ if (count(preg_split('/\s+/u', $pergunta) ?: []) <= 6) {            // pergunta 
     }
 }
 $consentiu = ia_consentiu();
+$chaveDoAluno = $consentiu ? ia_chave_do_aluno() : null;
+$gastaChaveDoDono = $consentiu && $chaveDoAluno === null;
+if ($gastaChaveDoDono && ia_restantes_hoje($uid, false) === 0) {
+    ia_json(['ok' => false, 'erro' => ia_msg_limite_diario(), 'limite_diario' => true, 'restantes' => 0], 429);
+}
 $r = ia_chamar('/ai/perguntar', [
     'pergunta' => $pergunta, 'area' => (string) $aula['area_slug'], 'assunto' => (string) $aula['assunto_slug'],
     'consentimento' => $consentiu, 'historico' => $historico,
-], $consentiu ? ia_chave_do_aluno() : null);
+], $chaveDoAluno);
 if ($r['status'] !== 200 || $r['dados'] === null) {
     if ($r['status'] === 401) {
         error_log('[tutor-enem] o serviço de IA recusou o segredo (TUTOR_IA_TOKEN diferente de TUTOR_AI_TOKEN?)');
@@ -47,7 +52,14 @@ if ($r['status'] !== 200 || $r['dados'] === null) {
     ia_json(['ok' => false, 'erro' => 'O chat de dúvidas está indisponível agora. Tente de novo em instantes; o vídeo e o texto de apoio continuam aqui.'], 502);
 }
 $d = $r['dados'];
+if ($gastaChaveDoDono && (float) ($d['custo_usd'] ?? 0) > 0 && ia_limite_diario_vale($uid, false)) {
+    ia_registrar_uso_diario($uid);                 // só chamada que o serviço cobrou entra na conta do dia
+}
 $saida = ['ok' => true, 'tipo' => (string) ($d['tipo'] ?? 'erro')];
+$restantes = $gastaChaveDoDono ? ia_restantes_hoje($uid, false) : null;
+if ($restantes !== null) {
+    $saida['restantes'] = $restantes;
+}
 foreach (['resposta', 'fontes', 'origem', 'rotulo', 'modelo', 'precisa_consentimento', 'opcoes', 'erro', 'citadas'] as $campo) {
     if (array_key_exists($campo, $d)) {
         $saida[$campo] = $d[$campo];

@@ -653,10 +653,106 @@ def test_cronograma_pesa_no_limite_e_cada_aluno_tem_um_so(amb):
 
 def test_pagina_inicial_mostra_quem_entrou_e_o_visitante_continua_vendo_entrar(amb):
     visitante = pedir(cliente(), amb["base"] + "/index.php")[2]
-    assert 'id="logado"' not in visitante and "Você entrou como" not in visitante and 'href="/entrar.php"' in visitante
+    assert 'id="logado"' not in visitante and 'href="/entrar.php"' in visitante
+    topo_v = visitante[visitante.index("<header"):visitante.index("</header>")]
+    assert re.search(r'<nav[^>]*>.*>Painel</a>\s*</nav>', topo_v, re.S) and "Abrir o painel</a>" not in topo_v     # o painel é item do menu, não um botão à parte
     op, email = novo_aluno(amb)
     html = pedir(op, amb["base"] + "/index.php")[2]
     topo = html[html.index("<header"):html.index("</header>")]
-    assert 'id="logado"' in topo and "Você entrou como" in topo and "Aluno" in topo and 'href="/conta.php"' in topo and "Sair" in topo
-    assert 'href="/entrar.php"' not in topo and 'id="boas-vindas"' in html and "Continuar no painel" in html and "Abrir o painel" not in html
-    assert "csrf" in topo.lower() or "_csrf" in topo                              # o botão Sair é um formulário com token
+    nav = topo[topo.index("<nav"):topo.index("</nav>")]
+    assert ">Áreas</a>" in nav and ">Dúvidas</a>" in nav and 'class="nav-painel">Meu painel</a>' in nav      # "Meu painel" junto das âncoras
+    assert 'id="logado"' in topo and 'class="usuario__nome"' in topo and ">Aluno</a>" in topo and "Sair" in topo and "_csrf" in topo
+    assert "Você entrou como" not in html and 'href="/entrar.php"' not in topo
+    assert 'id="boas-vindas"' in html and "Olá, <strong>Aluno</strong>" in html and "Continuar no painel" in html
+
+
+# ------------------------------------------------------------------ limite diário por pessoa (D43)
+
+@pytest.fixture(scope="module")
+def amb_limite(tmp_path_factory):
+    falso = Falso()
+    base, db, proc = _subir(tmp_path_factory, "ialimite", TUTOR_IA_URL=f"http://127.0.0.1:{falso.porta}", TUTOR_IA_TOKEN=TOKEN, TUTOR_IA_LIMITE_DIARIO="3",
+                            TUTOR_IA_CONTA_PROPRIA="1", TUTOR_IA_COFRE=COFRE, TUTOR_OPENROUTER_AUTH_URL=f"http://127.0.0.1:{falso.porta}/auth",
+                            TUTOR_OPENROUTER_KEYS_URL=f"http://127.0.0.1:{falso.porta}/api/v1/auth/keys")
+    yield {"base": base, "db": db, "falso": falso}
+    proc.terminate()
+    proc.wait(timeout=5)
+    falso.fechar()
+
+
+def aluno_com_aceite(a):
+    op, email = novo_aluno(a)
+    html = pedir(op, f"{a['base']}/aula.php?id={aula_de_juros(a)}")[2]
+    pedir(op, a["base"] + "/ia-consentir.php", {"_csrf": csrf_do_chat(html), "aceito": "1"})
+    return op, email
+
+
+def test_limite_diario_conta_so_chamada_paga_e_avisa_quando_esta_perto(amb_limite):
+    a = amb_limite
+    op, _ = aluno_com_aceite(a)
+    restantes = []
+    for i in range(3):
+        st, _, corpo = perguntar(a, op, f"Como calculo juros compostos de um empréstimo número {i}?")
+        j = json.loads(corpo)
+        assert st == 200 and j["origem"] == "gerada"
+        restantes.append(j["restantes"])
+    assert restantes == [2, 1, 0]
+    st, _, corpo = perguntar(a, op, "Qual a diferença entre juros simples e compostos no financiamento?")
+    j = json.loads(corpo)
+    assert st == 429 and j["limite_diario"] is True and j["restantes"] == 0 and "limite de 3 respostas com IA por dia" in j["erro"]
+    chamadas = len(a["falso"].ai_calls())
+    perguntar(a, op, "Mais uma dúvida sobre juros compostos aqui?")
+    assert len(a["falso"].ai_calls()) == chamadas                                 # nem chegou ao serviço de IA
+    outro, _ = aluno_com_aceite(a)                                                # o limite é de cada pessoa
+    assert perguntar(a, outro, "Como calculo juros compostos de um empréstimo?")[0] == 200
+
+
+def test_resposta_que_nao_custou_nao_gasta_o_limite_do_dia(amb_limite):
+    a = amb_limite
+    op, _ = aluno_com_aceite(a)
+    a["falso"].resposta_extra = {"origem": "salva", "custo_usd": 0.0}
+    try:
+        for i in range(6):
+            st, _, corpo = perguntar(a, op, f"Como calculo juros compostos do caso {i}?")
+            assert st == 200 and "restantes" in json.loads(corpo) and json.loads(corpo)["restantes"] == 3
+    finally:
+        a["falso"].resposta_extra = {}
+
+
+def test_sem_aceite_nao_ha_limite_e_depois_de_24_horas_o_uso_libera(amb_limite):
+    a = amb_limite
+    op, email = novo_aluno(a)
+    for i in range(5):
+        j = json.loads(perguntar(a, op, f"Como calculo juros compostos para o prazo {i}?")[2])
+        assert j["origem"] == "trechos" and "restantes" not in j                  # sem aceite o serviço não chama o provedor: não conta
+    op2, email2 = aluno_com_aceite(a)
+    for i in range(3):
+        perguntar(a, op2, f"Como calculo juros compostos na situação {i}?")
+    assert perguntar(a, op2, "E se a taxa for mensal em vez de anual?")[0] == 429
+    con = banco(a)
+    con.execute("UPDATE login_tentativas SET criado_em = criado_em - 90000 WHERE chave NOT LIKE 'zzz'")
+    con.commit()
+    con.close()
+    assert perguntar(a, op2, "E se a taxa for mensal em vez de anual?")[0] == 200   # as chamadas de ontem saíram da janela de 24 h
+
+
+def test_quem_conectou_a_propria_conta_nao_tem_limite_diario(amb_limite):
+    a = amb_limite
+    op, _ = aluno_com_aceite(a)
+    conectar(a, op)
+    for i in range(5):
+        st, _, corpo = perguntar(a, op, f"Como calculo juros compostos com conta própria {i}?")
+        assert st == 200 and "restantes" not in json.loads(corpo)
+    assert a["falso"].ai_calls()[-1]["chave"] == CHAVE_DO_ALUNO
+
+
+def test_cronograma_com_ia_conta_no_limite_e_acima_dele_sai_o_padrao_sem_enviar_o_objetivo(amb_limite):
+    a = amb_limite
+    op, _ = aluno_com_aceite(a)
+    for i in range(3):
+        gerar_cronograma(a, op, objetivo=f"Quero reforçar Matemática {i}")
+        assert a["falso"].ai_calls()[-1]["corpo"]["objetivo"] != ""
+    st, _, html = gerar_cronograma(a, op, objetivo="Quero reforçar Matemática de novo")
+    assert st == 303 and a["falso"].ai_calls()[-1]["corpo"]["objetivo"] == ""      # o texto do aluno nem saiu do site
+    assert "limite diário de respostas com IA" in pedir(op, a["base"] + "/cronograma.php")[2]
+    assert perguntar(a, op, "Como calculo juros compostos depois do cronograma?")[0] == 429

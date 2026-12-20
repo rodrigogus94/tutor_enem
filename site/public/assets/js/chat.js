@@ -67,6 +67,11 @@
       const l = document.createElement('p'); l.textContent = 'Assuntos possíveis: ' + j.opcoes.map((o) => o.nome).join('; ') + '. Abra a aula do assunto e pergunte de novo.'; itens.push(l);
     }
     if (j.rotulo) { const r = document.createElement('p'); r.className = 'chat__rotulo'; r.textContent = j.rotulo; itens.push(r); }
+    if (typeof j.restantes === 'number' && j.restantes <= 5) {     // aviso só quando o limite diário de respostas com IA está perto
+      const r = document.createElement('p'); r.className = 'chat__rotulo';
+      r.textContent = j.restantes === 0 ? 'Esta foi a sua última resposta com IA por hoje.' : `Restam ${j.restantes} ${j.restantes === 1 ? 'resposta' : 'respostas'} com IA hoje.`;
+      itens.push(r);
+    }
     if (Array.isArray(j.fontes) && j.fontes.length) {
       const d = document.createElement('details'); d.className = 'chat__fontes';
       const s = document.createElement('summary'); s.textContent = `Fontes (${j.fontes.length})`; d.append(s);

@@ -38,6 +38,7 @@ services:
       TUTOR_IA_URL: "http://ia:8788"
       TUTOR_IA_TOKEN: "${TUTOR_AI_TOKEN:?defina TUTOR_AI_TOKEN em deploy/.env}"
       TUTOR_IA_CONTA_PROPRIA: "${TUTOR_IA_CONTA_PROPRIA:-0}"
+      TUTOR_IA_LIMITE_DIARIO: "${TUTOR_IA_LIMITE_DIARIO:-30}"     # respostas com IA por pessoa nas últimas 24 h (0 = sem limite)
       TUTOR_IA_COFRE: "${TUTOR_IA_COFRE:-}"
     volumes:
       - site-data:/var/www/data

@@ -90,11 +90,12 @@ function abrir_publico(string $titulo): void
     $entrar = h(u('painel.php'));
     $tema = botao_tema();
     $logado = usuario_atual();
-    if ($logado !== null) {    // quem já entrou vê o próprio nome (com atalho para a conta) e o botão de sair, em vez de "Entrar"
-        $google = '<span class="usuario" id="logado"><span class="usuario__rotulo">Você entrou como</span> <a href="' . h(u('conta.php')) . '">' . h((string) $logado['nome']) . '</a>'
-                . '<form method="post" action="' . h(u('admin/sair.php')) . '">' . csrf_campo() . '<button type="submit" class="btn btn--sutil">Sair</button></form></span> ';
+    $rotuloPainel = $logado !== null ? 'Meu painel' : 'Painel';
+    if ($logado !== null) {    // quem já entrou vê o próprio nome (atalho para a conta) e o Sair, em vez de "Entrar"
+        $google = '<span class="usuario" id="logado"><a class="usuario__nome" href="' . h(u('conta.php')) . '" title="Minha conta">' . h((string) $logado['nome']) . '</a>'
+                . '<form method="post" action="' . h(u('admin/sair.php')) . '">' . csrf_campo() . '<button type="submit" class="btn btn--sutil">Sair</button></form></span>';
     } else {
-        $google = contas_ativas() ? '<a class="btn btn--secundario" href="' . h(u('entrar.php')) . '">Entrar</a> ' : '';
+        $google = contas_ativas() ? '<a class="btn btn--secundario" href="' . h(u('entrar.php')) . '">Entrar</a>' : '';
     }
     echo '<header class="topo-publico"><div class="container topo-publico__in">' . logo() . <<<HTML
 
@@ -103,8 +104,9 @@ function abrir_publico(string $titulo): void
     <a href="#como-funciona">Como funciona</a>
     <a href="#amostra">Aula de amostra</a>
     <a href="#duvidas">Dúvidas</a>
+    <a href="{$entrar}" class="nav-painel">{$rotuloPainel}</a>
   </nav>
-  {$tema}{$google}<a class="btn" href="{$entrar}">Abrir o painel</a>
+  <div class="topo-publico__dir">{$tema}{$google}</div>
 </div></header>
 <main id="principal">
 

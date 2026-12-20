@@ -10,6 +10,21 @@ Três contêineres Linux, com um comando só:
 
 O serviço de IA **não** é publicado: só o contêiner do site fala com ele. O segredo entre os dois, a chave do DeepSeek e a chave do Tailscale ficam só em `deploy/.env`, que o Git ignora e que nunca entra numa imagem.
 
+## O jeito rápido no Windows (D42)
+
+Na pasta do projeto, um clique ou um comando sobe, confere e para tudo:
+
+| Atalho | O que faz |
+|---|---|
+| `iniciar-tudo.cmd` | abre o Docker Desktop se estiver fechado, sobe os três contêineres (Tailscale, site, IA), espera ficarem saudáveis e mostra o endereço `https://tutor-enem.<rede>.ts.net`; também liga o sistema local (IA, site de aulas e app de questões, em portas livres, ligados entre si) |
+| `iniciar-tudo.cmd docker` / `local` | só os contêineres, ou só o sistema local |
+| `iniciar-tudo.cmd docker -Reconstruir` | refaz as imagens depois de mudar o código |
+| `situacao.cmd` | o que está no ar, a saúde dos contêineres, o estado do Tailscale e se cada endereço responde |
+| `parar-tudo.cmd` | para tudo (os dados ficam nos volumes; subir de novo continua do mesmo ponto) |
+| `iniciar-automatico.cmd` | os contêineres sobem sozinhos quando você entra no Windows (`-Remover` desfaz) |
+
+É o `tutor.ps1` por baixo (`.	utor.ps1 iniciar|parar|situacao|logs|automatico`). Ele cria `deploy/.env` com um segredo novo se o arquivo não existir, avisa (sem mostrar valores) o que falta e, se o Tailscale pedir autorização, mostra o link para você autorizar. **Só para processos que ele mesmo iniciou** (guardados em `data/run`); nunca por nome. Lembre: com o computador desligado ou o Docker Desktop fechado, o link `tutor-enem` fica fora do ar; o `iniciar-automatico.cmd` reduz isso.
+
 ## Onde a "máquina Linux" roda
 
 Eu não consigo criar um servidor na nuvem por você (precisaria da sua conta e de um cartão). O pacote roda igual em qualquer Linux com Docker:

@@ -43,7 +43,7 @@ def test_secrets_come_from_the_env_file_never_from_the_compose_or_the_images():
     for linha in example.splitlines():
         if "=" in linha and not linha.lstrip().startswith("#"):
             chave, valor = linha.split("=", 1)
-            assert valor in ("", "publico", "admin@tutor.local", "0"), f"{chave} tem valor no exemplo"
+            assert valor in ("", "publico", "admin@tutor.local", "0", "30"), f"{chave} tem valor no exemplo"
     gi = (ROOT / ".gitignore").read_text(encoding="utf-8")
     assert "deploy/.env" in gi
 

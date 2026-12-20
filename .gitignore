@@ -42,3 +42,6 @@ data/ai/
 
 # Segredos do hospedagem em contêiner
 deploy/.env
+
+# Processos e registros do tutor.ps1 (iniciar/parar)
+data/run/

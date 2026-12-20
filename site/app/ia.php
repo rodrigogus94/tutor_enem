@@ -192,6 +192,53 @@ function ia_registrar_uso(?int $uid): void
     registrar_falha(db(), ia_chave_limite($uid));
 }
 
+/* ------------------------------------------------- limite diário por pessoa (D43)
+ * Protege a chave do dono: cada pessoa tem N chamadas PAGAS ao modelo por dia (janela móvel de 24 h). Só contam as chamadas que o
+ * serviço de fato cobrou (resposta gerada ou cronograma com IA); resposta salva, recusa antes do modelo, bloqueio, saudação e "só trechos"
+ * não gastam nada e não contam. Não vale para quem conectou a própria conta, para o administrador nem para o uso local de uma pessoa só. */
+const IA_DIA_SEG = 86400;
+
+function ia_limite_diario(): int
+{
+    return max(0, (int) config('ia_limite_diario'));
+}
+
+/** O limite diário vale para esta pessoa? (não vale para o administrador, para o uso local nem para quem usa a própria chave) */
+function ia_limite_diario_vale(?int $uid, bool $usaChaveDoAluno): bool
+{
+    return ia_limite_diario() > 0 && $uid !== null && $uid > 0 && !eh_admin() && !aluno_unico() && !$usaChaveDoAluno;
+}
+
+function ia_chave_dia(int $uid): string
+{
+    return hash('sha256', 'iadia|u' . $uid);
+}
+
+function ia_usos_no_dia(int $uid): int
+{
+    return contar_tentativas(db(), ia_chave_dia($uid), time() - IA_DIA_SEG);
+}
+
+/** Quantas chamadas pagas ainda restam a esta pessoa agora (null = sem limite). */
+function ia_restantes_hoje(?int $uid, bool $usaChaveDoAluno): ?int
+{
+    if (!ia_limite_diario_vale($uid, $usaChaveDoAluno)) {
+        return null;
+    }
+    return max(0, ia_limite_diario() - ia_usos_no_dia((int) $uid));
+}
+
+function ia_registrar_uso_diario(int $uid): void
+{
+    registrar_falha(db(), ia_chave_dia($uid));
+}
+
+function ia_msg_limite_diario(): string
+{
+    return 'Você chegou ao limite de ' . ia_limite_diario() . ' respostas com IA por dia (contado nas últimas 24 horas). '
+         . 'O vídeo, o texto de apoio e as respostas já salvas continuam aqui; amanhã a IA libera de novo.';
+}
+
 /* --------------------------------------------------------------- histórico */
 
 /** Mensagens do aluno neste assunto, da mais antiga para a mais nova. */

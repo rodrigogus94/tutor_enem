@@ -47,10 +47,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 ia_registrar_uso($uid);
             }
             $consentiu = ia_consentiu();
+            $chaveDoAluno = $consentiu ? ia_chave_do_aluno() : null;
+            $objetivoEnviado = $v['objetivo'];
+            $semIaHoje = false;
+            if ($objetivoEnviado !== '' && $consentiu && $chaveDoAluno === null && ia_restantes_hoje($uid, false) === 0) {
+                $objetivoEnviado = '';                  // limite diário de IA atingido: o cronograma sai com as prioridades padrão
+                $semIaHoje = true;
+            }
             $r = ia_chamar('/ai/cronograma', [
-                'inicio' => $v['inicio'], 'fim' => $v['fim'], 'dias_semana' => $v['dias'], 'minutos' => $v['minutos'], 'objetivo' => $v['objetivo'],
+                'inicio' => $v['inicio'], 'fim' => $v['fim'], 'dias_semana' => $v['dias'], 'minutos' => $v['minutos'], 'objetivo' => $objetivoEnviado,
                 'concluidos' => cron_assuntos_concluidos($uid), 'consentimento' => $consentiu,
-            ], $consentiu ? ia_chave_do_aluno() : null);
+            ], $chaveDoAluno);
             $d = $r['dados'];
             if ($r['status'] === 422 || ($d !== null && ($d['tipo'] ?? '') === 'erro')) {
                 $erro = is_string($d['erro'] ?? null) ? (string) $d['erro'] : 'Confira as datas, os dias da semana e o tempo por dia.';
@@ -66,8 +73,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 error_log('[tutor-enem] cronograma: resposta do serviço fora do formato');
                 $erro = 'Não consegui montar o cronograma agora. Tente de novo.';
             } else {
-                cron_salvar($uid, $v['inicio'], $v['fim'], ['dias_semana' => $v['dias'], 'minutos' => $v['minutos'], 'objetivo_enviado' => $v['objetivo'] !== ''], $plano);
+                cron_salvar($uid, $v['inicio'], $v['fim'], ['dias_semana' => $v['dias'], 'minutos' => $v['minutos'], 'objetivo_enviado' => $objetivoEnviado !== ''], $plano);
+                if ($plano['origem'] === 'ia' && $chaveDoAluno === null && ia_limite_diario_vale($uid, false)) {
+                    ia_registrar_uso_diario($uid);
+                }
                 flash('ok', 'Cronograma pronto. Ele também aparece no seu calendário.');
+                if ($semIaHoje) {
+                    flash('erro', 'O seu objetivo não foi enviado à IA porque você chegou ao limite diário de respostas com IA; o cronograma usa as prioridades padrão. Gere de novo amanhã para a IA ajustar.');
+                }
                 redirecionar('cronograma.php');
             }
         }

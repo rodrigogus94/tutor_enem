@@ -266,7 +266,11 @@ progress::-moz-progress-bar { background: var(--marca-600); border-radius: 999px
 .dados dt { font-weight: 700; color: var(--tinta-700); }
 .dados dd { margin: 0; overflow-wrap: anywhere; }
 .usuario a { font-weight: 600; }
-@media (max-width: 40rem) { .usuario__rotulo { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+.usuario__nome { max-inline-size: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 40rem) { .usuario__nome { max-inline-size: 6rem; } }
+.topo-publico__dir { display: flex; align-items: center; gap: var(--esp-3); flex-wrap: nowrap; }
+.topo-publico__nav .nav-painel { background: var(--destaque-400); color: var(--tinta-900); border-radius: 999px; padding-inline: var(--esp-4); }
+.topo-publico__nav .nav-painel:hover { background: var(--destaque-300); text-decoration: none; }
 
 /* ---- entrar e criar conta ---- */
 .btn--google { display: flex; justify-content: center; inline-size: 100%; background: var(--branco); color: var(--tinta-900); border: 2px solid var(--borda-controle); }

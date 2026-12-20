@@ -179,3 +179,12 @@
 - Questões: importei a Matriz das quatro áreas (120 habilidades) e as provas de 2020 a 2025: Natureza do Dia 2 que eu já tinha, Linguagens e Humanas do Dia 1 (12 PDFs baixados do Inep). 24 de 24 combinações passaram na conferência com o gabarito oficial. Banco: 1.041 questões.
 - Ao conferir as imagens achei dois defeitos de recorte (2025: ponta das linhas cortada à direita; 2020: última linha cortada ao meio). Corrigi e refiz as imagens, inclusive as de Matemática.
 - Limites: sem as 5 questões de língua estrangeira de cada ano; taxa de acerto nacional só em Matemática; não conferi as 1.041 imagens uma a uma. Testes: 663 passam.
+
+## 19/12/2026 (levantar tudo e home logada, D42)
+- A página inicial agora mostra "Você entrou como <nome>", com Sair e "Meu painel". Criei `tutor.ps1` e os atalhos `iniciar-tudo.cmd`, `parar-tudo.cmd`, `situacao.cmd` e `iniciar-automatico.cmd`: sobem e conferem os contêineres (Docker + Tailscale) e o sistema local (IA, site e app de questões ligados entre si).
+- Ao testar achei o **Docker Desktop fechado**: o link `tutor-enem` estava fora do ar. O script abriu o Docker, os contêineres voltaram e o endereço respondeu. Moral: o link depende do computador ligado e do Docker aberto; `iniciar-automatico.cmd` ajuda.
+
+## 19/12/2026 (cabeçalho da home e chave de IA de quem vem de fora)
+- Cabeçalho da página inicial: tirei o "Você entrou como" (o nome, com Sair, ocupa uma linha só e o menu não quebra mais); "Meu painel" (ou "Painel", para visitante) virou item do menu, junto de Áreas, Como funciona, Aula de amostra e Dúvidas.
+- Pergunta do Rodrigo: quem vem de fora usa a chave do DeepSeek dele? **Usa**, se tiver conta e aceitar o envio: nada obriga a pessoa a trazer a própria. O "usar a minha conta" (OpenRouter) existe, mas está desligado (`TUTOR_IA_CONTA_PROPRIA=0`). O que limita o gasto: login obrigatório, aceite do aluno, 20 perguntas por pessoa a cada 15 minutos, cronograma vale 4 usos, o teto de US$ 2 por dia somando todos (depois só trechos das fontes), cadastro por e-mail com limite de 6 por IP e a chave só no contêiner da IA.
+- Limite diário de IA por pessoa (D43): 30 chamadas pagas por 24 h, só vale para quem usa a chave do dono; aviso no chat quando está perto; acima disso o cronograma sai sem enviar o objetivo. Gasto máximo por pessoa: cerca de US$ 0,03 por dia.

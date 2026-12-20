@@ -33,7 +33,7 @@ Tutor individual para o Enem, com questões oficiais de **Linguagens, Ciências 
 | De onde vem cada dado e o que sei sobre a licença | [FONTES.md](FONTES.md) e a [pesquisa de licença](projeto/08-relatorios/pesquisa-licenca.md) |
 | O motor contra uma regra simples, com ablation | [comparação do motor](eval/results/comparacao-motor.md) e [avaliação do sistema](eval/results/avaliacao-sistema.md) |
 | O app funcionando | as telas abaixo, ou `python scripts/serve.py --demo` |
-| Os testes | `pytest` (663, incluindo sessão, provão, API com a rede bloqueada e o site de aulas) |
+| Os testes | `pytest` (675, incluindo sessão, provão, API com a rede bloqueada e o site de aulas) |
 
 ## Arquitetura
 
@@ -68,7 +68,7 @@ python scripts/import_exam.py --year todos --area todas      # Linguagens, Human
 python scripts/serve.py                # http://127.0.0.1:8000
 python scripts/serve.py --demo         # demonstração (ou DEMO_MODE=1)
 python scripts/plan.py --so-mostrar    # agenda de 7 dias no terminal
-pytest                                 # 663 testes
+pytest                                 # 675 testes
 ```
 
 **Docker** (não executei o build nesta máquina: o serviço do Docker estava desligado; veja `projeto/00-gestao/pendencias.md`, P16):
@@ -86,6 +86,9 @@ python scripts/build_demo_db.py                  # data/db/demo.db: sem texto ne
 DEMO_MODE=1 DEMO_NO_IMAGES=1 TUTOR_DB=data/db/demo.db python scripts/serve.py
 ```
 Cada questão aparece como "Enem ANO, questão N" com o link da prova no site do Inep. Existe porque a licença das provas ainda não foi confirmada (`projeto/08-relatorios/pesquisa-licenca.md`).
+
+### Levantar tudo de uma vez (D42)
+No Windows, `iniciar-tudo.cmd` sobe os contêineres (Tailscale + site + IA, o link `https://tutor-enem.<rede>.ts.net`) e o sistema local (IA, site de aulas e app de questões, ligados entre si); `situacao.cmd` confere, `parar-tudo.cmd` para, `iniciar-automatico.cmd` sobe os contêineres ao entrar no Windows. Detalhes em [deploy/README.md](deploy/README.md).
 
 ### Cronograma até o Enem (opcional, D40)
 Na página **Cronograma** do site (conta + IA ligada), o aluno escolhe desde quando estuda, o dia do Enem, os dias da semana e o tempo por dia; o sistema distribui os 36 assuntos com revisões, simulados e dois provões completos, e a IA (só com o aceite) ajusta as prioridades a partir do objetivo escrito. As datas são calculadas pelo código (`src/tutor/ai/planner.py`); o plano aparece também no calendário e no `.ics`. A data do Enem de 2027 no formulário é uma **estimativa** (7/11/2027).
