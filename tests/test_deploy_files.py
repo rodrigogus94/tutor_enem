@@ -90,6 +90,16 @@ def test_tailscale_serve_configs_proxy_to_the_site_and_differ_only_in_funnel():
     assert {**pub, "AllowFunnel": None} == {**priv, "AllowFunnel": None}
 
 
+def test_publico_ia_profile_only_adds_the_ai_path_and_nothing_else():
+    """Perfil para a hospedagem compartilhada falar com a IA: o site continua em "/", e só /ai/ vai para o serviço de IA."""
+    pub = json.loads((DEPLOY / "tailscale" / "serve-publico.json").read_text(encoding="utf-8"))
+    ia = json.loads((DEPLOY / "tailscale" / "serve-publico-ia.json").read_text(encoding="utf-8"))
+    chave = "${TS_CERT_DOMAIN}:443"
+    handlers = ia["Web"][chave]["Handlers"]
+    assert set(handlers) == {"/", "/ai/"} and handlers["/"] == pub["Web"][chave]["Handlers"]["/"]
+    assert handlers["/ai/"]["Proxy"].startswith("http://ia:8788/ai") and ia["AllowFunnel"] == pub["AllowFunnel"] and ia["TCP"] == pub["TCP"]
+
+
 def test_entrypoint_is_a_unix_script_that_installs_migrates_and_updates():
     raw = (DEPLOY / "entrypoint-site.sh").read_bytes()
     assert b"\r" not in raw, "fim de linha do Windows quebra o script no Linux"

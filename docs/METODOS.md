@@ -1,6 +1,6 @@
 # Métodos do Tutor Enem, em detalhe
 
-Documento de consulta gerado junto com o anexo da apresentação (`scratchpad/gen/metodos_gen.py`). Cada seção resume um método usado na arquitetura, com os valores reais do código e as decisões em [DECISOES.md](../DECISOES.md). O que não foi verificado está dito em cada seção e em `DECISOES.md`.
+Documento de consulta que acompanha o anexo da apresentação. Cada seção resume um método usado na arquitetura, com os valores reais do código e as decisões em [DECISOES.md](../DECISOES.md). O que não foi verificado está dito em cada seção e em `DECISOES.md`.
 
 ## Como o projeto foi conduzido
 *Procedimento*
@@ -10,7 +10,7 @@ Documento de consulta gerado junto com o anexo da apresentação (`scratchpad/ge
 - Método projeto-mvp: iniciação, descoberta, escopo, requisitos, desenho, plano, execução, verificação e encerramento, com um documento e um critério de pronto por fase.
 - Seis fatias entre 17 e 21/12/2026; cada dia terminava num ponto de verificação com evidência (testes, relatório).
 - Prioridades P1 a P4: o núcleo primeiro, e os diferenciais só depois; o que não coube foi cortado de baixo para cima.
-- Registro vivo: diário, pendências, mudanças, 43 decisões (D1 a D43) e riscos com mitigação.
+- Registro vivo: diário, pendências, mudanças, 44 decisões (D1 a D44) e riscos com mitigação.
 - Commits sempre manuais: o assistente só escreve a mensagem.
 
 ### Regras que valem para tudo
@@ -21,7 +21,7 @@ Documento de consulta gerado junto com o anexo da apresentação (`scratchpad/ge
 - Segredos só em arquivos fora do Git (.env, config local); nunca no chat, no código nem na imagem.
 - Consentimento antes de qualquer texto do aluno sair para um provedor.
 
-**Notas.** O projeto nasceu de uma ficha (objetivo em uma frase, partes interessadas, restrições, princípios) aprovada em 17/12/2026, com prazo final de segunda, 21/12/2026. O plano tem fatias 1 a 6 e riscos R1 a R6 com mitigações (por exemplo, R2: extração de PDF do Inep com erros, mitigada guardando a imagem de cada questão; R5: Python 3.14 sem pacotes, resolvido fixando o 3.12). As decisões maiores têm contexto, decisão e consequência em DECISOES.md. Depois da fatia 6, o autor reabriu escopos: orquestrador de IA (D37), hospedagem (D38), segurança da IA (D39), cronograma (D40), quatro áreas (D41), lançador (D42) e limite diário (D43).
+**Notas.** O projeto nasceu de uma ficha (objetivo em uma frase, partes interessadas, restrições, princípios) aprovada em 17/12/2026, com prazo final de segunda, 21/12/2026. O plano tem fatias 1 a 6 e riscos R1 a R6 com mitigações (por exemplo, R2: extração de PDF do Inep com erros, mitigada guardando a imagem de cada questão; R5: Python 3.14 sem pacotes, resolvido fixando o 3.12). As decisões maiores têm contexto, decisão e consequência em DECISOES.md. Depois da fatia 6, o autor reabriu escopos: orquestrador de IA (D37), hospedagem (D38), segurança da IA (D39), cronograma (D40), quatro áreas (D41), lançador (D42), limite diário (D43) e hospedagem compartilhada (D44).
 
 ## De onde vêm os dados e como entram
 *Dados*
@@ -330,6 +330,29 @@ Documento de consulta gerado junto com o anexo da apresentação (`scratchpad/ge
 
 **Notas.** O princípio original era que nenhum dado sai do computador do aluno; o chat e o cronograma com IA contrariam isso de propósito e por isso são opcionais, dependem do aceite e estão declarados. Em hospedagem pública cada pessoa tem a sua conta, e o banco do app do dono nunca aparece.
 
+## Hospedagem compartilhada: Hostinger e IA em casa
+*Hospedagem compartilhada*
+
+### O pacote e a Hostinger
+
+- scripts/empacotar_hospedagem.py gera dist/tutor-enem-hospedagem.zip: só app/, public/ e os scripts do banco; sem testes, atalhos .cmd, backups nem o config.local.php desta máquina.
+- Cria um banco SQLite novo (36 assuntos, 72 aulas) e um administrador de senha aleatória, mostrada uma única vez no terminal.
+- Escreve o config.local.php em modo público: uma conta por pessoa, cookie só por HTTPS, retorno do Google já com o domínio e nenhuma chave.
+- Arquivos .htaccess negam o acesso direto a app/ e database/; o domínio deve apontar para public/ (no hPanel, pasta personalizada do subdomínio).
+- Página verificar-<código>.php, de nome aleatório, confere PHP 8.2 ou mais, extensões e permissões, e deve ser apagada depois.
+- Passos no hPanel: PHP 8.2 ou 8.3, Gerenciador de arquivos, subdomínio, SSL, conferência, login do administrador.
+
+### A IA continua em casa, sem custo extra
+
+- Hospedagem compartilhada não roda Python: o serviço de IA segue no Docker do computador, e o site chama por HTTPS (ia_url e ia_token no config.local.php).
+- O perfil TUTOR_ACESSO=publico-ia usa serve-publico-ia.json: a raiz vai para o site e só o caminho /ai/ vai para a IA (http://ia:8788/ai/).
+- Proteção: token compartilhado (mínimo de 16 caracteres, comparado em tempo constante), 401 sem ele, documentação da API desligada e teto global de US$ 2 por dia.
+- Os limites por pessoa (20 perguntas por 15 minutos, 30 respostas pagas por dia) são aplicados pelo site na hospedagem; a chave do DeepSeek fica só no deploy/.env do computador.
+- Computador desligado: o site continua e o chat avisa que a IA está fora do ar; o app de questões continua só local.
+- Não verificado: a subida em hospedagem real, o comportamento do prefixo /ai/ no Funnel e a chamada de saída da Hostinger até o Tailscale.
+
+**Notas.** Esta é uma segunda forma de hospedar, que convive com a primeira (os três contêineres com Tailscale). O pacote é montado neste computador e enviado por Gerenciador de arquivos ou FTP; o guia passo a passo está em deploy/HOSPEDAGEM-COMPARTILHADA.md. O que o pacote fecha: nenhum segredo vai para a hospedagem além do token da IA e, se o autor quiser, as chaves do Google, escritas à mão no config.local.php. Quatro testes automáticos cobrem o pacote: conteúdo mínimo, configuração sem chave, nenhum valor secreto da máquina no zip e pastas protegidas. Ligar a IA expõe o serviço pela internet, protegido só pelo token; por isso o limite diário e o teto global continuam valendo. Decisão D44.
+
 ## Resumo: camada, método e onde está
 *Resumo*
 
@@ -346,6 +369,7 @@ Documento de consulta gerado junto com o anexo da apresentação (`scratchpad/ge
 | Túnel | Tailscale: nome tutor-enem, HTTPS e Funnel sem abrir porta | deploy/, D38 |
 | Contêineres | Compose com ts, site e ia; lista de permissão, healthchecks e volumes | deploy/, D38 |
 | Subida | tutor.ps1 e atalhos: Docker, sistema local e conferência | tutor.ps1, D42 |
+| Hospedagem compartilhada | Pacote PHP + SQLite para o hPanel; a IA fica em casa, chamada pelo Funnel (/ai/) com token | scripts/empacotar_hospedagem.py, D44 |
 
-Tabela de consulta rápida. Os detalhes de cada linha estão nos slides anteriores deste anexo e em DECISOES.md (D1 a D43).
+Tabela de consulta rápida. Os detalhes de cada linha estão nos slides anteriores deste anexo e em DECISOES.md (D1 a D44).
 

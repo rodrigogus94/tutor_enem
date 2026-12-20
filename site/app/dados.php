@@ -33,5 +33,5 @@ function dia_semana_br(string $iso): string
 
 function minutos_rotulo(?int $min): string
 {
-    return $min === null ? 'duração não informada' : $min . ' min';
+    return $min === null ? 'videoaula' : $min . ' min';
 }

@@ -32,6 +32,10 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; "
      . "base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'");
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('X-Content-Type-Options: nosniff');
+header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()');   // o site não usa nenhum desses recursos
+if (config('forcar_https') || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')) {
+    header('Strict-Transport-Security: max-age=31536000');   // o navegador passa a usar só HTTPS neste domínio por 1 ano
+}
 header_remove('X-Powered-By');   // não anuncia a versão do PHP
 
 // Retoma a sessão só de quem já tem o cookie (visitante anônimo não ganha sessão).
@@ -56,6 +60,11 @@ function cabeca(string $titulo, bool $indexavel = false): void
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{$t} · Tutor Enem</title>
   <meta name="description" content="Videoaulas do Enem organizadas por área e assunto, com acompanhamento do seu progresso.">{$robots}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Tutor Enem">
+  <meta property="og:title" content="{$t} · Tutor Enem">
+  <meta property="og:description" content="Videoaulas do Enem organizadas por área e assunto, com acompanhamento do seu progresso.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{$css}tokens.css">
   <link rel="stylesheet" href="{$css}componentes.css">

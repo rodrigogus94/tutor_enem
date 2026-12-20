@@ -359,3 +359,8 @@ html[data-tema="escuro"] .tema-btn .tema-btn__lua { display: none; }
 .cron__dia-item li { margin: .25rem 0; }
 .cron__data { margin: 0; font-weight: 600; }
 .cron__tipo { display: inline-block; margin-inline-end: .35rem; }
+
+/* Ajustes da auditoria de 20/12/2026: alvos de toque (WCAG 2.5.8) e botão flutuante do chat sem cobrir o fim da página. */
+.rodape a, .app__rodape a, .usuario > a:not(.btn) { display: inline-flex; align-items: center; min-block-size: var(--alvo-toque); }
+.folha__lista a { display: inline-block; min-block-size: 1.5rem; }
+body:has(.chat__abrir) main { padding-block-end: 5rem; }

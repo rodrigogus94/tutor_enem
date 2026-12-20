@@ -45,3 +45,6 @@ deploy/.env
 
 # Processos e registros do tutor.ps1 (iniciar/parar)
 data/run/
+
+# Pacotes gerados (contêm o banco do site)
+dist/

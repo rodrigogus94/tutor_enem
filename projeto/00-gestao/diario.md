@@ -188,3 +188,9 @@
 - Cabeçalho da página inicial: tirei o "Você entrou como" (o nome, com Sair, ocupa uma linha só e o menu não quebra mais); "Meu painel" (ou "Painel", para visitante) virou item do menu, junto de Áreas, Como funciona, Aula de amostra e Dúvidas.
 - Pergunta do Rodrigo: quem vem de fora usa a chave do DeepSeek dele? **Usa**, se tiver conta e aceitar o envio: nada obriga a pessoa a trazer a própria. O "usar a minha conta" (OpenRouter) existe, mas está desligado (`TUTOR_IA_CONTA_PROPRIA=0`). O que limita o gasto: login obrigatório, aceite do aluno, 20 perguntas por pessoa a cada 15 minutos, cronograma vale 4 usos, o teto de US$ 2 por dia somando todos (depois só trechos das fontes), cadastro por e-mail com limite de 6 por IP e a chave só no contêiner da IA.
 - Limite diário de IA por pessoa (D43): 30 chamadas pagas por 24 h, só vale para quem usa a chave do dono; aviso no chat quando está perto; acima disso o cronograma sai sem enviar o objetivo. Gasto máximo por pessoa: cerca de US$ 0,03 por dia.
+- Anexo da apresentação com os métodos em detalhe (27 slides, de procedimento a Tailscale e contêineres) e o mesmo conteúdo em `docs/METODOS.md`.
+
+## 20/12/2026 (hospedagem comprada)
+- O Rodrigo comprou uma hospedagem. Criei `scripts/empacotar_hospedagem.py` (gera `dist/tutor-enem-hospedagem.zip` com banco novo, administrador e configuração pública, sem chaves) e o passo a passo `deploy/HOSPEDAGEM-COMPARTILHADA.md` (D44). Fica de fora o que depende de Python (chat de IA e app de questões). Não testado numa hospedagem real ainda.
+- Hostinger (hPanel, PHP 8.2 ou mais): guia adaptado ao hPanel. IA sem custo extra: perfil `publico-ia` do Tailscale expõe só `/ai/` e a hospedagem chama a IA de casa. Apresentação com 3 slides novos (passo a passo, fluxograma, comparação) e 2 no anexo, mantendo os antigos. Total de testes: 681.
+

@@ -57,6 +57,7 @@ O segundo comando mostra a senha do administrador, **uma única vez** (e-mail em
 ## Público ou só seu
 
 - `TUTOR_ACESSO=publico` (padrão): qualquer pessoa com o link abre, pela internet (Funnel). Use para os testadores.
+- `TUTOR_ACESSO=publico-ia`: como `publico`, e mais o caminho `/ai/` do serviço de IA (protegido pelo token), para o site numa hospedagem compartilhada usar a sua IA; ver [HOSPEDAGEM-COMPARTILHADA.md](HOSPEDAGEM-COMPARTILHADA.md), passo 11.
 - `TUTOR_ACESSO=privado`: só os seus dispositivos na rede do Tailscale abrem.
 
 Troque no `.env` e rode de novo `docker compose -f deploy/docker-compose.yml up -d`.

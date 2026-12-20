@@ -87,6 +87,8 @@ DEMO_MODE=1 DEMO_NO_IMAGES=1 TUTOR_DB=data/db/demo.db python scripts/serve.py
 ```
 Cada questão aparece como "Enem ANO, questão N" com o link da prova no site do Inep. Existe porque a licença das provas ainda não foi confirmada (`projeto/08-relatorios/pesquisa-licenca.md`).
 
+Todos os métodos da arquitetura (dados, motor, orquestrador, RAG, guardrails, cronograma, site, Tailscale e contêineres) estão em [docs/METODOS.md](docs/METODOS.md) e no anexo da apresentação.
+
 ### Levantar tudo de uma vez (D42)
 No Windows, `iniciar-tudo.cmd` sobe os contêineres (Tailscale + site + IA, o link `https://tutor-enem.<rede>.ts.net`) e o sistema local (IA, site de aulas e app de questões, ligados entre si); `situacao.cmd` confere, `parar-tudo.cmd` para, `iniciar-automatico.cmd` sobe os contêineres ao entrar no Windows. Detalhes em [deploy/README.md](deploy/README.md).
 
@@ -133,6 +135,7 @@ Isto envia o texto de questões do Inep ao provedor (nenhum dado do aluno); com 
 - `src/tutor/essay.py`, `ingest/redacao.py`: redação (linhas, cópia, autoavaliação, IA) e critérios oficiais
 - `src/tutor/ingest/`, `knowledge/`: validador de fonte, importadores (Matriz, provas), pré-requisitos e vídeos
 - `deploy/`: hospedagem em contêineres Linux com o endereço `https://tutor-enem.<rede>.ts.net` (Tailscale, site, IA); passo a passo em [deploy/README.md](deploy/README.md) (D38)
+- `deploy/HOSPEDAGEM-COMPARTILHADA.md`: o site numa hospedagem comum (PHP + SQLite), pacote gerado por `scripts/empacotar_hospedagem.py` (D44)
 - `src/tutor/ai/`: orquestrador, roteador, RAG por área, respostas salvas e serviço de IA (D37); `scripts/serve_ai.py`, `scripts/build_ai_index.py`, `eval/eval_ai.py`
 - `src/tutor/web/`: API FastAPI e página única sem CDN; `src/tutor/demo.py`: perfil de exemplo
 - `site/`: site de aulas em PHP (área > assunto > vídeo, progresso, admin); `config/site_conteudo.yaml` é a fonte do conteúdo e `src/tutor/site_seed.py` + `scripts/export_site_seed.py` o validam e geram `site/database/semente.json`
