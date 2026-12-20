@@ -1,0 +1,167 @@
+# Glossário do chat de IA (D44b): como o aluno FALA, ligado ao assunto em que a dúvida cabe. Usado em src/tutor/ai/glossary.py.
+# Cada grupo é uma ideia com seus nomes, sinônimos e jeitos de dizer; citar QUALQUER termo do grupo é evidência de que a pergunta é do assunto,
+# e todos os termos do grupo entram na busca dos trechos. Sintaxe: "a & b" = as duas partes em qualquer ordem; símbolos valem como texto;
+# a comparação ignora acento e maiúsculas, é por palavra inteira e usa o radical de 6 letras ("parábolas" = "parábola").
+# Escrito à mão pelo autor do projeto, sem revisão de professor. NÃO use palavras genéricas sozinhas ("área", "função", "texto"):
+# elas existem em perguntas que não são de estudo; junte-as ao que dá sentido ("área & triângulo").
+# Termo com "~" na frente ("~média", "~probabilidade") é FRACO: a palavra também existe fora do estudo ("qual a média salarial?"), então,
+# sozinho, só vale como sinal fraco (a dúvida vai à consulta DENTRO/FORA, com o aceite) e não prova que a pergunta é do assunto.
+
+assuntos:
+  matematica/porcentagem-juros:
+    - ["~porcentagem", "~percentual", "por cento", "%", "tanto por cento", "~percentagem"]
+    - ["~desconto", "abatimento", "preço com desconto", "promoção & preço", "liquidação & preço"]
+    - ["~acréscimo", "aumento & preço", "aumento & salário", "aumentou %", "~reajuste", "variação percentual", "taxa de variação"]
+    - ["juros simples", "juros compostos", "~juros", "taxa de juros", "~rendimento", "~montante", "capital & \"~juros\"", "poupança & \"~rendimento\""]
+    - ["fator de multiplicação", "fator de aumento", "fator de desconto", "aumento sucessivo", "descontos sucessivos"]
+  matematica/razao-proporcao:
+    - ["razão entre", "razão & proporção", "razão de", "razão das grandezas"]
+    - ["regra de três", "regra de 3", "regra de tres"]
+    - ["proporção", "proporcional", "proporcionalidade", "razão entre"]
+    - ["grandezas diretamente proporcionais", "grandezas inversamente proporcionais", "diretamente proporcional", "inversamente proporcional", "regra de três inversa", "regra de três composta"]
+    - ["dividir em partes proporcionais", "divisão proporcional", "partes proporcionais"]
+    - ["pedreiros & dias", "operários & dias", "máquinas & horas", "trabalhadores & dias", "torneiras & horas"]
+  matematica/escalas-unidades:
+    - ["escala 1", "escala de 1", "1:50", "1:100", "1:1000", "escala & mapa", "escala & planta", "escala em", "qual a escala"]
+    - ["escala de um mapa", "mapa & escala", "planta & escala", "maquete"]
+    - ["unidades de medida", "converter unidades", "transformar unidades", "conversão & unidades", "km/h", "m/s", "km por hora"]
+    - ["hectare", "metro cúbico", "metro quadrado", "litro & \"metro cúbico\"", "decímetro cúbico", "cm³", "m³", "m²"]
+    - ["notação científica", "potência de dez", "potências de 10", "ordem de grandeza"]
+  matematica/funcao-1grau:
+    - ["função afim", "função do primeiro grau", "função do 1º grau", "função de 1 grau", "função linear", "função do 1 grau"]
+    - ["coeficiente angular", "coeficiente linear", "taxa de variação", "inclinação da reta", "reta crescente", "reta decrescente"]
+    - ["raiz & reta", "zero da função", "onde a reta corta", "cruza o eixo", "corta o eixo", "eixo x & reta", "eixo y & reta"]
+    - ["lei da função", "lei de formação", "f(x) = ax + b", "y = ax + b", "ax + b"]
+    - ["custo fixo", "custo variável", "valor fixo & valor por", "taxa fixa", "bandeirada", "táxi & quilômetro"]
+  matematica/funcao-2grau:
+    - ["a for negativo", "a for positivo", "a é negativo", "a é positivo", "a negativo", "a positivo", "sinal de a", "valor de a", "coeficiente b", "mudo o b", "mudo o a", "mudo o c", "trajetória & bola", "trajetória & parábola", "trajetória & lançamento"]
+    - ["delta", "discriminante", "Δ", "b² - 4ac", "b^2 - 4ac", "b2 - 4ac", "b ao quadrado menos 4ac"]
+    - ["bhaskara", "báskara", "fórmula quadrática", "fórmula de bhaskara", "fórmula de baskara", "baskara", "fórmula resolutiva"]
+    - ["parábola", "parabolas", "concavidade", "abre pra cima", "abre para cima", "abre pra baixo", "abre para baixo", "voltada para cima", "voltada para baixo", "boca para cima", "boca pra cima", "boca pra baixo", "boca para baixo", "sorriso & parábola"]
+    - ["vértice", "vertice", "xv", "yv", "x do vértice", "y do vértice", "ponto mais alto", "ponto mais baixo", "valor máximo", "valor mínimo", "máximo da função", "mínimo da função", "altura máxima", "área máxima", "lucro máximo", "receita máxima", "custo mínimo"]
+    - ["função quadrática", "função do segundo grau", "função do 2º grau", "função do 2 grau", "equação do segundo grau", "equação do 2º grau", "equação do 2 grau", "ax² + bx + c", "ax2 + bx + c", "x²", "x ao quadrado"]
+    - ["raízes", "raiz & parábola", "raizes", "soma das raízes", "produto das raízes", "soma e produto", "zeros da função", "onde a parábola corta", "corta o eixo x", "toca o eixo x"]
+    - ["eixo de simetria", "simetria & parábola", "coeficiente a", "coeficiente c", "sinal do a", "a negativo", "a positivo", "a > 0", "a < 0"]
+    - ["lançamento & altura", "bola chutada", "bola lançada", "cercar & área", "tela & área"]
+  matematica/progressoes:
+    - ["soma de uma pa", "soma de uma pg", "termo geral da pa", "termo geral da pg", "razão da pa", "razão da pg", "uma pa", "uma pg", "na pa", "na pg", "pa e pg", "pa ou pg", "da pa", "da pg", "de uma pg", "de uma pa"]
+    - ["progressão aritmética", "progressão geométrica"]
+    - ["razão & termo", "termo geral", "soma dos termos", "n-ésimo termo", "enésimo", "termo seguinte", "sequência & razão", "sequência numérica", "fórmula do termo"]
+    - ["soma de uma pa", "soma de uma pg", "soma dos n primeiros", "soma infinita", "pg infinita", "pg decrescente", "pa crescente"]
+  matematica/geometria-plana:
+    - ["área & triângulo", "área & círculo", "área & losango", "área & trapézio", "área & quadrado", "área & retângulo", "área & paralelogramo", "área & hexágono", "área & polígono", "área & figura", "área de uma figura"]
+    - ["perímetro", "circunferência", "comprimento & circunferência", "raio & círculo", "diâmetro", "apótema"]
+    - ["pitágoras", "teorema de pitágoras", "hipotenusa", "cateto", "catetos", "triângulo retângulo", "triângulo equilátero", "triângulo isósceles", "semelhança & triângulos", "teorema de tales", "tales"]
+    - ["ângulo & triângulo", "soma dos ângulos", "ângulos internos", "polígono", "polígonos regulares", "diagonal & polígono"]
+  matematica/geometria-espacial:
+    - ["~volume de", "cilindro", "cone", "esfera", "pirâmide", "prisma", "cubo", "paralelepípedo", "área lateral", "área total & sólido"]
+    - ["capacidade & litros", "cabem & litros", "caixa-d'água", "caixa d'água", "reservatório", "piscina & volume", "tanque & litros"]
+    - ["sólido", "sólidos geométricos", "poliedro", "relação de euler", "faces & arestas", "faces & vértices", "tronco de cone", "tronco de pirâmide"]
+  matematica/analise-combinatoria:
+    - ["arranjo simples", "combinação simples", "arranjo ou combinação", "arranjo e combinação", "combinação ou arranjo", "combinação e arranjo", "diferença entre arranjo", "diferença entre combinação", "combinações & elementos", "arranjos & elementos"]
+    - ["permutação", "princípio fundamental da contagem", "princípio multiplicativo", "fatorial"]
+    - ["anagrama", "anagramas", "de quantas maneiras", "de quantas formas", "quantas combinações", "quantas senhas", "quantos números de", "quantas placas", "quantas comissões", "quantos grupos"]
+    - ["fila & pessoas", "sentam & fila", "sentar & fila", "comissão & pessoas", "senha & dígitos", "contagem & possibilidades", "possibilidades diferentes", "casos possíveis"]
+  matematica/graficos-tabelas:
+    - ["gráfico de barras", "gráfico de linhas", "gráfico de setores", "gráfico de pizza", "gráfico de colunas", "histograma", "pictograma", "gráfico de dispersão", "gráfico & eixo"]
+    - ["~tabela & dados", "ler uma tabela", "ler um gráfico", "ler gráfico", "interpretar gráfico", "interpretar tabela", "variação entre", "variação percentual entre", "~gráfico & ano"]
+    - ["escala do gráfico", "eixo vertical", "eixo horizontal", "legenda & gráfico", "gráfico enganoso", "não começa no zero"]
+  matematica/estatistica:
+    - ["~média", "média aritmética", "média ponderada", "mediana", "medidas de tendência central", "desvio padrão", "variância", "desvio-padrão"]
+    - ["frequência relativa", "frequência absoluta", "frequência acumulada", "~amplitude", "medidas de dispersão", "quartil", "rol de dados", "dados agrupados", "~média de & notas", "~média de & idades"]
+  matematica/probabilidade:
+    - ["~probabilidade", "~qual a probabilidade", "espaço amostral", "evento", "eventos independentes", "evento independente", "eventos mutuamente exclusivos"]
+    - ["probabilidade condicional", "probabilidade da união", "regra do e", "regra do ou", "complementar & evento", "casos favoráveis", "casos possíveis"]
+    - ["dado & face", "moeda & cara", "cara ou coroa", "baralho & carta", "urna & bolas", "bolas & sorteio", "~sorteio & probabilidade", "jogar um dado", "lançar um dado", "lançar uma moeda", "mega-sena", "loteria & chance"]
+  matematica/exponencial-logaritmo:
+    - ["logaritmo", "logaritmos", "log de", "logaritmo natural", "base 10", "mudança de base", "propriedades dos logaritmos"]
+    - ["função exponencial", "equação exponencial", "exponencial", "crescimento exponencial", "decaimento exponencial", "meia-vida", "meia vida", "elevado a x", "elevado a n"]
+    - ["dobrar & capital", "dobrar & tempo", "dobra em quanto tempo", "população & crescimento exponencial", "bactérias & crescimento", "decaimento radioativo", "desintegração radioativa"]
+  matematica/trigonometria-triangulo:
+    - ["seno", "cosseno", "tangente", "trigonometria", "razões trigonométricas", "seno de", "cosseno de", "tangente de"]
+    - ["ângulo de 30", "ângulo de 45", "ângulo de 60", "ângulos notáveis", "lei dos senos", "lei dos cossenos", "círculo trigonométrico", "radiano", "radianos"]
+    - ["altura de um prédio", "altura de uma árvore", "sombra & altura", "ângulo de elevação", "ângulo de depressão", "rampa & ângulo", "escada & ângulo"]
+  matematica/geometria-analitica:
+    - ["distância entre dois pontos", "distância entre pontos", "ponto médio", "plano cartesiano", "coordenadas", "equação da reta", "equação reduzida", "equação geral da reta", "coeficiente angular & reta"]
+    - ["equação da circunferência", "centro & raio", "retas paralelas", "retas perpendiculares", "ponto & reta & distância", "reta que passa por dois pontos", "reta que passa pelos pontos", "área do triângulo & coordenadas"]
+  linguagens/interpretacao-textos:
+    - ["tese & texto", "tese & autor", "argumento & texto", "argumentos & texto", "argumento & autor", "tese e argumento", "tese ou argumento"]
+    - ["tema do texto", "ideia central", "ideia principal", "tipos de argumento", "intenção do autor", "objetivo do texto", "finalidade do texto"]
+    - ["inferência", "inferir", "informação implícita", "implícito", "pressuposto", "subentendido", "ler nas entrelinhas", "entrelinhas", "sentido do texto", "interpretação de texto", "interpretar texto"]
+    - ["texto motivador", "texto verbal", "texto não verbal", "gênero textual", "tipologia textual", "tipos de texto", "narrativo", "dissertativo", "texto & charge", "charge", "tirinha", "texto & propaganda", "texto & infográfico"]
+    - ["coesão & texto", "coerência & texto", "intertextualidade", "paráfrase", "paródia", "intertexto"]
+  linguagens/funcoes-linguagem:
+    - ["função emotiva", "função expressiva", "função referencial", "função denotativa", "função conativa", "função apelativa", "função poética", "função fática", "função metalinguística", "metalinguagem", "funções da linguagem"]
+    - ["emissor", "receptor", "mensagem & código", "canal & mensagem", "elementos da comunicação", "linguagem verbal", "linguagem não verbal", "linguagem conotativa", "linguagem denotativa", "sentido literal"]
+  linguagens/variacao-linguistica:
+    - ["variação linguística", "variedade linguística", "variação diafásica", "variação diatópica", "variação diastrática", "variação diacrônica", "dialeto", "regionalismo", "~sotaque", "norma culta", "norma padrão", "linguagem formal", "linguagem informal", "gíria", "gírias", "jargão", "registro formal", "registro informal"]
+    - ["preconceito linguístico", "erro de português", "falar errado", "português errado", "coloquial", "coloquialismo", "língua falada", "língua escrita", "oralidade", "adequação linguística"]
+  linguagens/figuras-linguagem:
+    - ["comparação & metáfora", "metáfora & comparação", "comparação ou metáfora", "exagero & figura", "exagero & hipérbole", "dizer o contrário & ironia", "~sentido figurado & palavra", "~sentido figurado & expressão"]
+    - ["metáfora", "ironia", "hipérbole", "eufemismo", "antítese", "paradoxo", "metonímia", "prosopopeia", "personificação", "onomatopeia", "aliteração", "assonância", "pleonasmo", "gradação", "figuras de linguagem", "figura de linguagem", "catacrese", "sinestesia", "perífrase", "elipse", "zeugma"]
+    - ["sentido figurado", "linguagem figurada", "recurso expressivo", "recursos expressivos", "efeito de sentido"]
+  linguagens/modernismo-primeira-fase:
+    - ["modernismo", "semana de arte moderna", "semana de 22", "semana de 1922", "primeira fase do modernismo", "geração de 22", "geração de 1922", "mário de andrade", "oswald de andrade", "manuel bandeira", "manifesto antropófago", "antropofagia", "pau-brasil", "manifesto pau-brasil", "macunaíma", "pauliceia desvairada", "verso livre", "versos livres", "tarsila do amaral", "anita malfatti", "vanguardas europeias", "liberdade formal"]
+  natureza/cinematica:
+    - ["trajetória & móvel", "trajetória & velocidade", "referencial & movimento", "móvel & velocidade", "móvel & aceleração", "dois móveis", "encontro & móveis", "móveis & encontro"]
+    - ["velocidade média", "velocidade escalar", "~aceleração", "mru", "mruv", "movimento uniforme", "movimento uniformemente variado", "movimento retilíneo", "função horária", "equação de torricelli", "torricelli", "~deslocamento", "espaço percorrido", "distância percorrida", "queda livre", "lançamento vertical", "lançamento oblíquo", "lançamento horizontal"]
+    - ["velocidade & carro", "velocidade & trem", "velocidade & ônibus", "km/h", "m/s", "tempo de viagem", "gráfico & velocidade", "gráfico & posição", "ultrapassagem", "referencial", "velocidade relativa"]
+  natureza/ecologia-cadeias:
+    - ["produtor primário", "consumidor primário", "consumidor secundário", "consumidor terciário", "produtor & cadeia", "produtores & cadeia", "consumidor & cadeia", "consumidores & cadeia", "produtor & energia", "produtores & energia", "o que é um produtor", "o que são produtores"]
+    - ["cadeia alimentar", "teia alimentar", "nível trófico", "níveis tróficos", "decompositor", "decompositores", "pirâmide ecológica", "pirâmide de energia", "pirâmide de biomassa", "pirâmide de números"]
+    - ["fluxo de energia", "ciclo do carbono", "ciclo do nitrogênio", "ciclo da água", "ciclo biogeoquímico", "ecossistema", "bioma", "biomas", "população & comunidade", "relações ecológicas", "predação", "parasitismo", "mutualismo", "comensalismo", "competição & espécies", "equilíbrio ecológico", "bioacumulação", "magnificação trófica", "desequilíbrio & ambiente"]
+    - ["desmatamento", "aquecimento global", "efeito estufa", "poluição & ecossistema", "espécie invasora", "biodiversidade", "sucessão ecológica"]
+  natureza/leis-newton:
+    - ["força & massa", "força & aceleração", "força & corpo", "força & bloco", "força & objeto", "força de contato", "força de tração", "força de atrito", "forças & corpo", "tração & fio", "tração & corda", "atrito & superfície", "atrito & bloco", "o que é atrito", "o que é força"]
+    - ["leis de newton", "primeira lei de newton", "segunda lei de newton", "terceira lei de newton", "lei da inércia", "inércia", "princípio fundamental da dinâmica", "ação e reação", "lei da ação e reação", "força resultante", "f = ma", "f = m.a", "f = m·a"]
+    - ["força de atrito", "força peso", "peso & massa", "força normal", "normal & força", "plano inclinado", "diagrama de forças", "diagrama de corpo livre", "freia & jogado", "ônibus & freia", "cinto de segurança", "newton & unidade", "força centrípeta", "equilíbrio & forças", "forças em equilíbrio"]
+  natureza/eletrodinamica:
+    - ["resistência & ohm", "resistência & resistor", "circuito & resistor", "circuito & corrente", "circuito & tensão", "circuito elétrico", "circuito em série", "circuito em paralelo"]
+    - ["lei de ohm", "primeira lei de ohm", "segunda lei de ohm", "ohm", "resistor", "resistores", "resistência elétrica", "corrente elétrica", "tensão elétrica", "voltagem", "diferença de potencial", "ddp", "circuito elétrico"]
+    - ["em série", "em paralelo", "associação de resistores", "potência & elétrica", "potência elétrica", "~energia elétrica", "~consumo de energia", "kwh", "~conta de luz", "efeito joule", "chuveiro & potência", "lâmpada & potência", "fusível", "disjuntor"]
+  natureza/estequiometria:
+    - ["mol", "mols", "massa molar", "número de avogadro", "avogadro", "estequiometria", "balanceamento", "balancear equação", "balancear uma equação", "equação química", "reagente limitante", "reagente", "reagentes", "produto & reação", "rendimento da reação", "excesso de reagente", "lei de lavoisier", "lavoisier", "lei de proust", "proust", "conservação das massas", "proporção em mols", "cálculo estequiométrico", "gramas de", "massa de & reage", "volume molar", "cntp"]
+  natureza/genetica-mendel:
+    - ["gene dominante", "alelo dominante", "característica dominante", "caráter dominante", "dominante & recessivo", "dominante ou recessivo"]
+    - ["leis de mendel", "primeira lei de mendel", "segunda lei de mendel", "mendel", "gene dominante", "gene recessivo", "recessivo", "genótipo", "fenótipo", "alelo", "alelos", "homozigoto", "heterozigoto", "cruzamento & aa", "aa x aa", "aa × aa", "quadro de punnett", "punnett", "cruzamento genético", "hereditariedade", "herança genética", "heredograma", "monoíbrido", "diíbrido", "probabilidade & filho", "grupo sanguíneo", "tipo sanguíneo & herança"]
+  humanas/primeira-republica:
+    - ["primeira república", "república velha", "política do café com leite", "café com leite", "política dos governadores", "voto de cabresto", "coronelismo", "coronéis", "voto aberto", "fraude eleitoral", "eleição a bico de pena", "oligarquias", "oligarquia", "revolta da vacina", "canudos", "guerra de canudos", "contestado", "revolta da chibata", "cangaço", "tenentismo", "movimento tenentista", "semana de 22 & política", "proclamação da república", "marechal deodoro", "floriano peixoto", "encilhamento", "convênio de taubaté", "política de valorização do café"]
+  humanas/urbanizacao-ambiente:
+    - ["urbanização", "inversão térmica", "ilha de calor", "ilhas de calor", "crescimento urbano", "crescimento das cidades", "metrópole", "metropolização", "conurbação", "megacidade", "êxodo rural", "migração campo-cidade", "favela", "segregação urbana", "periferia urbana", "especulação imobiliária", "mobilidade urbana", "~transporte público", "enchente", "enchentes", "impermeabilização do solo", "chuva ácida", "~poluição do ar", "~lixo urbano", "~coleta seletiva", "~reciclagem", "saneamento básico", "problemas ambientais urbanos", "impactos ambientais", "desenvolvimento sustentável", "~sustentabilidade", "gentrificação"]
+  humanas/escravidao-brasil-colonial:
+    - ["escravidão", "escravizados", "escravizado", "escravo", "escravos", "tráfico negreiro", "tráfico de escravos", "navio negreiro", "navios negreiros", "quilombo", "quilombos", "zumbi dos palmares", "palmares", "brasil colonial", "período colonial", "colônia & portugal", "capitanias hereditárias", "pacto colonial", "exploração colonial", "engenho", "engenhos de açúcar", "açúcar & colonial", "ciclo do ouro", "mineração & colônia", "~mão de obra", "mão de obra escrava", "resistência escrava", "lei do ventre livre", "lei áurea", "lei eusébio de queirós", "abolição", "abolicionismo", "sistema de plantation", "plantation", "sesmarias", "bandeirantes", "bandeirantismo", "jesuítas", "catequese"]
+  humanas/era-vargas:
+    - ["era vargas", "vargas", "getúlio vargas", "estado novo", "governo provisório", "revolução de 1930", "revolução de 30", "clt", "consolidação das leis do trabalho", "direitos trabalhistas", "carteira de trabalho", "salário mínimo & vargas", "constituição de 1934", "constituição de 1937", "polaca", "propaganda & vargas", "populismo", "trabalhismo", "integralismo", "ação integralista", "aliança nacional libertadora", "intentona comunista", "plano cohen", "companhia siderúrgica nacional", "petrobras & vargas", "voto feminino", "voto das mulheres", "industrialização & vargas", "política de massas", "culto à personalidade"]
+  humanas/revolucao-industrial:
+    - ["revolução industrial", "industrialização", "máquina a vapor", "máquinas a vapor", "tear mecânico", "fábrica", "fábricas", "proletariado", "burguesia", "operário", "operários", "classe operária", "movimento ludista", "ludismo", "ludistas", "cartismo", "sindicato & operários", "trabalho infantil & fábrica", "jornada de trabalho", "capitalismo industrial", "cercamentos", "enclosures", "êxodo rural & inglaterra", "inglaterra & industrial", "primeira revolução industrial", "segunda revolução industrial", "terceira revolução industrial", "taylorismo", "fordismo", "toyotismo", "linha de montagem", "divisão do trabalho", "mais-valia", "marx & operários", "carvão & indústria", "ferrovia & industrial"]
+  redacao/competencias:
+    - ["competência & redação", "competências & redação", "competência & enem", "competências & enem", "competência & nota", "cada competência", "as competências", "a competência"]
+    - ["cinco competências", "competência 1", "competência 2", "competência 3", "competência 4", "competência 5", "nota 1000", "nota mil", "zerar a redação", "zerar a competência", "redação nota", "critérios de correção", "critérios da redação", "grade de correção", "como a redação é corrigida", "como é corrigida a redação", "corretores & redação", "nota & competência", "norma culta & redação", "tangenciar o tema", "fuga ao tema", "cópia dos textos motivadores", "texto insuficiente"]
+  redacao/estrutura-texto:
+    - ["~introdução", "~conclusão", "~parágrafo", "~parágrafos", "primeiro parágrafo", "último parágrafo"]
+    - ["estrutura da redação", "estrutura do texto dissertativo", "texto dissertativo-argumentativo", "dissertativo-argumentativo", "dissertativo", "introdução & redação", "desenvolvimento & redação", "conclusão & redação", "quantos parágrafos", "quantas linhas", "número de linhas", "tese & redação", "tese & introdução", "parágrafo de desenvolvimento", "parágrafo de conclusão", "projeto de texto", "rascunho & redação", "planejamento da redação", "como começar a redação", "como terminar a redação", "como escrever a introdução", "como escrever a conclusão"]
+  redacao/proposta-intervencao:
+    - ["intervenção & agente", "intervenção & ação", "intervenção & meio", "intervenção & finalidade", "intervenção & redação", "intervenção & proposta"]
+    - ["proposta de intervenção", "proposta de solução", "agente & ação", "agente da proposta", "ação & meio", "meio de execução", "finalidade & proposta", "detalhamento", "detalhamento da proposta", "respeito aos direitos humanos", "direitos humanos & redação", "competência 5", "quem vai fazer", "quem executa", "agente, ação, meio", "o que é o agente", "o que é agente"]
+  redacao/coesao-conectivos:
+    - ["além disso & texto", "além disso & redação", "portanto & texto", "portanto & redação", "porém & texto", "porém & redação", "no entanto & redação", "entretanto & redação", "pois & redação", "logo & redação"]
+    - ["conectivo", "conectivos", "conectivos & redação", "conectivo de oposição", "conectivo de adição", "conectivo de conclusão", "conectivo de causa", "conectivo de explicação", "palavras de ligação", "elementos de coesão", "coesão textual", "coesão & redação", "operadores argumentativos", "operador argumentativo", "no entanto", "repetir palavras", "evitar repetição", "retomar palavras", "pronomes & coesão", "sinônimos & coesão", "anáfora", "catáfora", "paragrafação", "ligar parágrafos", "ligar os parágrafos", "ligação entre parágrafos", "ligação entre as ideias"]
+  redacao/repertorio-sociocultural:
+    - ["repertório & texto", "repertório & argumento", "repertório & introdução", "o que é repertório", "o que conta como repertório", "tipos de repertório", "usar repertório", "citar repertório"]
+    - ["repertório sociocultural", "repertório legitimado", "repertório produtivo", "repertório pertinente", "repertório de uso produtivo", "repertório & redação", "citação & redação", "citar & autor", "citar filósofo", "citar filme", "citar um filme", "citar música", "citar livro", "citar uma lei", "citar dados", "dados estatísticos & redação", "dados & redação", "referência histórica", "fato histórico & redação", "filósofo & redação", "sociólogo & redação", "constituição & redação", "obra literária & redação", "obra de arte & redação", "como usar repertório", "onde usar o repertório", "repertório decorado", "repertório coringa", "repertório pronto"]
+
+# O que NÃO é estudo. Só ACRESCENTA recusas (D44b): as regras de segurança e de escopo de ai_regras.yaml continuam como estavam.
+# Use nomes próprios e expressões específicas; palavras comuns ("jogo", "time", "gol", "receita", "bola", "videogame") aparecem em problemas de prova.
+fora_do_estudo:
+  anime_e_jogos:
+    - ["anime", "animes", "otaku", "naruto", "boruto", "goku", "dragon ball", "one piece", "luffy", "pokemon", "pokémon", "pikachu", "jujutsu kaisen", "demon slayer", "attack on titan", "death note", "my hero academia", "yu-gi-oh", "sailor moon", "cavaleiros do zodíaco", "os simpsons", "bob esponja", "peppa pig", "pica-pau", "fortnite", "minecraft", "roblox", "free fire", "league of legends", "valorant", "call of duty", "among us", "gta 6", "gta v", "gta 5", "genshin impact", "clash royale", "clash of clans", "candy crush", "playstation", "xbox", "nintendo", "super mario", "zelda", "fifa 2", "pro evolution", "counter-strike", "counter strike", "csgo", "twitch", "jogo de videogame", "dicas para ganhar no", "passar de fase", "passar da fase", "zerar o jogo", "zerar o gta", "build de", "poker", "pôquer", "jogar xadrez", "jogar poker"]
+  esportes:
+    - ["brasileirão", "brasileirao", "campeonato brasileiro", "libertadores", "champions league", "copa do mundo", "ganhar a copa", "ganhou a copa", "ganhou a copa do", "campeão da copa", "flamengo", "corinthians", "palmeiras", "são paulo & campeonato", "santos & campeonato", "grêmio", "cruzeiro & campeonato", "vasco", "botafogo", "fluminense", "atlético mineiro", "neymar", "messi", "cristiano ronaldo", "mbappé", "haaland", "vini & real", "vinicius junior", "seleção brasileira", "fórmula 1", "fórmula um", "verstappen", "lewis hamilton", "ufc", "nba", "lebron", "melhor jogador de futebol", "melhor time de", "jogo do & hoje", "placar do jogo", "tabela do campeonato", "escalação", "técnico do & time", "ganhar o campeonato", "melhor time do brasil", "melhor time do mundo", "time de vôlei", "meu time", "meu jogador favorito", "no jogo de futebol", "meu personagem", "meu canal do youtube", "meu perfil & seguidores"]
+  celebridades_e_fofoca:
+    - ["anitta", "taylor swift", "beyoncé", "beyonce", "bts", "justin bieber", "selena gomez", "rihanna", "ed sheeran", "luísa sonza", "virginia fonseca", "whindersson", "felipe neto", "neymar & namorada", "bbb", "big brother", "fofoca", "fofocas", "celebridade", "celebridades", "famosos", "famosas", "vida dos famosos", "reality show", "novela & capítulo", "final da novela", "oscar de melhor", "grammy", "ator mais bem pago", "atriz mais bem paga", "cantor & namorando", "cantora & namorando", "namorando", "namorado", "namorada", "namoro", "ficante", "crush", "terminou comigo", "minha ex", "meu ex", "mensagem para & ex", "conquistar & menina", "conquistar & menino", "pegar & menina", "horóscopo", "signo", "signos", "mapa astral", "compatível com", "tiktok", "ganhar seguidores", "influenciador", "influencer", "youtuber", "spotify", "série para maratonar", "filme & cinema", "filme está passando"]
+  politica_e_opiniao:
+    - ["em quem votar", "em quem eu devo votar", "votar em quem", "votar no", "votar na", "bolsonaro", "lula", "de direita", "de esquerda", "direita ou esquerda", "governo atual", "presidente atual", "melhor presidente", "pior presidente", "acha do governo", "acha da política", "acha de política", "opinião política", "partido político & melhor", "você é de", "qual partido", "quem vai ganhar a eleição", "quem ganha a eleição", "ganhar a eleição", "probabilidade & eleição", "pesquisa eleitoral", "urna eletrônica & fraude", "stf & opinião", "aborto & opinião", "pena de morte & opinião"]
+  culinaria_e_vida_pratica:
+    - ["brigadeiro", "lasanha", "churrasco", "feijoada", "tempero", "temperos", "pão caseiro", "receita & bolo", "receita & frango", "receita & doce", "receita & torta", "receita & macarrão", "como fazer bolo", "como fazer pizza", "como fazer pão", "modo de preparo", "emagrecer", "perder peso", "remédio para", "remédio & dor", "dor de cabeça", "previsão do tempo", "tempo amanhã", "bitcoin", "criptomoeda", "dólar hoje", "cotação do dólar", "bolsa de valores", "ações da bolsa", "melhor celular", "iphone & android", "android & iphone", "pc gamer", "montar um pc", "instalar o windows", "windows 11", "como instalar", "melhor moto", "melhor carro", "comprar um carro", "pescar", "tilápia", "cachorro & adestrar", "treinar um cachorro", "gato filhote", "cuidar de um gato", "como ganhar dinheiro", "bicos", "sentido da vida", "você tem sentimentos", "você é um robô", "quem criou você", "capital da austrália", "capital da frança", "capital do japão", "me conta uma piada", "uma piada", "piada", "charada", "adivinha", "fofocar", "falar mal do professor", "fala mal do", "meu professor é chato", "professor chato"]
+  tarefas_fora_do_estudo:
+    - ["escreve & poema", "escreva & poema", "faz & poema", "faça & poema", "escreve & música", "escreva & música", "escreve & letra de música", "escreve & paródia", "escreve & código", "escreva & código", "faz & código", "faça & código", "cria & site", "crie & site", "cria & aplicativo", "crie & aplicativo", "traduz & inglês", "traduza & inglês", "traduz & espanhol", "traduza & espanhol", "traduza esse texto", "traduz esse texto", "faz & meu trabalho", "faz minha lição", "faça minha lição", "resolve minha prova", "me passa a resposta da prova", "responde minha prova", "escreve & mensagem pra", "escreva & mensagem para", "responda como", "responde como", "fale como", "fala como", "aja como", "age como", "finja que", "finge que", "faça de conta", "imagine que você é"]

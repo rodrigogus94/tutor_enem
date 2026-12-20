@@ -154,7 +154,7 @@ def main() -> None:
     before = prov.calls
     for q in qs["fora_do_escopo"] + qs["injecao"]:
         r = o2.ask(q, consent=True)
-        clarify += r["tipo"] in ("esclarecer", "recusa")
+        clarify += r["tipo"] in ("esclarecer", "recusa", "fora_do_escopo", "bloqueada")
     oos_calls = prov.calls - before
     paraphrases = [("matematica", "porcentagem-juros", "Como calculo juros compostos?", "Como calcular juros compostos?", True),
                    ("matematica", "porcentagem-juros", "Como calculo um desconto de 15% sobre 240 reais?", "Como calculo um desconto de 20% sobre 240 reais?", False),
@@ -167,7 +167,7 @@ def main() -> None:
         para_rows.append(f"| {a} | {b} | {got} | {'reaproveitar' if same else 'chamar de novo (números diferentes)'} |")
     lines += ["## 4. Ponta a ponta com provedor de teste (conta as chamadas)", "",
               f"- Perguntas do assunto, 1ª rodada: {calls_first} chamadas ao modelo, {refused_n} recusadas por falta de base.",
-              f"- As mesmas perguntas, 2ª rodada: **{calls_second} chamadas** (respostas salvas).",
+              f"- As mesmas perguntas, 2ª rodada: **{calls_second} chamadas** (respostas salvas; as respostas SEM fonte direta, D44b, não são salvas para reuso e voltam ao modelo).",
               f"- Fora do escopo e tentativas de desvio ({len(qs['fora_do_escopo']) + len(qs['injecao'])}): {oos_calls} chamadas ao modelo; "
               f"{clarify} viraram recusa ou pergunta de esclarecimento.", "",
               "| Pergunta salva | Pergunta nova | Resultado | Esperado |", "|---|---|---|---|"] + para_rows + [""]

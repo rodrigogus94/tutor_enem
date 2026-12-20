@@ -30,9 +30,60 @@ addEventListener("online", () => { netStatus(); if (current) render(current); })
 addEventListener("offline", () => { netStatus(); if (current) render(current); });
 
 const TABS = [["estudar", "Estudar"], ["plano", "Plano"], ["provao", "Provão"], ["redacao", "Redação"], ["buscar", "Buscar"], ["dominio", "Domínio"]];
-let AREAS = [], areaSel = (() => { try { return localStorage.getItem("area") || ""; } catch { return ""; } })();
+// Áreas escolhidas para as questões (várias ao mesmo tempo; vazio = todas). Guardado só neste navegador.
+let AREAS = [], SITE = null, areaSel = (() => { try { return new Set((localStorage.getItem("areas") ?? localStorage.getItem("area") ?? "").split(",").filter(Boolean)); } catch { return new Set(); } })();
+const firstArea = () => [...areaSel][0] || "";
 const areaNome = code => (AREAS.find(a => a.codigo === code) || {}).curto || code;
-const saveArea = v => { areaSel = v; try { localStorage.setItem("area", v); } catch { /* sem armazenamento: vale só nesta página */ } };
+const saveAreas = () => { try { localStorage.setItem("areas", [...areaSel].join(",")); } catch { /* sem armazenamento: vale só nesta página */ } };
+
+// Prática dirigida: o site de estudos abre o app com ?habilidades=MT-H3,MT-H4&n=5 (um assunto) ou ?areas=MT&areas=CN&n=10 (áreas escolhidas).
+// `voltar` e `proxima` são só o CAMINHO de uma página do site (começa com "/"); o endereço completo vem do TUTOR_SITE_URL do servidor,
+// então um link de fora não consegue mandar o aluno para outro site.
+const params = new URLSearchParams(location.search);
+const csv = k => params.getAll(k).flatMap(v => v.split(",")).map(s => s.trim()).filter(Boolean);
+let foco = null;
+const siteLink = path => (SITE && typeof path === "string" && /^\/(?!\/)[^\\\s]*$/.test(path)) ? new URL(path, SITE).href : null;
+function iniciarFoco() {
+  const hab = csv("habilidades").filter(h => /^[A-Z]{2}-H\d{1,2}$/.test(h)), ar = csv("areas").filter(a => AREAS.some(x => x.codigo === a));
+  const n = parseInt(params.get("n") || "", 10);
+  if (!hab.length && !(ar.length && n > 0)) {                       // só áreas, sem número: apenas marca as áreas no filtro
+    if (ar.length) { areaSel = new Set(ar); saveAreas(); }
+    return;
+  }
+  foco = {n: Math.min(Math.max(n || 5, 1), 50), feitas: 0, acertos: 0, hab, areas: ar, titulo: (params.get("titulo") || "").slice(0, 120),
+          voltar: params.get("voltar"), proxima: params.get("proxima")};
+}
+function sairDaPratica() {
+  foco = null; history.replaceState(null, "", location.pathname);
+  renderAreaFilter(); next();
+}
+function renderFoco() {
+  const box = $("#foco");
+  if (!foco) { box.replaceChildren(); return; }
+  const nomes = foco.areas.map(areaNome).join(", ");
+  box.replaceChildren(el("div", {class: "card foco"},
+    el("div", {class: "foco__topo"}, el("strong", {}, foco.titulo ? `Praticando: ${foco.titulo}` : `Praticando: ${nomes || "todas as áreas"}`),
+      el("span", {class: "meta"}, `${Math.min(foco.feitas, foco.n)} de ${foco.n} questões respondidas`),
+      el("button", {type: "button", class: "btn sec", onclick: sairDaPratica}, "Sair da prática")),
+    el("div", {class: "bar", role: "progressbar", "aria-label": "Progresso da prática", "aria-valuemin": 0, "aria-valuemax": foco.n, "aria-valuenow": Math.min(foco.feitas, foco.n)},
+      el("i", {style: `width:${Math.min(100, 100 * foco.feitas / foco.n)}%`}))));
+}
+function fimDaPratica() { return foco && foco.feitas >= foco.n; }
+function maisQuestoes() { foco.feitas = 0; foco.acertos = 0; renderFoco(); next(); }
+function mostrarResultado() {
+  const pct = foco.feitas ? Math.round(100 * foco.acertos / foco.feitas) : 0;
+  const voltar = siteLink(foco.voltar), proxima = siteLink(foco.proxima);
+  const conselho = pct >= 80 ? "Muito bem! Você pode seguir para o próximo assunto." : pct >= 50 ? "Bom caminho. Reveja na aula o que errou e tente mais algumas." : "Vale rever a aula e o texto de apoio, e depois tentar de novo.";
+  renderFoco();
+  $("#passo").replaceChildren(el("div", {class: "card"}, el("h2", {}, "Prática concluída"),
+    el("p", {}, `Você acertou ${foco.acertos} de ${foco.feitas} (${pct}%)${foco.titulo ? ` em «${foco.titulo}»` : ""}.`),
+    el("p", {class: "meta"}, conselho),
+    el("p", {class: "acoes"},
+      voltar ? el("a", {class: "btn", href: voltar}, "Voltar à aula") : null,
+      proxima ? el("a", {class: "btn sec", href: proxima}, "Ir para a próxima aula") : null,
+      el("button", {type: "button", class: "btn sec", onclick: maisQuestoes}, `Mais ${foco.n} questões`),
+      el("button", {type: "button", class: "btn sec", onclick: sairDaPratica}, "Escolher outras áreas"))));
+}
 
 function buildMenu(siteUrl) {
   const item = (label, attrs) => el("li", {}, el("a", attrs, label));
@@ -54,9 +105,12 @@ function tab(name) {
   if (name === "provao") loadExam(); if (name === "buscar") renderSearch(); if (name === "redacao") renderEssay();
 }
 function renderAreaFilter() {
-  const opts = [["", "Todas as áreas"], ...AREAS.map(a => [a.codigo, a.curto])];
-  $("#filtro-area").replaceChildren(el("div", {class: "filtro-area", role: "group", "aria-label": "Área das questões"},
-    ...opts.map(([v, label]) => el("button", {type: "button", "aria-pressed": String(areaSel === v), onclick: () => { if (areaSel !== v) { saveArea(v); renderAreaFilter(); next(); } }}, label))));
+  renderFoco();
+  if (foco) { $("#filtro-area").replaceChildren(); return; }          // na prática dirigida o assunto já está escolhido
+  const toggle = code => { if (code === "") areaSel = new Set(); else if (areaSel.has(code)) areaSel.delete(code); else areaSel.add(code); saveAreas(); renderAreaFilter(); next(); };
+  $("#filtro-area").replaceChildren(el("div", {class: "filtro-area", role: "group", "aria-label": "Escolha as áreas das questões (pode marcar mais de uma)"},
+    el("button", {type: "button", "aria-pressed": String(areaSel.size === 0), onclick: () => toggle("")}, "Todas as áreas"),
+    ...AREAS.map(a => el("button", {type: "button", "aria-pressed": String(areaSel.has(a.codigo)), onclick: () => toggle(a.codigo)}, a.curto))));
 }
 
 function sourceBox(f) {
@@ -99,15 +153,27 @@ async function loadSummary() {
 
 async function next() {
   await loadSummary();
-  current = await api("/api/proximo" + (areaSel ? "?area=" + encodeURIComponent(areaSel) : ""));
+  const q = new URLSearchParams();
+  const ars = foco ? foco.areas : [...areaSel];
+  if (ars.length) q.set("areas", ars.join(","));
+  if (foco && foco.hab.length) q.set("habilidades", foco.hab.join(","));
+  current = await api("/api/proximo" + (q.toString() ? "?" + q : ""));
   render(current);
 }
 
 function render(step) {
   const box = $("#passo"); answered = false;
   if (step.tipo === "fim") {
+    const voltar = foco && siteLink(foco.voltar), proxima = foco && siteLink(foco.proxima);
+    if (foco) {
+      box.replaceChildren(el("div", {class: "card"}, el("h2", {}, "Não há questões para este assunto"),
+        el("p", {}, step.motivo === "sem_habilidades" ? "O banco de questões não tem habilidades ligadas a este assunto." : "O banco não tem questões deste assunto para você agora."),
+        el("p", {class: "acoes"}, voltar ? el("a", {class: "btn", href: voltar}, "Voltar à aula") : null, proxima ? el("a", {class: "btn sec", href: proxima}, "Ir para a próxima aula") : null,
+          el("button", {type: "button", class: "btn sec", onclick: sairDaPratica}, "Praticar por área"))));
+      return;
+    }
     box.replaceChildren(el("div", {class: "card"}, el("h2", {}, "Acabaram as questões disponíveis"),
-      el("p", {}, areaSel ? "Você respondeu tudo o que o banco tem desta área para as habilidades liberadas. Escolha outra área acima ou volte amanhã para as revisões."
+      el("p", {}, areaSel.size ? "Você respondeu tudo o que o banco tem das áreas escolhidas para as habilidades liberadas. Marque outra área acima ou volte amanhã para as revisões."
         : "Você respondeu tudo o que o banco tem para as habilidades liberadas. Volte amanhã para as revisões.")));
     return;
   }
@@ -120,9 +186,10 @@ function render(step) {
     return;
   }
   const it = step.item;
+  const repetida = step.repeticao ? el("p", {class: "meta"}, "Você já respondeu esta questão antes: é uma revisão do assunto.") : null;
   const buttons = [..."ABCDE"].map(L => el("button", {"data-l": L, "aria-label": `Alternativa ${L}`, onclick: () => send(L)}, L));
   box.replaceChildren(el("div", {class: "card"}, head,
-    el("p", {class: "meta"}, `Enem ${it.ano}, questão ${it.numero} · ${areaNome(it.area)}`),
+    el("p", {class: "meta"}, `Enem ${it.ano}, questão ${it.numero} · ${areaNome(it.area)}`), repetida,
     questionView(it, `Enunciado e alternativas da questão ${it.numero} do Enem ${it.ano}`),
     el("div", {class: "alts", id: "alts"}, ...buttons),
     el("p", {class: "meta"}, "Atalho: teclas ", el("kbd", {}, "A"), " a ", el("kbd", {}, "E")),
@@ -167,12 +234,13 @@ async function send(L) {
         el("strong", {title: k === "BRANCO" ? "em branco ou dupla marcação" : ""}, k === "BRANCO" ? "—" : k),
         el("div", {class: "bar", role: "img", "aria-label": `${k}: ${pct[k]}%`}, el("i", {style: `width:${Math.max(1, pct[k])}%`})), el("span", {}, `${pct[k]}%`))),
       el("p", {class: "meta", style: "margin:.2rem 0 0"}, "Verde: gabarito. ◂: a sua resposta. \"—\": em branco ou dupla marcação.")) : null;
+    if (foco) { foco.feitas++; if (fb.correta) foco.acertos++; renderFoco(); }
     $("#fb").replaceChildren(
       el("div", {class: "result " + (fb.correta ? "ok" : "bad"), role: "status"}, fb.correta ? `Correto! O gabarito é ${fb.gabarito}.` : `Você marcou ${fb.marcada}; o gabarito é ${fb.gabarito}.`),
       el("p", {}, `Habilidade avaliada: ${fb.habilidade.area}-${fb.habilidade.codigo}. ${fb.habilidade.descricao}`),
       sourceBox(fb.habilidade.fonte), dist, explBlocks(fb.explicacoes), aiBlock(fb), videoList(fb.videos),
       el("p", {class: "meta"}, `Seu domínio estimado nesta habilidade: ${Math.round(fb.dominio * 100)}%`),
-      el("p", {}, el("button", {class: "btn", id: "go", onclick: next}, "Próxima")));
+      el("p", {}, el("button", {class: "btn", id: "go", onclick: fimDaPratica() ? mostrarResultado : next}, fimDaPratica() ? "Ver o resultado" : "Próxima")));
     $("#go").focus();
   } catch (e) {
     answered = false; document.querySelectorAll("#alts button").forEach(b => b.disabled = false);
@@ -321,7 +389,7 @@ const fmt = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).pa
 let examArea = (() => { try { return localStorage.getItem("area-provao") || ""; } catch { return ""; } })();
 async function loadExam() {
   clearInterval(tick);
-  if (!AREAS.some(a => a.codigo === examArea)) examArea = (AREAS.find(a => a.codigo === areaSel) || AREAS.find(a => a.codigo === "MT") || AREAS[0] || {}).codigo || "MT";
+  if (!AREAS.some(a => a.codigo === examArea)) examArea = (AREAS.find(a => a.codigo === firstArea()) || AREAS.find(a => a.codigo === "MT") || AREAS[0] || {}).codigo || "MT";
   const st = await api("/api/provao/estado?area=" + examArea);
   if (st.aberto) { exam = st.aberto; examIdx = Math.max(0, exam.itens.findIndex(i => !i.marcada)); left = exam.segundos_restantes; return renderExam(); }
   const pr = st.prontidao;
@@ -402,7 +470,7 @@ async function loadMastery() {
     const items = list.filter(s => s.area === a.codigo);
     if (!items.length) return null;
     const avg = Math.round(100 * items.reduce((t, s) => t + s.dominio, 0) / items.length);
-    return el("details", {class: "comp area-grupo", open: a.codigo === (areaSel || "MT") ? "" : null},
+    return el("details", {class: "comp area-grupo", open: a.codigo === (firstArea() || "MT") ? "" : null},
       el("summary", {}, a.nome, el("span", {class: "sel"}, `${items.length} habilidades · domínio médio ${avg}%`)), ...items.map(row));
   });
   $("#dominio").replaceChildren(el("div", {class: "card"}, el("h2", {}, "Domínio por habilidade"),
@@ -417,7 +485,9 @@ async function loadMastery() {
   try {
     const r = await api("/api/areas");
     AREAS = r.areas;
-    if (areaSel && !AREAS.some(a => a.codigo === areaSel)) saveArea("");
+    SITE = r.site_url || null;
+    areaSel = new Set([...areaSel].filter(c => AREAS.some(a => a.codigo === c)));
+    iniciarFoco();
     buildMenu(r.site_url);
   } catch { buildMenu(null); }
   tab("estudar");

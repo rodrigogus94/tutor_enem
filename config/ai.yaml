@@ -25,7 +25,11 @@ roteador:
   margem_minima: 0.015
 
 escopo:
-  pontuacao_minima_roteador: 0.06   # se a pergunta nem parece com nenhum assunto do site e não há base, a recusa diz "fora do escopo" (a regra do escopo está em ai_regras.yaml)
+  pontuacao_minima_roteador: 0.06   # sinal FRACO de que a pergunta parece com algum assunto do site; abaixo disto, sem nenhuma outra evidência, é "fora do escopo" (a regra do escopo está em ai_regras.yaml)
+  # Camadas de escopo (D44b): glossário (config/ai_glossario.yaml), sinais matemáticos, trechos que cobrem a pergunta, embeddings e, só na dúvida e com o aceite, uma chamada curta DENTRO/FORA.
+  cobertura_fraca: 0.15             # sinal FRACO (vai ao DENTRO/FORA do modelo, com o aceite): roteador >= o mínimo acima E esta fração das palavras de conteúdo nos trechos
+  consultar_sem_evidencia: true     # com o assunto aberto e o aceite da IA, se nenhuma camada achou evidência, a consulta curta DENTRO/FORA decide (false = recusar direto, sem chamar o modelo)
+  denso_minimo: 0.0                 # similaridade densa mínima (embeddings) para valer como evidência; 0 = desligada. Ligue só depois de medir (ver embeddings abaixo e eval/eval_ai_escopo.py)
 
 cache:
   limiar_semantico: 0.90     # pergunta "muito parecida" (e com os mesmos números) reaproveita a resposta salva
@@ -40,6 +44,8 @@ orcamento:
 
 # Embeddings densos (opcional, só quando houver modelo local): BGE-M3 ou multilingual-e5 via Ollama.
 # Vazio = a recuperação usa só palavras (FTS5) e TF-IDF.
+# Para usar: `ollama pull bge-m3` (cerca de 1,2 GB; o Ollama precisa estar no ar), troque modelo por "bge-m3", reconstrua o índice
+# (rebuild) e rode `python -m eval.eval_ai_escopo --rotulo denso` para decidir `escopo.denso_minimo`. Sem o Ollama no ar, a busca segue sem eles.
 embeddings:
   modelo: ""
   url: "http://localhost:11434/api/embed"

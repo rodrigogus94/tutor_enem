@@ -194,3 +194,9 @@
 - O Rodrigo comprou uma hospedagem. Criei `scripts/empacotar_hospedagem.py` (gera `dist/tutor-enem-hospedagem.zip` com banco novo, administrador e configuração pública, sem chaves) e o passo a passo `deploy/HOSPEDAGEM-COMPARTILHADA.md` (D44). Fica de fora o que depende de Python (chat de IA e app de questões). Não testado numa hospedagem real ainda.
 - Hostinger (hPanel, PHP 8.2 ou mais): guia adaptado ao hPanel. IA sem custo extra: perfil `publico-ia` do Tailscale expõe só `/ai/` e a hospedagem chama a IA de casa. Apresentação com 3 slides novos (passo a passo, fluxograma, comparação) e 2 no anexo, mantendo os antigos. Total de testes: 681.
 
+## 20/12/2026 (chat que ajuda mais, menu do celular)
+- Chat de IA (D45): separei "a pergunta é do assunto?" de "há trecho que a fundamente?". Glossário por assunto (36), sinais matemáticos, termos fracos, desvio tirado do pedido, resposta sem fonte direta (com aviso) e consulta DENTRO/FORA só na dúvida e com aceite. Perguntas naturais respondidas por IA: 61/86 → 86/86; fora do estudo respondido: 1/130 → 0 (modelo real); segurança inalterada. Recusas agora sugerem 3 perguntas do assunto, com botões no chat.
+- O lote novo (escrito depois do glossário) deu 34/40 na 1ª rodada; os ajustes seguintes foram feitos olhando esses erros. Embeddings (bge-m3) não medidos: o modelo não está baixado.
+- Menu do celular: ícone de sanduíche (3 traços, vira X) no lugar da palavra "Menu", no site e no app de questões. 708 testes.
+- Questões no fluxo de estudo (D46): item **Questões** no menu (escolha de áreas, várias ao mesmo tempo, e lista de assuntos), cartão "E agora?" na aula (5 questões do assunto ou próxima aula) e prática dirigida no app, com progresso, resultado e volta à aula. Vale só no uso local. Mapa assunto → habilidades das três áreas que não tinham ligação foi escolhido por mim (P41). 724 testes.
+

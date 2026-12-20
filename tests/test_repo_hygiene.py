@@ -4,6 +4,7 @@ São verificações estáticas: não provam que o código é seguro, só que as 
 (offline por padrão, sem telemetria, sem chave, dependências fixas) não foram quebradas.
 """
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -20,9 +21,19 @@ SECRET = re.compile(r"sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*P
                     r"|(?i:api[_-]?key)\s*[:=]\s*['\"][A-Za-z0-9_-]{16,}['\"]")
 
 
+def _git_ignored(path: Path) -> bool:
+    """Arquivo que o Git ignora (por exemplo, deploy/.env com a chave local) não vai ao repositório: não é o que esta verificação vigia."""
+    try:
+        return subprocess.run(["git", "check-ignore", "-q", str(path)], cwd=ROOT, capture_output=True).returncode == 0
+    except OSError:
+        return False
+
+
 def tracked_text_files():
     for path in ROOT.rglob("*"):
         if not path.is_file() or SKIP_DIRS & set(path.relative_to(ROOT).parts):
+            continue
+        if path.name.startswith(".env") and _git_ignored(path):
             continue
         if path.suffix in {".py", ".md", ".yaml", ".yml", ".toml", ".html", ".txt", ".lock", ".json", ".php", ".sql", ".sh", ".mjs", ".js", ".css", ".cmd", ""} and path.stat().st_size < 2_000_000:
             yield path

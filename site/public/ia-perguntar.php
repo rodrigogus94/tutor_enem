@@ -60,7 +60,7 @@ $restantes = $gastaChaveDoDono ? ia_restantes_hoje($uid, false) : null;
 if ($restantes !== null) {
     $saida['restantes'] = $restantes;
 }
-foreach (['resposta', 'fontes', 'origem', 'rotulo', 'modelo', 'precisa_consentimento', 'opcoes', 'erro', 'citadas'] as $campo) {
+foreach (['resposta', 'fontes', 'origem', 'rotulo', 'modelo', 'precisa_consentimento', 'opcoes', 'erro', 'citadas', 'sugestoes'] as $campo) {
     if (array_key_exists($campo, $d)) {
         $saida[$campo] = $d[$campo];
     }

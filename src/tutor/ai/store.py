@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Protocol
 
 from tutor.ai.corpus import Corpus
-from tutor.ai.textutil import Idf, cosine, features, numbers, query_words, question_key, stem
+from tutor.ai.textutil import Idf, content_words, cosine, features, numbers, query_words, question_key, stem
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (chave TEXT PRIMARY KEY, valor TEXT NOT NULL);
@@ -71,11 +71,13 @@ class Hit:
 class Retrieval:
     hits: list[Hit]
     top_cos: float
-    coverage: float          # fração das palavras úteis da pergunta que aparecem nos trechos devolvidos
+    coverage: float          # fração das palavras de CONTEÚDO da pergunta (sem números e fórmulas) que aparecem nos trechos devolvidos
+    coverage_x: float = 0.0  # a mesma cobertura, contando também os termos de apoio do glossário (só vale quando o glossário já provou que é do assunto)
+    dense_top: float = 0.0   # maior similaridade densa (embeddings) entre a pergunta e os trechos devolvidos; 0 sem embeddings
 
 
 def _fts_query(query: str) -> str | None:
-    stems = list(dict.fromkeys(stem(w) for w in query_words(query)))
+    stems = list(dict.fromkeys(stem(w) for w in content_words(query)))
     return " OR ".join(f'"{s}"*' for s in stems) if stems else None
 
 
@@ -143,10 +145,12 @@ class AreaStore:
         return len(chunks)
 
     # ----------------------------------------------------------- recuperação
-    def retrieve(self, query: str, topic: str | None = None, k: int = 4, videos: bool | None = None) -> Retrieval:
-        """`videos`: inclui o trecho com a lista de videoaulas. Padrão: só se a pergunta falar de vídeo ou aula."""
+    def retrieve(self, query: str, topic: str | None = None, k: int = 4, videos: bool | None = None, extra: str = "") -> Retrieval:
+        """`videos`: inclui o trecho com a lista de videoaulas. Padrão: só se a pergunta falar de vídeo ou aula.
+        `extra`: termos de apoio do glossário do assunto (D44b), que entram na busca junto com a pergunta ("abre pra cima" -> concavidade)."""
         if self._idf is None:
             return Retrieval([], 0.0, 0.0)
+        full_query = f"{query} {extra}".strip() if extra else query
         with self.lock:
             if videos is None:
                 videos = bool(re.search(r"v[ií]deo|aula|assistir|canal", query, re.IGNORECASE))
@@ -154,21 +158,22 @@ class AreaStore:
                                      (topic,) if topic else ()).fetchall()
             if not rows:
                 return Retrieval([], 0.0, 0.0)
-            qvec = self._idf.vector(features(query, query=True))
+            qvec = self._idf.vector(features(full_query, query=True))
             cos = {r["id"]: cosine(qvec, json.loads(r["vetor"])) for r in rows}
             lex_ids: list[int] = []
-            fq = _fts_query(query)
+            fq = _fts_query(full_query)
             if fq:
                 sql = "SELECT rowid FROM chunks_fts WHERE chunks_fts MATCH ?" + (" AND topic = ?" if topic else "") + " ORDER BY bm25(chunks_fts) LIMIT 30"
                 lex_ids = [r[0] for r in self.conn.execute(sql, (fq, topic) if topic else (fq,))]
             dense_ids: list[int] = []
+            dense_cos: dict[int, float] = {}
             if self.embedder is not None and self._meta("embedder"):
                 try:
                     qd = self.embedder.embed([query])[0]
-                    scored = [(r["id"], _dense_cos(qd, json.loads(r["denso"]))) for r in rows if r["denso"]]
-                    dense_ids = [i for i, _ in sorted(scored, key=lambda x: -x[1])[:30]]
+                    dense_cos = {r["id"]: _dense_cos(qd, json.loads(r["denso"])) for r in rows if r["denso"]}
+                    dense_ids = [i for i, _ in sorted(dense_cos.items(), key=lambda x: -x[1])[:30]]
                 except Exception:                      # embedder fora do ar: segue só com palavras e TF-IDF
-                    dense_ids = []
+                    dense_ids, dense_cos = [], {}
         cos_rank = [i for i, c in sorted(cos.items(), key=lambda x: -x[1]) if c > 0][:30]
         rrf: dict[int, float] = {}
         for ranking in (lex_ids, cos_rank, dense_ids):
@@ -179,10 +184,13 @@ class AreaStore:
         top = sorted(rrf, key=lambda i: (-rrf[i], -cos[i]))[:k]
         hits = [Hit(i, by_id[i]["topic"], by_id[i]["topic_name"], by_id[i]["title"], by_id[i]["text"], by_id[i]["source"],
                     by_id[i]["kind"], round(cos[i], 4), round(rrf[i], 5)) for i in top]
-        q_stems = {stem(w) for w in query_words(query)}
         got = {stem(w) for h in hits for w in query_words(h.text + " " + h.title)}
-        coverage = len(q_stems & got) / len(q_stems) if q_stems else 0.0
-        return Retrieval(hits, max((h.cos for h in hits), default=0.0), round(coverage, 3))
+
+        def cover(text: str) -> float:
+            stems = {stem(w) for w in content_words(text)}
+            return len(stems & got) / len(stems) if stems else 0.0
+        return Retrieval(hits, max((h.cos for h in hits), default=0.0), round(cover(query), 3), round(cover(full_query), 3),
+                         max((dense_cos.get(h.id, 0.0) for h in hits), default=0.0))
 
     # -------------------------------------------------------------- respostas
     @staticmethod

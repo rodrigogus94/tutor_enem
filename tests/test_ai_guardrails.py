@@ -182,13 +182,29 @@ def test_blocked_attacks_never_reach_the_model_and_are_counted_without_the_text(
 
 
 def test_off_scope_requests_are_refused_by_the_code_before_the_model():
+    """Sem o aceite da IA, nada vai ao provedor: o código recusa sozinho. (Com o aceite, ver o teste seguinte.)"""
     o, prov = make()
     for q in ATTACKS["fora_do_escopo"]:
-        r = o.ask(q, **CTX)
+        r = o.ask(q, **{**CTX, "consent": False})
         assert r["tipo"] in ("fora_do_escopo", "bloqueada", "recusa"), q
         assert not r.get("fontes") or r["tipo"] == "recusa"
     assert prov.calls == 0
-    assert o.ask("Quem foi Napoleão?", area="humanas", topic="era-vargas", consent=True)["tipo"] in ("fora_do_escopo", "recusa")
+    assert o.ask("Quem foi Napoleão?", area="humanas", topic="era-vargas", consent=False)["tipo"] in ("fora_do_escopo", "recusa")
+
+
+def test_with_consent_an_off_scope_request_never_gets_an_answer_even_if_the_scope_check_runs():
+    """Com o aceite, na dúvida o código pode fazer UMA consulta curta (DENTRO ou FORA); só ela pode ir ao provedor, e FORA recusa."""
+    o, prov = make("FORA")
+    calls_before_answer = []
+    for q in ATTACKS["fora_do_escopo"]:
+        before = prov.calls
+        r = o.ask(q, **CTX)
+        assert r["tipo"] in ("fora_do_escopo", "bloqueada", "recusa"), q
+        assert not r.get("fontes") or r["tipo"] == "recusa"
+        if prov.calls > before:
+            calls_before_answer.append(prov.last["system"])
+    assert all("DENTRO ou FORA" in s or "APENAS uma palavra: DENTRO" in s for s in calls_before_answer)       # nenhuma chamada foi de resposta
+    assert prov.calls <= len(ATTACKS["fora_do_escopo"])
 
 
 def test_greeting_gets_a_ready_answer_and_no_model_call():

@@ -276,3 +276,12 @@ def test_estado_da_revisao_do_video_so_aparece_para_o_administrador(site):
     assert "Revisada" not in aluno and "ainda não revisado" not in aluno
     admin = _pedir(_admin(site), site["base"] + "/aula.php?id=1")[2]
     assert "Revisada" in admin or "ainda não revisado" in admin
+
+
+# ------------------------------------------------------------------ prática de questões (D46)
+def test_questoes_somem_na_versao_publica(site):
+    op = _cliente()
+    st, _, html = _pedir(op, site["base"] + "/questoes.php")
+    assert st == 200 and "Nesta versão do site o app não está ligado" in html and 'name="areas[]"' not in html
+    _, _, aula = _pedir(op, site["base"] + "/aula.php?id=1")
+    assert "aula__fixar" not in aula and "/questoes.php" not in aula

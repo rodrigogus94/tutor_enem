@@ -144,29 +144,52 @@ class StudySession:
         hab, fonte = self._skill_info(skill)
         return {"tipo": "revisao", "skill": skill, "item_id": item, "habilidade": hab, "fonte": fonte}
 
-    def next_step(self, area: str | None = None) -> dict | None:
-        """Próximo passo. `area` ("LC", "CH", "CN", "MT") restringe a sessão a uma área; sem ela, o motor escolhe entre todas."""
+    def next_step(self, area: str | None = None, *, areas: frozenset[str] | set[str] | None = None,
+                  skills: frozenset[str] | set[str] | None = None, explain: bool = True) -> dict | None:
+        """Próximo passo.
+
+        `area` ("LC", "CH", "CN", "MT") ou `areas` (várias) restringem a sessão às áreas escolhidas; sem elas, o motor escolhe entre todas.
+        `skills` (chaves como "MT-H3") restringe a poucas habilidades, para a prática de UM assunto: nesse modo não há passo de
+        explicação (`explain=False`) e, quando as questões novas do assunto acabam, o aluno revê as que já fez, as erradas primeiro."""
+        chosen = set(areas) if areas else ({area} if area else None)
+
         def mine(skill: str) -> bool:
-            return area is None or skill.startswith(area + "-")
+            if skills is not None and skill not in skills:
+                return False
+            return chosen is None or skill.split("-")[0] in chosen
 
         due = [i for i in self.due_reviews() if mine(self._item_skill[i])]
         if due and self.review_quota_left() > 0:
             return self._review_step(due[0])
         candidates = [s for s in self.tutor.available_skills() if mine(s) and self.tutor.next_item(s) is not None]
         if not candidates:
-            # sem conteúdo novo para oferecer: vale revisar além da cota do dia
-            return self._review_step(due[0]) if due else None
+            if due:                                 # sem conteúdo novo para oferecer: vale revisar além da cota do dia
+                return self._review_step(due[0])
+            return self._repeat_step(mine) if skills is not None else None
         # Prioridade = lacuna de domínio dividida pelo que já foi praticado nesta sessão:
         # reforça o mais fraco sem prender o aluno numa habilidade só.
         skill = max(candidates, key=lambda s: (
             (1.0 - self.tutor.mastery(s)) / (1 + self._practiced.get(s, 0)), -self._order(s)))
         hab, fonte = self._skill_info(skill)
-        if self.tutor.next_action(skill) == "explicar" and skill not in self._explained:
+        if explain and self.tutor.next_action(skill) == "explicar" and skill not in self._explained:
             self._explained.add(skill)
             return {"tipo": "explicacao", "skill": skill, "item_id": None,
                     "habilidade": hab, "fonte": fonte, "videos": self.videos_for(skill)}
         return {"tipo": "pratica", "skill": skill, "item_id": self.tutor.next_item(skill),
                 "habilidade": hab, "fonte": fonte}
+
+    def _repeat_step(self, mine) -> dict | None:
+        """Prática de um assunto sem questões novas: devolve uma já feita (a última tentativa errada vem antes; depois, a mais antiga)."""
+        rows = self.conn.execute(
+            "SELECT a.item_id, a.skill_id, a.acertou, a.criado_em FROM attempts a"
+            " WHERE a.id = (SELECT MAX(b.id) FROM attempts b WHERE b.item_id = a.item_id)").fetchall()
+        pool = [r for r in rows if self._key_of.get(r["skill_id"]) and mine(self._key_of[r["skill_id"]])]
+        if not pool:
+            return None
+        pick = min(pool, key=lambda r: (int(r["acertou"]), r["criado_em"], r["item_id"]))
+        skill = self._key_of[pick["skill_id"]]
+        hab, fonte = self._skill_info(skill)
+        return {"tipo": "pratica", "skill": skill, "item_id": pick["item_id"], "habilidade": hab, "fonte": fonte, "repeticao": True}
 
     # ------------------------------------------------------------- resposta
     def answer(self, item_id: int, marked: str, time_s: float | None = None,

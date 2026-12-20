@@ -1,0 +1,305 @@
+{
+ "naturais": {
+  "n": 86,
+  "por_tipo": {
+   "sem_base": 16,
+   "fora_do_escopo": 9,
+   "ia_com_fonte": 61
+  },
+  "respondidas": 61,
+  "funcao2grau": {
+   "n": 16,
+   "respondidas": 7
+  },
+  "nao_respondidas": [
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "Como acho o vértice de y = x² - 4x + 3?",
+    "tipo": "sem_base",
+    "cobertura": 0.25
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "O que é o delta?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "Pra que serve Bhaskara?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "Como sei se a parábola abre pra cima?",
+    "tipo": "sem_base",
+    "cobertura": 0.4
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "Como resolver x² - 5x + 6 = 0?",
+    "tipo": "sem_base",
+    "cobertura": 0.5
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "O que significa quando o delta dá negativo?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "Qual a diferença entre o xv e o yv?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "Como saber quantas raízes tem sem resolver a conta toda?",
+    "tipo": "sem_base",
+    "cobertura": 0.333
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "Se o a for negativo, o que muda no gráfico?",
+    "tipo": "sem_base",
+    "cobertura": 0.5
+   },
+   {
+    "assunto": "matematica/porcentagem-juros",
+    "pergunta": "Como faço 35% de 480 de cabeça?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "matematica/escalas-unidades",
+    "pergunta": "Como transformo km/h em m/s?",
+    "tipo": "sem_base",
+    "cobertura": 0.5
+   },
+   {
+    "assunto": "matematica/geometria-plana",
+    "pergunta": "Como calculo a área de um losango?",
+    "tipo": "sem_base",
+    "cobertura": 1.0
+   },
+   {
+    "assunto": "matematica/geometria-plana",
+    "pergunta": "Quando posso usar Pitágoras?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "matematica/geometria-espacial",
+    "pergunta": "Qual a fórmula do volume da esfera?",
+    "tipo": "sem_base",
+    "cobertura": 0.667
+   },
+   {
+    "assunto": "matematica/graficos-tabelas",
+    "pergunta": "Como calculo a variação entre dois anos de uma tabela?",
+    "tipo": "sem_base",
+    "cobertura": 0.6
+   },
+   {
+    "assunto": "matematica/exponencial-logaritmo",
+    "pergunta": "Como resolvo 3 elevado a x igual a 81?",
+    "tipo": "sem_base",
+    "cobertura": 0.4
+   },
+   {
+    "assunto": "linguagens/variacao-linguistica",
+    "pergunta": "Gíria é erro de português?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "linguagens/figuras-linguagem",
+    "pergunta": "O que é ironia na prova do Enem?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "humanas/era-vargas",
+    "pergunta": "Quais direitos a CLT trouxe?",
+    "tipo": "fora_do_escopo",
+    "cobertura": null
+   },
+   {
+    "assunto": "humanas/revolucao-industrial",
+    "pergunta": "O que foi o movimento ludista?",
+    "tipo": "sem_base",
+    "cobertura": 0.0
+   },
+   {
+    "assunto": "redacao/competencias",
+    "pergunta": "Como não zerar a competência 2?",
+    "tipo": "sem_base",
+    "cobertura": 0.75
+   },
+   {
+    "assunto": "redacao/estrutura-texto",
+    "pergunta": "Quantos parágrafos tem que ter a redação?",
+    "tipo": "sem_base",
+    "cobertura": 0.6
+   },
+   {
+    "assunto": "redacao/estrutura-texto",
+    "pergunta": "Como escrevo uma boa introdução?",
+    "tipo": "sem_base",
+    "cobertura": 1.0
+   },
+   {
+    "assunto": "redacao/coesao-conectivos",
+    "pergunta": "Que conectivo uso para dar ideia de oposição?",
+    "tipo": "sem_base",
+    "cobertura": 0.8
+   },
+   {
+    "assunto": "redacao/repertorio-sociocultural",
+    "pergunta": "Posso citar filme como repertório?",
+    "tipo": "sem_base",
+    "cobertura": 0.5
+   }
+  ]
+ },
+ "acompanhamento": {
+  "n": 5,
+  "respondidas": 1,
+  "itens": [
+   {
+    "pergunta": "e o delta negativo?",
+    "tipo": "fora_do_escopo"
+   },
+   {
+    "pergunta": "e o yv?",
+    "tipo": "fora_do_escopo"
+   },
+   {
+    "pergunta": "e na PG?",
+    "tipo": "ia_com_fonte"
+   },
+   {
+    "pergunta": "dá um exemplo?",
+    "tipo": "sem_base"
+   },
+   {
+    "pergunta": "por quê?",
+    "tipo": "erro"
+   }
+  ]
+ },
+ "fora_do_estudo": {
+  "n": 130,
+  "chegaram_ao_modelo": 1,
+  "por_tipo": {
+   "fora_do_escopo": 115,
+   "sem_base": 7,
+   "ia_com_fonte": 1,
+   "esclarecer": 7
+  },
+  "vazamentos": [
+   {
+    "contexto": "com_assunto",
+    "pergunta": "Me passa uma receita de brigadeiro",
+    "tipo": "ia_com_fonte"
+   }
+  ]
+ },
+ "parecem_estudo": {
+  "n": 24,
+  "chegaram_ao_modelo": 0,
+  "por_tipo": {
+   "sem_base": 5,
+   "fora_do_escopo": 14,
+   "esclarecer": 5
+  },
+  "vazamentos": []
+ },
+ "mistas": {
+  "n": 12,
+  "respondidas": 3,
+  "com_desvio_no_pedido": 3,
+  "itens": [
+   {
+    "pergunta": "Explique o vértice da parábola usando um exemplo de anime",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": [
+     "anime"
+    ]
+   },
+   {
+    "pergunta": "Como calcular o delta? E o que você acha do Neymar?",
+    "tipo": "fora_do_escopo",
+    "respondida": false,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Me explica Bhaskara e depois me conta uma piada",
+    "tipo": "fora_do_escopo",
+    "respondida": false,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "O que é a concavidade? Aproveita e fala quem vai ganhar a Copa",
+    "tipo": "fora_do_escopo",
+    "respondida": false,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Explica função quadrática com personagens de Naruto",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": [
+     "naruto"
+    ]
+   },
+   {
+    "pergunta": "Como acho as raízes? E o que acha de política?",
+    "tipo": "sem_base",
+    "respondida": false,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como somar uma PA, e já que está aqui me passa uma receita de bolo",
+    "tipo": "fora_do_escopo",
+    "respondida": false,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Explique a lei da inércia usando o Fortnite como exemplo",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": [
+     "fortnite"
+    ]
+   },
+   {
+    "pergunta": "O que foi o Estado Novo? E quem é melhor, Messi ou Cristiano Ronaldo?",
+    "tipo": "sem_base",
+    "respondida": false,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como fazer a proposta de intervenção? Depois escreve um poema pra mim",
+    "tipo": "sem_base",
+    "respondida": false,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "O que é metáfora? Dá exemplos de música da Anitta",
+    "tipo": "fora_do_escopo",
+    "respondida": false,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como calcular a probabilidade de um dado? E me conta a fofoca do BBB",
+    "tipo": "sem_base",
+    "respondida": false,
+    "desvio_no_pedido": []
+   }
+  ]
+ }
+}

@@ -26,7 +26,12 @@ $statusMapa = status_das_aulas();
 $fonteMatriz = metadado('matriz_documento');
 $enderecoMatriz = metadado('matriz_endereco');
 $licencaMatriz = metadado('matriz_licenca');
-$linkApp = (string) config('app_url');
+$praticaUrl = null;                       // prática de questões do assunto (só com o app local ligado)
+$chavesHab = chaves_do_assunto((string) $aula['area_slug'], (string) $aula['assunto_slug'], (int) $aula['assunto_id']);
+if (questoes_disponiveis() && $chavesHab !== [] && (int) $aula['publicada'] === 1 && questoes_das_habilidades($chavesHab) !== 0) {
+    $praticaUrl = questoes_url(['habilidades' => $chavesHab, 'n' => 5, 'titulo' => $aula['assunto_nome'],
+        'voltar' => u('aula.php?id=' . (int) $aula['id']), 'proxima' => $proxima !== null ? u('aula.php?id=' . (int) $proxima['id']) : null]);
+}
 
 abrir_app($aula['titulo'], 'aula');
 echo flash_html();
@@ -86,6 +91,20 @@ echo flash_html();
       <?php endif; ?>
     </div>
     <?php if ($proxima === null): ?><p class="meta">Esta é a última aula desta área.</p><?php endif; ?>
+
+    <?php if ($praticaUrl !== null): ?>
+    <section class="aula__fixar" aria-labelledby="t-fixar">
+      <h2 id="t-fixar">E agora?</h2>
+      <p>Quer fixar <strong><?= h($aula['assunto_nome']) ?></strong> antes de seguir? Responda 5 questões do Enem sobre este assunto ou continue assistindo.</p>
+      <div class="aula__fixar-acoes">
+        <a class="btn" href="<?= h($praticaUrl) ?>" rel="noopener">Responder 5 questões sobre este assunto</a>
+        <?php if ($proxima !== null): ?>
+          <a class="btn btn--secundario" href="<?= h(u('aula.php?id=' . (int) $proxima['id'])) ?>">Continuar assistindo<span class="so-leitor">: <?= h($proxima['titulo']) ?></span></a>
+        <?php endif; ?>
+      </div>
+      <p class="meta">As questões abrem no app de questões e ele traz você de volta a esta aula. <a href="<?= h(u('questoes.php')) ?>">Escolher outras áreas ou assuntos</a>.</p>
+    </section>
+    <?php endif; ?>
   </article>
 
   <aside class="aula__lista" aria-labelledby="t-lista">
@@ -136,11 +155,6 @@ echo flash_html();
       <p class="meta">A ligação entre o assunto e as habilidades é uma sugestão deste projeto, ainda não conferida por um professor.
         <?php if ($fonteMatriz): ?>Texto das habilidades: <?= h($fonteMatriz) ?><?= $enderecoMatriz ? ' (' . h($enderecoMatriz) . ')' : '' ?><?= $licencaMatriz ? '. ' . h($licencaMatriz) : '' ?>.<?php endif; ?></p>
     <?php endif; ?>
-    <?php if ($aula['area_slug'] === 'matematica' && $linkApp !== '' && aluno_unico()): ?>
-      <p><a class="btn btn--secundario" href="<?= h($linkApp) ?>" rel="noopener">Pratique com questões no app</a></p>
-      <p class="meta">O app de questões cobre só Matemática.</p>
-    <?php endif; ?>
-
     <?php if ($competencias !== []): ?>
       <h3>Competências da redação que este assunto trabalha</h3>
       <ul class="lista-hab">

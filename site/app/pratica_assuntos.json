@@ -1,0 +1,151 @@
+{
+ "humanas/era-vargas": [
+  "CH-H21",
+  "CH-H22",
+  "CH-H24"
+ ],
+ "humanas/escravidao-brasil-colonial": [
+  "CH-H11",
+  "CH-H15",
+  "CH-H18"
+ ],
+ "humanas/primeira-republica": [
+  "CH-H9",
+  "CH-H13",
+  "CH-H15",
+  "CH-H24"
+ ],
+ "humanas/revolucao-industrial": [
+  "CH-H16",
+  "CH-H18",
+  "CH-H20"
+ ],
+ "humanas/urbanizacao-ambiente": [
+  "CH-H19",
+  "CH-H27",
+  "CH-H28",
+  "CH-H30"
+ ],
+ "linguagens/figuras-linguagem": [
+  "LC-H1",
+  "LC-H16",
+  "LC-H21"
+ ],
+ "linguagens/funcoes-linguagem": [
+  "LC-H1",
+  "LC-H19"
+ ],
+ "linguagens/interpretacao-textos": [
+  "LC-H18",
+  "LC-H22",
+  "LC-H23",
+  "LC-H24"
+ ],
+ "linguagens/modernismo-primeira-fase": [
+  "LC-H15",
+  "LC-H16",
+  "LC-H17"
+ ],
+ "linguagens/variacao-linguistica": [
+  "LC-H20",
+  "LC-H25",
+  "LC-H26",
+  "LC-H27"
+ ],
+ "matematica/analise-combinatoria": [
+  "MT-H2"
+ ],
+ "matematica/escalas-unidades": [
+  "MT-H10",
+  "MT-H11",
+  "MT-H12"
+ ],
+ "matematica/estatistica": [
+  "MT-H27",
+  "MT-H28"
+ ],
+ "matematica/exponencial-logaritmo": [
+  "MT-H19",
+  "MT-H20",
+  "MT-H21"
+ ],
+ "matematica/funcao-1grau": [
+  "MT-H19",
+  "MT-H20",
+  "MT-H21"
+ ],
+ "matematica/funcao-2grau": [
+  "MT-H19",
+  "MT-H20",
+  "MT-H21"
+ ],
+ "matematica/geometria-analitica": [
+  "MT-H6",
+  "MT-H8"
+ ],
+ "matematica/geometria-espacial": [
+  "MT-H6",
+  "MT-H7",
+  "MT-H8",
+  "MT-H12"
+ ],
+ "matematica/geometria-plana": [
+  "MT-H7",
+  "MT-H8",
+  "MT-H12"
+ ],
+ "matematica/graficos-tabelas": [
+  "MT-H24",
+  "MT-H25",
+  "MT-H26"
+ ],
+ "matematica/porcentagem-juros": [
+  "MT-H3",
+  "MT-H4"
+ ],
+ "matematica/probabilidade": [
+  "MT-H28",
+  "MT-H29"
+ ],
+ "matematica/progressoes": [
+  "MT-H2",
+  "MT-H19"
+ ],
+ "matematica/razao-proporcao": [
+  "MT-H15",
+  "MT-H16",
+  "MT-H17"
+ ],
+ "matematica/trigonometria-triangulo": [
+  "MT-H7",
+  "MT-H8",
+  "MT-H12"
+ ],
+ "natureza/cinematica": [
+  "CN-H17",
+  "CN-H20"
+ ],
+ "natureza/ecologia-cadeias": [
+  "CN-H9",
+  "CN-H10",
+  "CN-H12",
+  "CN-H28"
+ ],
+ "natureza/eletrodinamica": [
+  "CN-H5",
+  "CN-H21",
+  "CN-H23"
+ ],
+ "natureza/estequiometria": [
+  "CN-H24",
+  "CN-H25"
+ ],
+ "natureza/genetica-mendel": [
+  "CN-H13",
+  "CN-H15"
+ ],
+ "natureza/leis-newton": [
+  "CN-H17",
+  "CN-H20"
+ ]
+}

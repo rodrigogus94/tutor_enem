@@ -37,6 +37,13 @@ def query_words(text: str) -> list[str]:
     return [w for w in words(text) if w not in FILLER]
 
 
+def content_words(text: str) -> list[str]:
+    """Palavras de CONTEÚDO de uma pergunta: como `query_words`, sem números nem fórmulas ("4x", "3", "x2").
+    Números e símbolos não aparecem nos textos de apoio do jeito que o aluno os escreve e diluíam a cobertura
+    ("Como acho o vértice de y = x² - 4x + 3?" tinha cobertura 0,25). Eles continuam valendo no cache (`numbers`) e como sinal de escopo."""
+    return [w for w in query_words(text) if not any(c.isdigit() for c in w)]
+
+
 def features(text: str, bigrams: bool = True, query: bool = False) -> list[str]:
     """Radicais das palavras úteis, mais pares de radicais vizinhos (dão especificidade: "juros compostos").
     `query=True` descarta as palavras de cortesia e de pedido (só para perguntas)."""

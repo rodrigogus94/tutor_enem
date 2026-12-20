@@ -237,14 +237,18 @@ def test_filtro_invalido_avisa(servidor):
     assert "não existe" in _get(servidor + "/biblioteca.php?assunto=999")[1]
 
 
-def test_botao_de_praticar_so_em_matematica(servidor, instalado):
+def test_botao_de_praticar_vale_para_as_quatro_areas_e_nao_para_a_redacao(servidor, instalado):
+    """D46: antes só Matemática tinha o botão; agora cada assunto das quatro áreas com questões leva ao app só com as habilidades dele."""
     import sqlite3
     con = sqlite3.connect(instalado[0])
-    mat = con.execute("SELECT a.id FROM aulas a JOIN areas ar ON ar.id=a.area_id WHERE ar.slug='matematica' LIMIT 1").fetchone()[0]
-    nat = con.execute("SELECT a.id FROM aulas a JOIN areas ar ON ar.id=a.area_id WHERE ar.slug='natureza' LIMIT 1").fetchone()[0]
+    por_area = {slug: con.execute("SELECT a.id FROM aulas a JOIN areas ar ON ar.id=a.area_id WHERE ar.slug=? LIMIT 1", (slug,)).fetchone()
+                for slug in ("matematica", "natureza", "humanas", "linguagens", "redacao")}
     con.close()
-    assert "Pratique com questões no app" in _get(f"{servidor}/aula.php?id={mat}")[1]
-    assert "Pratique com questões no app" not in _get(f"{servidor}/aula.php?id={nat}")[1]
+    esperado = {"matematica": "habilidades=MT-H", "natureza": "habilidades=CN-H", "humanas": "habilidades=CH-H", "linguagens": "habilidades=LC-H"}
+    for slug, marca in esperado.items():
+        html = _get(f"{servidor}/aula.php?id={por_area[slug][0]}")[1]
+        assert "Responder 5 questões sobre este assunto" in html and marca in html, slug
+    assert "aula__fixar" not in _get(f"{servidor}/aula.php?id={por_area['redacao'][0]}")[1]
 
 
 def test_painel_usa_rotulos_em_portugues(servidor):
@@ -359,3 +363,32 @@ def test_ics_sem_plano_ou_com_data_ruim(servidor):
 
 def test_menu_tem_calendario(servidor):
     assert "Calendário" in _get(servidor + "/painel.php")[1]
+
+
+# ------------------------------------------------------------------ prática de questões (D46)
+def test_pagina_de_questoes_e_item_no_menu(servidor):
+    _, html = _get(servidor + "/questoes.php")
+    assert 'name="areas[]"' in html and all(f'value="{s}"' in html for s in ("MT", "LC", "CN", "CH"))
+    assert "Por assunto" in html and "habilidades=MT-H3%2CMT-H4" in html and "n=5" in html
+    assert 'href="http://127.0.0.1:8000/?habilidades=' in html                      # abre o app local
+    lateral = html[html.index('class="app__lateral"'):html.index("</nav>", html.index('class="app__lateral"'))]
+    assert 'href="/questoes.php"' in lateral and ">Questões<" in lateral
+    assert "form-action" not in html and 'action="http://' not in html               # o formulário envia só para o próprio site; o JS leva ao app
+    assert "data-ir-app=" in html
+
+
+def test_pagina_de_questoes_sem_js_mostra_o_link_para_o_app_com_as_areas_escolhidas(servidor):
+    _, html = _get(servidor + "/questoes.php?areas%5B%5D=MT&areas%5B%5D=CN&n=10")
+    assert "Áreas escolhidas: Matemática, Ciências da Natureza" in html
+    assert re.search(r'href="http://127\.0\.0\.1:8000/\?areas=MT%2CCN&amp;n=10&amp;voltar=%2Fquestoes\.php', html)
+    _, lixo = _get(servidor + "/questoes.php?areas%5B%5D=XX&n=999")
+    assert "Áreas escolhidas" not in lixo and 'value="10" selected' in lixo           # área inválida ignorada; quantidade fora da lista volta ao padrão
+
+
+def test_aula_oferece_cinco_questoes_do_assunto_ou_a_proxima_aula(servidor):
+    _, html = _get(servidor + "/aula.php?id=1")
+    assert 'class="aula__fixar"' in html and "Responder 5 questões sobre este assunto" in html
+    link = re.search(r'href="(http://127\.0\.0\.1:8000/\?habilidades=[^"]+)"', html).group(1).replace("&amp;", "&")
+    assert "habilidades=MT-H" in link and "n=5" in link and "voltar=%2Faula.php%3Fid%3D1" in link and "titulo=" in link
+    assert "Pratique com questões no app" not in html                                  # o aviso antigo ("só Matemática") saiu
+    assert "Continuar assistindo" in html and re.search(r"proxima=%2Faula\.php%3Fid%3D\d+", link)

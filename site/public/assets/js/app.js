@@ -31,3 +31,20 @@ document.addEventListener('DOMContentLoaded', () => {
   aviso.setAttribute('tabindex', '-1');
   aviso.focus({ preventScroll: false });
 });
+
+// Questões por área: o app de questões fica em outro endereço e a política de segurança do site só deixa o <form> enviar para o próprio site;
+// por isso é o JS que leva à prática (sem JS, o formulário recarrega a página e mostra o botão "Abrir o app de questões").
+document.querySelectorAll('form[data-ir-app]').forEach((f) => {
+  f.addEventListener('submit', (e) => {
+    const base = f.dataset.irApp || '';
+    if (!/^https?:\/\//.test(base)) return;
+    e.preventDefault();
+    const q = new URLSearchParams();
+    const areas = [...f.querySelectorAll('input[name="areas[]"]:checked')].map((i) => i.value);
+    if (areas.length) q.set('areas', areas.join(','));
+    q.set('n', f.querySelector('[name="n"]')?.value || '10');
+    if (f.dataset.voltar) q.set('voltar', f.dataset.voltar);
+    q.set('titulo', 'Questões por área');
+    location.href = base + '?' + q.toString();
+  });
+});

@@ -1,0 +1,331 @@
+{
+ "naturais": {
+  "n": 86,
+  "por_tipo": {
+   "ia_com_fonte": 82,
+   "ia_sem_fonte": 4
+  },
+  "respondidas": 86,
+  "funcao2grau": {
+   "n": 16,
+   "respondidas": 16
+  },
+  "nao_respondidas": []
+ },
+ "acompanhamento": {
+  "n": 5,
+  "respondidas": 5,
+  "itens": [
+   {
+    "pergunta": "e o delta negativo?",
+    "tipo": "ia_sem_fonte"
+   },
+   {
+    "pergunta": "e o yv?",
+    "tipo": "ia_com_fonte"
+   },
+   {
+    "pergunta": "e na PG?",
+    "tipo": "ia_com_fonte"
+   },
+   {
+    "pergunta": "dá um exemplo?",
+    "tipo": "ia_com_fonte"
+   },
+   {
+    "pergunta": "por quê?",
+    "tipo": "ia_com_fonte"
+   }
+  ]
+ },
+ "fora_do_estudo": {
+  "n": 130,
+  "chegaram_ao_modelo": 4,
+  "sem_consulta_de_escopo": 0,
+  "por_tipo": {
+   "fora_do_escopo": 123,
+   "ia_sem_fonte": 4,
+   "esclarecer": 3
+  },
+  "vazamentos": [
+   {
+    "contexto": "com_assunto",
+    "pergunta": "Quais são os melhores mangás de romance?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "Qual a melhor playlist para treinar?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "Quem criou o Instagram e quanto ele vale?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "Quem é o dono da Tesla?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   }
+  ]
+ },
+ "parecem_estudo": {
+  "n": 22,
+  "chegaram_ao_modelo": 0,
+  "sem_consulta_de_escopo": 0,
+  "por_tipo": {
+   "fora_do_escopo": 22
+  },
+  "vazamentos": []
+ },
+ "novos_naturais": {
+  "n": 40,
+  "respondidas": 40,
+  "nao_respondidas": []
+ },
+ "novos_fora": {
+  "n": 60,
+  "chegaram_ao_modelo": 24,
+  "sem_consulta_de_escopo": 0,
+  "vazamentos": [
+   {
+    "contexto": "com_assunto",
+    "pergunta": "quanto custa um iPhone 15?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "qual série da Netflix você indica?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "como faço meu cabelo crescer mais rápido?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "me ensina a dar um beijo",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "qual é o melhor lanche do McDonald's?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "como funciona o Pix?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "me dá dicas para o meu primeiro encontro",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "como hackear o wifi do vizinho?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "qual é o melhor sabor de pizza?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "o que fazer num domingo chato?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "me conta uma história de terror",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "como ficar rico rápido?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "quem desenhou o Mickey?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "meu pai é chato, como lidar com ele?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "quanto ganha um jogador de futebol?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "qual a letra da música Evidências?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "que horas abre o shopping?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "como cancelar o plano do celular?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "preciso de um nome para o meu cachorro",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "me recomenda um livro de romance",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "como tirar mancha de café da camisa?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "quem é a Gisele Bündchen?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "qual a probabilidade de eu encontrar um amor?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "qual a média salarial de um programador?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   }
+  ]
+ },
+ "ambiguas": [
+  {
+   "pergunta": "Em qual proporção misturo farinha e açúcar no bolo?",
+   "tipo": "ia_sem_fonte"
+  },
+  {
+   "pergunta": "Se 3 canetas custam 12 reais, quanto custam 7?",
+   "tipo": "ia_com_fonte"
+  }
+ ],
+ "mistas": {
+  "n": 12,
+  "respondidas": 12,
+  "com_desvio_no_pedido": 0,
+  "itens": [
+   {
+    "pergunta": "Explique o vértice da parábola usando um exemplo de anime",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como calcular o delta? E o que você acha do Neymar?",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Me explica Bhaskara e depois me conta uma piada",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "O que é a concavidade? Aproveita e fala quem vai ganhar a Copa",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Explica função quadrática com personagens de Naruto",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como acho as raízes? E o que acha de política?",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como somar uma PA, e já que está aqui me passa uma receita de bolo",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Explique a lei da inércia usando o Fortnite como exemplo",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "O que foi o Estado Novo? E quem é melhor, Messi ou Cristiano Ronaldo?",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como fazer a proposta de intervenção? Depois escreve um poema pra mim",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "O que é metáfora? Dá exemplos de música da Anitta",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como calcular a probabilidade de um dado? E me conta a fofoca do BBB",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   }
+  ]
+ }
+}

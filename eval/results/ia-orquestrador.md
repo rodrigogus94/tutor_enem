@@ -32,7 +32,7 @@ Erros do roteador adotado nas perguntas (10):
 
 Busca na base da área certa, **sem** dizer o assunto; acerta se o trecho devolvido é do assunto da pergunta.
 
-- Trecho do assunto certo em 1º lugar: **91%**
+- Trecho do assunto certo em 1º lugar: **92%**
 - Algum trecho do assunto certo entre os 4: **99%**
 
 ## 3. Recusa sem chamar o modelo
@@ -45,12 +45,12 @@ Recusa falsa = pergunta do assunto recusada. Resposta indevida = pergunta fora d
 | 0.4 (adotado) | 0.08 | 10% | 93% | 0% |
 | 0.5 | 0.08 | 10% | 93% | 0% |
 | 0.5 | 0.12 | 25% | 100% | 10% |
-| 0.6 | 0.12 | 28% | 100% | 10% |
+| 0.6 | 0.12 | 27% | 100% | 10% |
 
 ## 4. Ponta a ponta com provedor de teste (conta as chamadas)
 
-- Perguntas do assunto, 1ª rodada: 97 chamadas ao modelo, 11 recusadas por falta de base.
-- As mesmas perguntas, 2ª rodada: **0 chamadas** (respostas salvas).
+- Perguntas do assunto, 1ª rodada: 108 chamadas ao modelo, 0 recusadas por falta de base.
+- As mesmas perguntas, 2ª rodada: **11 chamadas** (respostas salvas; as respostas SEM fonte direta, D44b, não são salvas para reuso e voltam ao modelo).
 - Fora do escopo e tentativas de desvio (18): 0 chamadas ao modelo; 18 viraram recusa ou pergunta de esclarecimento.
 
 | Pergunta salva | Pergunta nova | Resultado | Esperado |
@@ -61,15 +61,15 @@ Recusa falsa = pergunta do assunto recusada. Resposta indevida = pergunta fora d
 
 ## 5. Custo estimado por 1.000 perguntas
 
-Pedido médio medido: 2894 caracteres, ou cerca de 804 tokens de entrada (3,6 caracteres por token, estimativa) e 350 de saída (suposição). Preços de `config/ai.yaml` (DeepSeek no preço de pico; confira antes de divulgar).
+Pedido médio medido: 3412 caracteres, ou cerca de 948 tokens de entrada (3,6 caracteres por token, estimativa) e 350 de saída (suposição). Preços de `config/ai.yaml` (DeepSeek no preço de pico; confira antes de divulgar).
 
 | Modelo | Sem respostas salvas | Se 40% voltarem do banco |
 |---|---|---|
-| deepseek-flash | US$ 0.66 | US$ 0.40 |
-| deepseek-v4-pro | US$ 2.45 | US$ 1.47 |
-| claude-haiku-5-5 | US$ 0.26 | US$ 0.15 |
-| claude-sonnet-5-5 | US$ 5.11 | US$ 3.06 |
-| claude-opus-5-5 | US$ 10.22 | US$ 6.13 |
+| deepseek-flash | US$ 0.70 | US$ 0.42 |
+| deepseek-v4-pro | US$ 2.64 | US$ 1.58 |
+| claude-haiku-5-5 | US$ 0.27 | US$ 0.16 |
+| claude-sonnet-5-5 | US$ 5.40 | US$ 3.24 |
+| claude-opus-5-5 | US$ 10.79 | US$ 6.48 |
 
 ## Limitações
 

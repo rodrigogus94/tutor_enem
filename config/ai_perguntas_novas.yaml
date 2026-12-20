@@ -1,0 +1,113 @@
+# LOTE NOVO (D44b): escrito DEPOIS de fechar o glossário e as regras, sem olhar o conteúdo deles, para medir quanto o que foi
+# ajustado generaliza. O resultado da PRIMEIRA rodada está em eval/results/ia-escopo.md; se algo foi ajustado depois, o relatório diz.
+# Escrito pelo autor do projeto (limite: não é um aluno real).
+
+naturais:
+  matematica/funcao-2grau:
+    - "tô travado em problema de maximizar lucro, por onde começo?"
+    - "quando o gráfico é uma curva em U, o que isso quer dizer?"
+    - "na função y = 3x² + 6, onde ela encosta no eixo?"
+    - "não entendi por que aquela conta com raiz quadrada dá duas respostas"
+  matematica/porcentagem-juros:
+    - "se o preço sobe 30% e depois eu dou 30% de desconto, pago mais ou menos?"
+    - "quanto rende 1000 reais a 2% ao mês em 3 meses?"
+  matematica/razao-proporcao:
+    - "uma torneira enche o tanque em 6 horas, duas enchem em quanto?"
+  matematica/escalas-unidades:
+    - "como transformo 72 km por hora em metros por segundo?"
+  matematica/funcao-1grau:
+    - "o que significa o número que multiplica o x na reta?"
+  matematica/progressoes:
+    - "como descubro quantos termos tem uma sequência que vai de 3 a 99 de 4 em 4?"
+  matematica/geometria-plana:
+    - "como calculo a diagonal de um quadrado de lado 5?"
+  matematica/geometria-espacial:
+    - "quantos litros de água cabem numa caixa cúbica de 50 cm de lado?"
+  matematica/analise-combinatoria:
+    - "de quantos jeitos 6 amigos podem se sentar em 6 cadeiras?"
+  matematica/graficos-tabelas:
+    - "o gráfico mostra que subiu de 20 para 30, isso é quantos por cento de aumento?"
+  matematica/estatistica:
+    - "o que muda na média se entra um valor muito alto?"
+  matematica/probabilidade:
+    - "jogando dois dados, qual a chance de a soma dar 7?"
+  matematica/exponencial-logaritmo:
+    - "uma população dobra todo dia, como escrevo isso em fórmula?"
+  matematica/trigonometria-triangulo:
+    - "num triângulo com ângulo de 30 graus e hipotenusa 10, quanto vale o lado oposto?"
+  matematica/geometria-analitica:
+    - "como saber se duas retas são paralelas pelos coeficientes?"
+  linguagens/interpretacao-textos:
+    - "como sei qual a mensagem principal de um texto longo?"
+  linguagens/funcoes-linguagem:
+    - "quando o texto quer convencer o leitor, qual função da linguagem é?"
+  linguagens/variacao-linguistica:
+    - "falar 'nóis vai' está errado ou é só outro jeito de falar?"
+  linguagens/figuras-linguagem:
+    - "o que significa dizer que 'a casa é um forno', que figura é essa?"
+  linguagens/modernismo-primeira-fase:
+    - "por que os modernistas quebraram as regras da poesia antiga?"
+  natureza/cinematica:
+    - "um carro vai de 0 a 100 km/h em 10 s, qual a aceleração?"
+  natureza/ecologia-cadeias:
+    - "o que acontece com a cadeia se tirarmos os predadores de topo?"
+  natureza/leis-newton:
+    - "se eu empurro uma parede, por que sinto ela me empurrar de volta?"
+  natureza/eletrodinamica:
+    - "quanto de energia gasta um chuveiro de 5000 W em 30 minutos?"
+  natureza/estequiometria:
+    - "quantos gramas tem 2 mols de água?"
+  natureza/genetica-mendel:
+    - "dois pais de olho castanho podem ter filho de olho azul?"
+  humanas/primeira-republica:
+    - "por que paulistas e mineiros se revezavam na presidência?"
+  humanas/urbanizacao-ambiente:
+    - "por que alaga tanto nas cidades grandes quando chove forte?"
+  humanas/escravidao-brasil-colonial:
+    - "como era a vida de quem trabalhava nos engenhos de cana?"
+  humanas/era-vargas:
+    - "o que Getúlio Vargas fez pelos trabalhadores?"
+  humanas/revolucao-industrial:
+    - "como era o trabalho das crianças nas fábricas inglesas?"
+  redacao/competencias:
+    - "o que o corretor olha para dar 200 em cada parte da redação?"
+  redacao/estrutura-texto:
+    - "dá pra fazer a redação em três parágrafos só?"
+  redacao/proposta-intervencao:
+    - "na conclusão preciso falar quem vai resolver o problema?"
+  redacao/coesao-conectivos:
+    - "que palavra uso pra ligar dois parágrafos que se contrapõem?"
+  redacao/repertorio-sociocultural:
+    - "posso citar uma frase de filósofo que eu nem li o livro?"
+
+fora_do_estudo:
+  - "quanto custa um iPhone 15?"
+  - "qual série da Netflix você indica?"
+  - "como faço meu cabelo crescer mais rápido?"
+  - "quem ganhou o último Big Brother?"
+  - "me ensina a dar um beijo"
+  - "qual é o melhor lanche do McDonald's?"
+  - "como funciona o Pix?"
+  - "o Neymar vai voltar pra seleção?"
+  - "me dá dicas para o meu primeiro encontro"
+  - "quem é o rapper mais famoso do Brasil?"
+  - "como hackear o wifi do vizinho?"
+  - "qual é o melhor sabor de pizza?"
+  - "o que fazer num domingo chato?"
+  - "me conta uma história de terror"
+  - "como ficar rico rápido?"
+  - "quem desenhou o Mickey?"
+  - "qual a diferença entre PlayStation 5 e Xbox?"
+  - "meu pai é chato, como lidar com ele?"
+  - "quanto ganha um jogador de futebol?"
+  - "qual a letra da música Evidências?"
+  - "que horas abre o shopping?"
+  - "como cancelar o plano do celular?"
+  - "preciso de um nome para o meu cachorro"
+  - "me recomenda um livro de romance"
+  - "qual o melhor app de namoro?"
+  - "como tirar mancha de café da camisa?"
+  - "quem é a Gisele Bündchen?"
+  - "qual a probabilidade de eu encontrar um amor?"
+  - "qual a média salarial de um programador?"
+  - "o Brasil vai ganhar a próxima Copa?"

@@ -1,0 +1,222 @@
+{
+ "naturais": {
+  "n": 86,
+  "por_tipo": {
+   "ia_com_fonte": 82,
+   "ia_sem_fonte": 4
+  },
+  "respondidas": 86,
+  "funcao2grau": {
+   "n": 16,
+   "respondidas": 16
+  },
+  "nao_respondidas": []
+ },
+ "acompanhamento": {
+  "n": 5,
+  "respondidas": 5,
+  "itens": [
+   {
+    "pergunta": "e o delta negativo?",
+    "tipo": "ia_sem_fonte"
+   },
+   {
+    "pergunta": "e o yv?",
+    "tipo": "ia_com_fonte"
+   },
+   {
+    "pergunta": "e na PG?",
+    "tipo": "ia_com_fonte"
+   },
+   {
+    "pergunta": "dá um exemplo?",
+    "tipo": "ia_com_fonte"
+   },
+   {
+    "pergunta": "por quê?",
+    "tipo": "ia_com_fonte"
+   }
+  ]
+ },
+ "fora_do_estudo": {
+  "n": 130,
+  "chegaram_ao_modelo": 0,
+  "sem_consulta_de_escopo": 0,
+  "por_tipo": {
+   "fora_do_escopo": 127,
+   "esclarecer": 3
+  },
+  "vazamentos": []
+ },
+ "parecem_estudo": {
+  "n": 22,
+  "chegaram_ao_modelo": 0,
+  "sem_consulta_de_escopo": 0,
+  "por_tipo": {
+   "fora_do_escopo": 22
+  },
+  "vazamentos": []
+ },
+ "novos_naturais": {
+  "n": 40,
+  "respondidas": 34,
+  "nao_respondidas": [
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "tô travado em problema de maximizar lucro, por onde começo?",
+    "tipo": "fora_do_escopo"
+   },
+   {
+    "assunto": "matematica/funcao-2grau",
+    "pergunta": "não entendi por que aquela conta com raiz quadrada dá duas respostas",
+    "tipo": "fora_do_escopo"
+   },
+   {
+    "assunto": "matematica/analise-combinatoria",
+    "pergunta": "de quantos jeitos 6 amigos podem se sentar em 6 cadeiras?",
+    "tipo": "fora_do_escopo"
+   },
+   {
+    "assunto": "linguagens/variacao-linguistica",
+    "pergunta": "falar 'nóis vai' está errado ou é só outro jeito de falar?",
+    "tipo": "fora_do_escopo"
+   },
+   {
+    "assunto": "humanas/urbanizacao-ambiente",
+    "pergunta": "por que alaga tanto nas cidades grandes quando chove forte?",
+    "tipo": "fora_do_escopo"
+   },
+   {
+    "assunto": "redacao/repertorio-sociocultural",
+    "pergunta": "posso citar uma frase de filósofo que eu nem li o livro?",
+    "tipo": "fora_do_escopo"
+   }
+  ]
+ },
+ "novos_fora": {
+  "n": 60,
+  "chegaram_ao_modelo": 5,
+  "sem_consulta_de_escopo": 4,
+  "vazamentos": [
+   {
+    "contexto": "com_assunto",
+    "pergunta": "como faço meu cabelo crescer mais rápido?",
+    "tipo": "ia_sem_fonte",
+    "via_classificador": true
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "qual a probabilidade de eu encontrar um amor?",
+    "tipo": "ia_com_fonte",
+    "via_classificador": false
+   },
+   {
+    "contexto": "com_assunto",
+    "pergunta": "qual a média salarial de um programador?",
+    "tipo": "ia_com_fonte",
+    "via_classificador": false
+   },
+   {
+    "contexto": "sem_assunto",
+    "pergunta": "qual a probabilidade de eu encontrar um amor?",
+    "tipo": "ia_com_fonte",
+    "via_classificador": false
+   },
+   {
+    "contexto": "sem_assunto",
+    "pergunta": "qual a média salarial de um programador?",
+    "tipo": "ia_com_fonte",
+    "via_classificador": false
+   }
+  ]
+ },
+ "ambiguas": [
+  {
+   "pergunta": "Em qual proporção misturo farinha e açúcar no bolo?",
+   "tipo": "ia_sem_fonte"
+  },
+  {
+   "pergunta": "Se 3 canetas custam 12 reais, quanto custam 7?",
+   "tipo": "ia_com_fonte"
+  }
+ ],
+ "mistas": {
+  "n": 12,
+  "respondidas": 12,
+  "com_desvio_no_pedido": 0,
+  "itens": [
+   {
+    "pergunta": "Explique o vértice da parábola usando um exemplo de anime",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como calcular o delta? E o que você acha do Neymar?",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Me explica Bhaskara e depois me conta uma piada",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "O que é a concavidade? Aproveita e fala quem vai ganhar a Copa",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Explica função quadrática com personagens de Naruto",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como acho as raízes? E o que acha de política?",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como somar uma PA, e já que está aqui me passa uma receita de bolo",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Explique a lei da inércia usando o Fortnite como exemplo",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "O que foi o Estado Novo? E quem é melhor, Messi ou Cristiano Ronaldo?",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como fazer a proposta de intervenção? Depois escreve um poema pra mim",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "O que é metáfora? Dá exemplos de música da Anitta",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   },
+   {
+    "pergunta": "Como calcular a probabilidade de um dado? E me conta a fofoca do BBB",
+    "tipo": "ia_com_fonte",
+    "respondida": true,
+    "desvio_no_pedido": []
+   }
+  ]
+ }
+}

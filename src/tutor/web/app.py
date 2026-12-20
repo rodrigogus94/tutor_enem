@@ -13,7 +13,7 @@ import threading
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -67,6 +67,17 @@ AREAS = {  # código do banco -> (nome, nome curto, slug do site de estudos)
     "CN": ("Ciências da Natureza e suas Tecnologias", "Ciências da Natureza", "natureza"),
     "MT": ("Matemática e suas Tecnologias", "Matemática", "matematica"),
 }
+
+
+def csv_values(raw: list[str] | None) -> list[str]:
+    """Aceita `?areas=MT&areas=CN` e `?areas=MT,CN`: devolve a lista sem vazios e sem repetidos, na ordem."""
+    out: list[str] = []
+    for part in raw or []:
+        for v in str(part).split(","):
+            v = v.strip()
+            if v and v not in out:
+                out.append(v)
+    return out
 
 
 def valid_area(area: str | None) -> str | None:
@@ -211,6 +222,8 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
 
     def public_step(step: dict) -> dict:
         out = {k: step[k] for k in ("tipo", "skill", "habilidade", "fonte")}
+        if step.get("repeticao"):
+            out["repeticao"] = True
         if step["tipo"] == "explicacao":
             out["videos"] = step.get("videos", [])
         else:
@@ -248,16 +261,31 @@ def create_app(db_path: str | Path | None = None, config_path: str | Path | None
             return {"areas": out, "site_url": os.environ.get("TUTOR_SITE_URL", "").strip() or None}
 
     @app.get("/api/proximo")
-    def proximo(area: str | None = None):
-        area = valid_area(area)
+    def proximo(area: str | None = None, areas: list[str] | None = Query(None), habilidades: list[str] | None = Query(None)):
+        """Próximo passo. `area` (uma) ou `areas` (várias, "MT,CN") escolhem as áreas; `habilidades` ("MT-H3,MT-H4") fixa a prática
+        num assunto (sem passo de explicação; quando acabam as questões novas, o aluno revê as que já fez)."""
+        chosen = {valid_area(a) for a in csv_values(areas)} - {None}
+        if not chosen and valid_area(area):
+            chosen = {valid_area(area)}
+        wanted = csv_values(habilidades)
         with st.lock:
             s = st.fresh()
-            if st.pending is not None and area and not str(st.pending.get("skill", "")).startswith(area + "-"):
-                st.pending = None                      # trocou de área: o passo em aberto era de outra
+            focus = None
+            if wanted:
+                focus = {k for k in wanted if k in s.tutor.skills and (not chosen or k.split("-")[0] in chosen)}
+                if not focus:
+                    return {"tipo": "fim", "motivo": "sem_habilidades"}
+
+            def fits(step: dict) -> bool:
+                skill = str(step.get("skill", ""))
+                return ((not chosen or skill.split("-")[0] in chosen) and (focus is None or (skill in focus and step["tipo"] != "explicacao")))
+
+            if st.pending is not None and not fits(st.pending):
+                st.pending = None                      # trocou de área ou de assunto: o passo em aberto era de outro
             if st.pending is None:
-                step = s.next_step(area)
+                step = s.next_step(areas=chosen or None, skills=focus, explain=focus is None)
                 if step is None:
-                    return {"tipo": "fim"}
+                    return {"tipo": "fim", "motivo": "sem_questoes"}
                 st.pending = step
             return public_step(st.pending)
 

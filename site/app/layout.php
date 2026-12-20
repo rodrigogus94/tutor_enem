@@ -153,8 +153,8 @@ function abrir_app(string $titulo, string $ativo): void
         'calendario' => [u('calendario.php'), 'Calendário'],
         'biblioteca' => [u('biblioteca.php'), 'Biblioteca de aulas'],
     ];
-    if (aluno_unico() && trim((string) config('app_url')) !== '') {          // só no uso local: na hospedagem pública o app de questões não está no ar
-        $itens['questoes'] = [(string) config('app_url'), 'Questões (app)'];
+    if (questoes_disponiveis()) {          // só no uso local: na hospedagem pública o app de questões não está no ar
+        $itens['questoes'] = [u('questoes.php'), 'Questões'];
     }
     if ($continuar !== null) {
         $itens['aula'] = [u('aula.php?id=' . (int) $continuar['id']), 'Continuar estudando'];
@@ -194,7 +194,7 @@ function abrir_app(string $titulo, string $ativo): void
     <div class="app__topo-in">
 {$logo}
       <details class="menu-movel">
-        <summary>Menu</summary>
+        <summary><svg class="menu-movel__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></svg><span class="so-leitor">Menu</span></summary>
         <nav aria-label="Principal (celular)"><ul>{$nav}</ul></nav>
       </details>
       <div class="app__topo-dir">{$tema}{$quem}</div>

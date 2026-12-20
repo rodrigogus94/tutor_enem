@@ -12,7 +12,7 @@ Cada vídeo pertence a **um assunto** e a área da aula é sempre a área desse 
 ## O que o site tem e o que não tem
 - **Tem:** 5 áreas, 36 assuntos, 72 videoaulas, um texto de apoio detalhado por assunto, 30 habilidades de Matemática, progresso do aluno (Nova, Em andamento, Concluída), painel, biblioteca com busca e filtros por área e assunto, administração de aulas e assuntos.
 - **Os 42 primeiros vídeos foram assistidos e aprovados pelo Rodrigo em 18/12/2026** (cada um trata do assunto em que está); **os 30 acrescentados em 19/12/2026 ainda não foram revisados** e aparecem como "sugeridos". Os textos de apoio dos assuntos foram escritos para o projeto e também não passaram por um professor. Eles foram escolhidos por busca, conferidos pela consulta oEmbed do YouTube (existem e permitem incorporar) e depois assistidos. **Não** passaram por um professor, e a duração não foi anotada. A aula mostra o canal e o chip "Revisada"; um vídeo novo cadastrado no admin nasce como "Vídeo sugerido, ainda não revisado" até alguém marcá-lo (`revisada: true` + `revisado_por` no arquivo de conteúdo, ou a caixa no admin).
-- **Durações ainda não foram anotadas** (aparecem como "duração não informada"): nenhuma foi inventada. Para preencher, ponha `duracao_min` no arquivo de conteúdo.
+- **Durações ainda não foram anotadas** (a tela mostra apenas "videoaula" no lugar do tempo): nenhuma foi inventada. Para preencher, ponha `duracao_min` no arquivo de conteúdo.
 - **A ligação assunto → habilidade é uma sugestão** deste projeto, ainda não conferida por professor. O texto das habilidades é o da Matriz de Referência do Enem (Inep/MEC), citado com a fonte.
 - **Não tem dados fictícios.** Matemática é a única área com habilidades da Matriz importadas; Linguagens, Natureza e Humanas têm poucos assuntos, só como ponto de partida.
 - Os vídeos tocam pelo player oficial (`youtube-nocookie.com`). Nada é baixado nem copiado; só o código de 11 caracteres é guardado.
@@ -136,3 +136,8 @@ Depois de mudar `config/site_conteudo.yaml` ou os textos em `config/site_textos/
 
 ## Requisitos do PHP e tema
 PHP 8.2 ou mais novo com as extensões `pdo_sqlite`, `sqlite3`, `mbstring` (já ativa no PHP do winget; as duas primeiras entram com `-d extension=...`, como nos comandos acima) e, para o login com o Google e o envio de e-mail, `curl` e `openssl`. O botão de **modo claro/escuro** lembra a escolha só no navegador; sem escolha, segue o tema do sistema.
+
+## Questões dentro do estudo (só no uso local)
+
+- `questoes.php` (item **Questões** do menu): escolha de áreas (várias) e de assuntos; abre o app de questões em prática dirigida.
+- Na aula, o cartão **E agora?** leva a 5 questões do assunto ou à próxima aula. O mapa assunto → habilidades é `app/pratica_assuntos.json` (gerado de `config/pratica_assuntos.yaml` por `scripts/export_pratica_assuntos.py`). Some quando o aluno único está desligado ou o app não está configurado (hospedagem pública).

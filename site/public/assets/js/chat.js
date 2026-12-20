@@ -62,7 +62,21 @@
   msgs.querySelectorAll('.chat__msg--ia[data-mensagem]').forEach((m) => util(m, m.dataset.mensagem));
 
   const mostrarResposta = (j) => {
-    const itens = [...paragrafos(j.resposta || j.erro || '')];
+    // Perguntas de exemplo do assunto, quando o chat recusa ou não achou base: viram botões que preenchem o campo (o texto já traz a mesma linha).
+    const sugestoes = Array.isArray(j.sugestoes) ? j.sugestoes.filter((s) => typeof s === 'string' && s.trim()).slice(0, 3) : [];
+    let texto = String(j.resposta || j.erro || '');
+    if (sugestoes.length) texto = texto.replace(/\n+Tente assim:[\s\S]*$/, '');
+    const itens = [...paragrafos(texto)];
+    if (sugestoes.length) {
+      const s = document.createElement('p'); s.className = 'chat__sugestoes';
+      const t = document.createElement('span'); t.textContent = 'Tente assim: '; s.append(t);
+      sugestoes.forEach((q) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = q;
+        b.addEventListener('click', () => { campo.value = q; campo.focus(); });
+        s.append(b, ' ');
+      });
+      itens.push(s);
+    }
     if (j.tipo === 'esclarecer' && Array.isArray(j.opcoes)) {
       const l = document.createElement('p'); l.textContent = 'Assuntos possíveis: ' + j.opcoes.map((o) => o.nome).join('; ') + '. Abra a aula do assunto e pergunte de novo.'; itens.push(l);
     }

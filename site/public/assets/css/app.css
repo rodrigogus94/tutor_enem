@@ -87,9 +87,24 @@ progress::-moz-progress-bar { background: var(--marca-600); border-radius: 999px
 .app__rodape p { margin: 0; }
 .app__lateral { display: none; }
 
-.menu-movel { order: 3; inline-size: 100%; }
-.menu-movel summary { display: inline-flex; align-items: center; min-block-size: var(--alvo-toque); padding-inline: var(--esp-4); border: 2px solid var(--borda-controle); border-radius: var(--raio); font-weight: 700; cursor: pointer; }
-.menu-movel ul { list-style: none; margin: var(--esp-2) 0 0; padding: var(--esp-2); background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); }
+.menu-movel { order: 3; position: relative; }
+.menu-movel summary { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--alvo-toque); block-size: var(--alvo-toque); padding: 0; border: 2px solid var(--borda-controle); border-radius: var(--raio); color: var(--tinta-900); list-style: none; cursor: pointer; }
+.menu-movel summary::-webkit-details-marker { display: none; }
+.menu-movel summary:hover { background: var(--marca-100); }
+.menu-movel__icone { inline-size: 1.5rem; block-size: 1.5rem; }
+.menu-movel__icone line { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease, opacity 0.2s ease; }
+.menu-movel[open] .menu-movel__icone .l1 { transform: translateY(5px) rotate(45deg); }
+.menu-movel[open] .menu-movel__icone .l2 { opacity: 0; }
+.menu-movel[open] .menu-movel__icone .l3 { transform: translateY(-5px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .menu-movel__icone line { transition: none; } }
+.menu-movel nav { position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + var(--esp-2)); z-index: 20; min-inline-size: 15rem; }
+.menu-movel ul { list-style: none; margin: 0; padding: var(--esp-2); background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra-2); }
+/* No celular o botão sanduíche fica sempre no canto superior direito; o que não cabe (nome, "Sair") quebra de linha ao lado, nunca empurra o botão para baixo. */
+.app__topo-in { flex-wrap: nowrap; align-items: flex-start; }
+.app__topo-in .app__topo-dir { flex: 1 1 auto; justify-content: flex-end; min-inline-size: 0; }
+.app__topo-in .logo { flex: none; white-space: nowrap; }
+.menu-movel nav { inset-inline-end: 0; }
+@media (min-width: 64rem) { .app__topo-in { flex-wrap: wrap; align-items: center; } .app__topo-in .app__topo-dir { flex: 0 1 auto; } }
 .menu-movel a { display: flex; align-items: center; min-block-size: var(--alvo-toque); padding-inline: var(--esp-3); border-radius: var(--raio-sm); color: var(--tinta-900); text-decoration: none; font-weight: 600; }
 .menu-movel a[aria-current="page"] { background: var(--destaque-400); }
 
@@ -141,6 +156,18 @@ progress::-moz-progress-bar { background: var(--marca-600); border-radius: 999px
 .aula { display: grid; gap: var(--esp-6); }
 .aula__principal { min-inline-size: 0; }
 .aula__principal h1 { font-size: var(--texto-3xl); }
+.aula__fixar { margin-block: var(--esp-5); padding: var(--esp-4); background: var(--marca-100); border: 1px solid var(--marca-600); border-radius: var(--raio-lg); }
+.aula__fixar h2 { margin-block: 0 var(--esp-2); font-size: var(--texto-lg); }
+.aula__fixar p { margin-block: 0 var(--esp-3); }
+.aula__fixar-acoes { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-block-end: var(--esp-3); }
+.form-questoes fieldset { border: 0; margin: 0 0 var(--esp-3); padding: 0; display: grid; gap: var(--esp-2); }
+.form-questoes legend { font-weight: 700; margin-block-end: var(--esp-2); padding: 0; }
+.opcao { display: flex; align-items: center; gap: var(--esp-3); min-block-size: var(--alvo-toque); padding-inline: var(--esp-3); border: 1px solid var(--borda-controle); border-radius: var(--raio); background: var(--branco); cursor: pointer; }
+.opcao input { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--marca-600); }
+.assuntos-grupo { margin-block: var(--esp-3); border: 1px solid var(--borda); border-radius: var(--raio); background: var(--branco); }
+.assuntos-grupo > summary { min-block-size: var(--alvo-toque); display: flex; align-items: center; padding-inline: var(--esp-4); font-weight: 700; cursor: pointer; }
+.assuntos-lista { list-style: none; margin: 0; padding: 0 var(--esp-4) var(--esp-3); display: grid; gap: var(--esp-2); }
+.assuntos-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); padding-block: var(--esp-2); border-block-start: 1px solid var(--borda); }
 .aula__acoes { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-block: var(--esp-4); }
 .aula__lista { min-inline-size: 0; }
 .aula__lista-titulo { font-size: var(--texto-lg); }
@@ -335,6 +362,9 @@ html[data-tema="escuro"] .tema-btn .tema-btn__lua { display: none; }
 .chat__fontes { font-size: 0.8rem; color: var(--tinta-700); }
 .chat__fontes summary { cursor: pointer; }
 .chat__util button { min-block-size: 2rem; padding-inline: var(--esp-2); border: 1px solid var(--borda-controle); border-radius: 999px; background: var(--branco); color: var(--tinta-900); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.chat__sugestoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); align-items: center; font-size: 0.85rem; }
+.chat__sugestoes button { min-block-size: var(--alvo-toque); padding: var(--esp-1) var(--esp-3); border: 1px solid var(--borda-controle); border-radius: var(--raio); background: var(--branco); color: var(--tinta-900); font: inherit; font-size: 0.85rem; text-align: start; cursor: pointer; }
+.chat__sugestoes button:hover { background: var(--marca-100); }
 .chat__util button[aria-pressed="true"] { background: var(--tinta-900); color: var(--branco); }
 .chat__vazio, .chat__aviso { margin: 0; padding: var(--esp-3); font-size: var(--texto-sm); color: var(--tinta-700); }
 .chat__consent { padding: var(--esp-2) var(--esp-3); border-block-start: 1px solid var(--borda); font-size: var(--texto-sm); }
