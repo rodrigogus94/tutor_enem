@@ -2,7 +2,7 @@
 
 Uso:
   TUTOR_ENABLE_PROVIDERS=1 DEEPSEEK_API_KEY=... python scripts/generate_explanations.py \\
-      --provider deepseek --limit 20 --confirmo-envio
+      --provider deepseek --limit 20 --confirmo-envio [--areas MT,CN,CH,LC]
 
 ATENÇÃO: isto ENVIA o texto de questões do Inep ao provedor escolhido (nenhum dado do aluno).
 A licença das provas ainda está "A CONFIRMAR" (FONTES.md); por isso o envio exige --confirmo-envio.
@@ -28,6 +28,7 @@ def main() -> None:
     ap.add_argument("--config", default=str(ROOT / "config/provedores.yaml"))
     ap.add_argument("--provider", required=True)
     ap.add_argument("--limit", type=int, default=10, help="quantas questões tentar nesta execução")
+    ap.add_argument("--areas", default="", help="só estas áreas (MT, CN, CH, LC, separadas por vírgula); vazio = todas")
     ap.add_argument("--confirmo-envio", action="store_true",
                     help="confirmo enviar o texto de questões do Inep ao provedor (ignorado para modelo local)")
     args = ap.parse_args()
@@ -44,7 +45,8 @@ def main() -> None:
         raise SystemExit(f"Recusado: {e}")
     conn = db.connect(args.db)
     db.init_db(conn)
-    report = generation.run(conn, provider, datetime.now(), limit=args.limit)
+    areas = [x.strip().upper() for x in args.areas.split(",") if x.strip()] or None
+    report = generation.run(conn, provider, datetime.now(), limit=args.limit, areas=areas)
     print(json.dumps(report["contagem"], ensure_ascii=False, indent=2))
     for d in report["detalhes"]:
         if d["status"] in ("rejeitada", "erro_provedor"):

@@ -137,6 +137,41 @@ $nomeArea = fn (string $a): string => PRATICA_AREAS[$a] ?? $a;
       <div class="aviso <?= $resp['acertou'] ? 'aviso--sucesso' : 'aviso--atencao' ?>" role="status">
         <p><strong><?= $resp['acertou'] ? 'Correto!' : 'Você marcou ' . h($resp['marcada']) . '.' ?></strong> O gabarito é <strong><?= h($resp['gabarito']) ?></strong>.</p>
       </div>
+      <?php $fb = pratica_feedback($id);
+      if ($fb !== null): ?>
+      <section class="pratica__feedback" aria-labelledby="t-fb">
+        <?php if ($fb['erraram'] !== null): ?>
+        <h3 id="t-fb">Como foi para quem fez a prova</h3>
+        <p><label for="barra-erro"><strong><?= $fb['erraram'] ?>%</strong> dos candidatos erraram esta questão.</label></p>
+        <progress id="barra-erro" class="pratica__barra pratica__barra--erro" max="100" value="<?= $fb['erraram'] ?>"><?= $fb['erraram'] ?>%</progress>
+        <?php if ($fb['distribuicao'] !== []): ?>
+        <ul class="pratica__dist" aria-label="Percentual de candidatos que marcou cada alternativa">
+          <?php foreach ($fb['distribuicao'] as $L => $v): ?>
+            <li class="<?= $L === $resp['gabarito'] ? 'pratica__dist--certa' : ($L === $resp['marcada'] ? 'pratica__dist--errada' : '') ?>">
+              <span class="pratica__dist-letra"><?= h($L) ?></span>
+              <progress class="pratica__barra" max="100" value="<?= h((string) $v) ?>"><?= h((string) $v) ?>%</progress>
+              <span class="pratica__dist-pct"><?= h(number_format($v, 1, ',', '')) ?>%</span>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+        <?php if (!$resp['acertou'] && isset($fb['distribuicao'][$resp['marcada']])): ?>
+          <p class="meta"><?= h(number_format($fb['distribuicao'][$resp['marcada']], 1, ',', '')) ?>% dos candidatos também marcaram a alternativa <?= h($resp['marcada']) ?>.</p>
+        <?php endif; ?>
+        <?php else: ?>
+        <h3 id="t-fb">Explicação</h3>
+        <?php endif; ?>
+        <?php if ($fb['explicacao'] !== null || ($fb['explicacoes_erradas'][$resp['marcada']] ?? null) !== null): ?>
+          <h3>Por que a resposta correta é a <?= h($resp['gabarito']) ?></h3>
+          <?php if ($fb['explicacao'] !== null): ?><p><?= nl2br(h($fb['explicacao'])) ?></p><?php endif; ?>
+          <?php if (!$resp['acertou'] && isset($fb['explicacoes_erradas'][$resp['marcada']])): ?>
+            <p><strong>Sobre a alternativa <?= h($resp['marcada']) ?>:</strong> <?= nl2br(h($fb['explicacoes_erradas'][$resp['marcada']])) ?></p>
+          <?php endif; ?>
+          <?php if ($fb['rotulo'] !== null): ?><p class="meta"><?= h($fb['rotulo']) ?></p><?php endif; ?>
+        <?php endif; ?>
+        <?php if ($fb['erraram'] !== null): ?><p class="meta">Percentuais calculados com os participantes da prova do Enem (microdados do Inep).</p><?php endif; ?>
+      </section>
+      <?php endif; ?>
       <p class="meta">Habilidade avaliada: <?= h((string) $q['habilidade']) ?>. <?= h((string) $q['habilidade_descricao']) ?></p>
       <p class="meta">Fonte: prova do Enem <?= (int) $q['ano'] ?> (Inep)<?php if (!empty($q['link_prova'])): ?>. <a href="<?= h($q['link_prova']) ?>" rel="noopener noreferrer" target="_blank">Abrir a prova original no site do Inep</a><?php endif; ?>.</p>
       <form method="post" action="<?= h(u('praticar.php')) ?>"><?= csrf_campo() ?><input type="hidden" name="acao" value="proxima">

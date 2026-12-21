@@ -21,9 +21,19 @@ from tutor import db
 from tutor.providers import Provider, ProviderError
 
 LETTERS = "ABCDE"
-SYSTEM = ("Você é um professor de Matemática do ensino médio. Explique em português do Brasil, "
-          "de forma curta e correta. Use SOMENTE o enunciado, as alternativas, o gabarito oficial e a "
-          "habilidade informados. Responda apenas com JSON.")
+AREA_PROFESSOR = {"MT": "Matemática", "CN": "Ciências da Natureza (Física, Química e Biologia)",
+                  "CH": "Ciências Humanas (História, Geografia, Filosofia e Sociologia)",
+                  "LC": "Linguagens, Códigos e suas Tecnologias (Língua Portuguesa, literatura, artes e língua estrangeira)"}
+
+
+def system_for(area: str | None) -> str:
+    """Instrução de sistema pela área da questão (Matemática se a área for desconhecida)."""
+    return (f"Você é um professor de {AREA_PROFESSOR.get(area or 'MT', 'Matemática')} do ensino médio. Explique em português do Brasil, "
+            "de forma curta e correta. Use SOMENTE o enunciado, as alternativas, o gabarito oficial e a "
+            "habilidade informados. Responda apenas com JSON.")
+
+
+SYSTEM = system_for("MT")
 _FIGURE = re.compile(r"(?i)\b(figura|gr[aá]fico|tabela|imagem|mapa|esquema|planta|ilustra)")
 _MIN_STEM = 60
 
@@ -106,7 +116,7 @@ def generate_for_item(conn: sqlite3.Connection, provider: Provider, item_id: int
         return {"item_id": item_id, "status": "pulada", "motivo": why}
     prompt = build_prompt(it["enunciado"], alts, it["gabarito"], f"{it['codigo']}: {it['hab']}")
     try:
-        raw = provider.generate(prompt, system=SYSTEM, max_tokens=1500)
+        raw = provider.generate(prompt, system=system_for(it["area"]), max_tokens=1500)
         parsed = parse_response(raw)
     except ProviderError as e:
         return {"item_id": item_id, "status": "erro_provedor", "motivo": str(e)}
@@ -133,15 +143,26 @@ def generate_for_item(conn: sqlite3.Connection, provider: Provider, item_id: int
 
 
 def run(conn: sqlite3.Connection, provider: Provider, now: datetime, limit: int | None = None,
-        item_ids: list[int] | None = None) -> dict:
-    ids = item_ids or [r[0] for r in conn.execute("SELECT id FROM items ORDER BY ano DESC, numero_questao")]
+        item_ids: list[int] | None = None, areas: list[str] | None = None) -> dict:
+    if item_ids:
+        ids = item_ids
+    elif areas:
+        marks = ",".join("?" for _ in areas)
+        ids = [r[0] for r in conn.execute(f"SELECT id FROM items WHERE area IN ({marks}) ORDER BY ano DESC, numero_questao", areas)]
+    else:
+        ids = [r[0] for r in conn.execute("SELECT id FROM items ORDER BY ano DESC, numero_questao")]
     counts: dict[str, int] = {}
     details = []
     tried = 0
+    seguidos = 0                                   # erros seguidos do provedor (chave errada, sem saldo, fora do ar)
     for i in ids:
         res = generate_for_item(conn, provider, i, now)
         counts[res["status"]] = counts.get(res["status"], 0) + 1
         details.append(res)
+        seguidos = seguidos + 1 if res["status"] == "erro_provedor" else 0
+        if seguidos >= 3:                          # não insiste em centenas de pedidos que vão falhar do mesmo jeito
+            counts["interrompido_por_erros_do_provedor"] = 1
+            break
         if res["status"] in ("gerada", "rejeitada", "erro_provedor"):
             tried += 1
         if limit is not None and tried >= limit:

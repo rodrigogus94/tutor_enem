@@ -31,7 +31,7 @@ Documento de consulta que acompanha o anexo da apresentação. Cada seção resu
 - Provas e gabaritos impressos do Inep (PDF), Dia 1 (Linguagens e Humanas) e Dia 2 (Natureza e Matemática), 2020 a 2025.
 - Tabela ITENS_PROVA dos microdados: habilidade oficial, gabarito e parâmetros TRI de cada item; lida por leitura parcial do ZIP (HTTP Range), sem baixar 1,7 GB.
 - Matriz de Referência: 120 habilidades (H1 a H30 por área). Edital do Enem 2023: tempos e formato.
-- Taxa de acerto e distribuição das alternativas dos participantes, lidas em fluxo dos microdados (só Matemática).
+- Taxa de acerto e distribuição das alternativas dos participantes, lidas em fluxo dos microdados (2020 a 2025, nas quatro áreas).
 - Cada arquivo baixado tem o hash sha256 registrado em FONTES.md.
 
 ### Importação com trava
@@ -272,7 +272,7 @@ Documento de consulta que acompanha o anexo da apresentação. Cada seção resu
 
 - FastAPI local com uma página de HTML e JavaScript puros (sem CDN, sem HTMX), no mesmo visual do site: tokens, componentes, menu lateral e tema.
 - Estudar com filtro por área; Plano de 7 dias recalculado; Domínio agrupado por área; Buscar com fonte; Redação; Provão por área.
-- Feedback com gabarito, habilidade, fonte, distribuição das alternativas dos participantes e domínio estimado (acerto nacional só em Matemática).
+- Feedback com gabarito, habilidade, fonte, distribuição das alternativas dos participantes e domínio estimado (acerto nacional nas quatro áreas).
 - Busca em SQLite FTS5 que recusa a resposta quando não há base.
 - Redação em três camadas: contagem de linhas e alerta de cópia, autoavaliação pelos critérios da Cartilha e leitura por IA só com provedor validado contra redações com nota oficial.
 
@@ -285,7 +285,7 @@ Documento de consulta que acompanha o anexo da apresentação. Cada seção resu
 - Modo demonstração: banco copiado para a memória, perfil de exemplo, nada gravado; modo sem imagens de provas (licença em aberto).
 - Explicação do erro por IA nas quatro áreas, escolhendo o assunto do site da área da questão.
 
-**Notas.** O motor, a agenda e o provão são os mesmos para as quatro áreas; o provão guarda a área em cada prova (coluna area em mock_exams, com migração automática de bancos antigos). O lançador define TUTOR_SITE_URL para o menu levar de volta ao site, e o site define TUTOR_APP_URL para levar ao app. Limites ditos: pré-requisitos, vídeos curados e taxa de acerto nacional só existem para Matemática, e o plano e a prontidão do provão usam limiares calibrados só com Matemática.
+**Notas.** O motor, a agenda e o provão são os mesmos para as quatro áreas; o provão guarda a área em cada prova (coluna area em mock_exams, com migração automática de bancos antigos). O lançador define TUTOR_SITE_URL para o menu levar de volta ao site, e o site define TUTOR_APP_URL para levar ao app. Limites ditos: pré-requisitos e vídeos curados só existem para Matemática, e o plano e a prontidão do provão usam limiares calibrados só com Matemática.
 
 ## Tecnologias usadas
 *Tecnologias*

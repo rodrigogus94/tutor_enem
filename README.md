@@ -2,7 +2,7 @@
 
 Tutor individual para o Enem, com questões oficiais de **Linguagens, Ciências Humanas, Ciências da Natureza e Matemática** (2020 a 2025). Acompanha o aluno por habilidade da Matriz de Referência, aumenta a dificuldade de forma gradual, organiza uma agenda de 7 dias, aplica provões e só mostra conteúdo com **fonte citada**. Funciona **offline**, sem GPU e sem IA generativa. Recursos de IA e internet são opcionais e ficam desligados por padrão.
 
-> **Estado (Fatia 6 de 6, com pendências suas):** motor, sessão, agenda, provão, busca, interface web, modo demonstração, interface de provedores e geração na montagem estão prontos e testados (588 testes). O relatório final com números está em `projeto/08-relatorios/relatorio-final.md`; faltam a demo hospedada e o vídeo (dependem de licença, hospedagem e gravação). Itens que dependem de pessoa e ainda estão abertos (licença das provas, curadoria de vídeos, pré-requisitos, revisão de textos gerados) estão em `projeto/00-gestao/pendencias.md`. Só a área de Matemática foi construída. A redação tem as três camadas (com os critérios e as orientações da Cartilha do Inep; os manuais dos corretores têm aviso de sigilo e não são usados), mas a correção por IA nunca foi executada com modelo real.
+> **Estado (Fatia 6 de 6, com pendências suas):** motor, sessão, agenda, provão, busca, interface web, modo demonstração, interface de provedores e geração na montagem estão prontos e testados (contagem de testes na tabela abaixo). O relatório final com números está em `projeto/08-relatorios/relatorio-final.md`; faltam a demo hospedada e o vídeo (dependem de licença, hospedagem e gravação). Itens que dependem de pessoa e ainda estão abertos (licença das provas, curadoria de vídeos, pré-requisitos, revisão de textos gerados) estão em `projeto/00-gestao/pendencias.md`. As quatro áreas de questões estão importadas (D41); pré-requisitos e vídeos curados só existem para Matemática. A redação tem as três camadas (com os critérios e as orientações da Cartilha do Inep; os manuais dos corretores têm aviso de sigilo e não são usados), mas a correção por IA nunca foi executada com modelo real.
 
 **Privacidade e segurança:** o app é local e offline; a API só aceita a própria máquina e recusa envios vindos de outros sites, e a página roda sem script em linha (D28). Não há telemetria e nenhum dado sai do seu computador. Provedores de geração só ligam se você mandar (`TUTOR_ENABLE_PROVIDERS=1`), a chave fica só em variável de ambiente e texto do aluno nunca vai a uma API sem o seu consentimento. Há testes que comprovam que a sessão, o provão e a interface funcionam sem acesso à rede.
 
@@ -127,6 +127,23 @@ python scripts/generate_explanations.py --provider deepseek --limit 20 --confirm
 ```
 Isto envia o texto de questões do Inep ao provedor (nenhum dado do aluno); com `ollama` local nada sai da máquina. O que o modelo disser que contradiz o gabarito oficial é descartado.
 
+### Porcentagem de erro e explicação do erro no site (quatro áreas)
+
+Depois que o aluno responde uma questão no site, aparecem a barra com a % de participantes do Enem que erraram, a distribuição por alternativa e, quando existe, a explicação do erro. A leitura dos microdados e a geração rodam no seu computador; a hospedagem só guarda e mostra.
+
+```bash
+# 1) % de acerto e distribuição (microdados do Inep: cerca de 400 MB por ano, lidos em fluxo do ZIP remoto)
+python scripts/fetch_results.py --year 2023 --areas todas        # repita para 2020 a 2025; confere o gabarito e para se não bater
+# 2) explicações (envia o texto de questões do Inep ao provedor, só com a sua confirmação)
+set TUTOR_ENABLE_PROVIDERS=1 & set DEEPSEEK_API_KEY=...          # Windows; a chave só no ambiente
+python scripts/generate_explanations.py --provider deepseek --areas MT,CN,CH,LC --limit 500 --confirmo-envio
+# 3) arquivo para o site
+python scripts/exportar_feedback_questoes.py                     # gera feedback_questoes.json
+# 4) na hospedagem: envie o JSON para database/ e rode
+php database/carregar-feedback.php                               # grava na tabela questoes_feedback
+```
+A explicação só é gravada se concordar com o gabarito oficial e sai com o rótulo "gerada por IA, não revisada". Questões sem texto utilizável (figuras) ficam só com a barra. Uma nova rodada do passo 2 tenta apenas o que ainda falta.
+
 ## Estrutura
 
 - `src/tutor/engine/`: Elo, BKT, SM-2, política e tutor adaptativo
@@ -146,7 +163,7 @@ Isto envia o texto de questões do Inep ao provedor (nenhum dado do aluno); com 
 
 ## Limitações honestas
 
-- Quatro áreas de questões (D41), mas **pré-requisitos, vídeos curados, taxa de acerto nacional e distribuição das alternativas só existem para Matemática**; em Linguagens ficam de fora as 5 questões de língua estrangeira de cada ano. O provão é de **uma área por vez** (45 questões, 150 min, proporcional ao Edital 2023), não um dia inteiro.
+- Quatro áreas de questões (D41), mas **pré-requisitos e vídeos curados só existem para Matemática**; a taxa de acerto nacional e a distribuição das alternativas existem para as quatro áreas (microdados do Inep, 2020 a 2025); em Linguagens ficam de fora as 5 questões de língua estrangeira de cada ano. O provão é de **uma área por vez** (45 questões, 150 min, proporcional ao Edital 2023), não um dia inteiro.
 - A nota do provão é a porcentagem de acertos; a nota TRI do Inep não é reproduzível e não é estimada.
 - A nota de redação por IA só aparece para provedor validado contra redações com nota oficial, e nenhum foi validado.
 - A licença das provas do Inep está "A CONFIRMAR": o repositório público não deve conter PDFs, imagens nem o banco.

@@ -230,6 +230,46 @@ function pratica_questao(int $id, bool $comGabarito = false): ?array
     return $q;
 }
 
+/**
+ * O que só aparece DEPOIS de responder: quantos candidatos do Enem erraram a questão e como se distribuíram pelas alternativas (dados do Inep),
+ * mais a explicação do erro, quando existir. Vem da tabela `questoes_feedback` (carregada por database/carregar-feedback.php); sem a tabela
+ * ou sem a linha da questão devolve null e a tela segue como antes. Revela o gabarito de forma indireta, por isso nunca vai na tela da pergunta.
+ * @return array{erraram:?int, distribuicao:array<string,float>, explicacao:?string, rotulo:?string, explicacoes_erradas:array<string,string>}|null
+ */
+function pratica_feedback(int $id): ?array
+{
+    try {
+        $st = db()->prepare('SELECT taxa_acerto, distribuicao, explicacao, rotulo, explicacoes_erradas FROM questoes_feedback WHERE questao_id = :i');
+        $st->execute([':i' => $id]);
+        $r = $st->fetch();
+    } catch (Throwable $e) {
+        return null;
+    }
+    if (!$r) {
+        return null;
+    }
+    $dist = [];
+    foreach ((array) json_decode((string) $r['distribuicao'], true) as $letra => $v) {
+        if (in_array($letra, ['A', 'B', 'C', 'D', 'E'], true) && is_numeric($v)) {
+            $dist[$letra] = (float) $v;
+        }
+    }
+    $erradas = [];
+    foreach ((array) json_decode((string) $r['explicacoes_erradas'], true) as $letra => $t) {
+        if (in_array($letra, ['A', 'B', 'C', 'D', 'E'], true) && is_string($t) && trim($t) !== '') {
+            $erradas[$letra] = $t;
+        }
+    }
+    $expl = is_string($r['explicacao']) && trim($r['explicacao']) !== '' ? $r['explicacao'] : null;
+    $rot = is_string($r['rotulo']) && trim($r['rotulo']) !== '' ? $r['rotulo'] : null;
+    $erraram = $r['taxa_acerto'] === null ? null : (int) round((1 - min(1.0, max(0.0, (float) $r['taxa_acerto']))) * 100);
+    if ($erraram === null && $expl === null) {
+        return null;                              // a linha existe, mas sem nada para mostrar
+    }
+    return ['erraram' => $erraram, 'distribuicao' => $dist,
+            'explicacao' => $expl, 'rotulo' => $rot, 'explicacoes_erradas' => $erradas];
+}
+
 /** Grava a resposta e devolve [acertou, gabarito]. null se a questão não existir ou a alternativa for inválida. */
 function pratica_registrar(int $uid, int $questaoId, string $marcada): ?array
 {

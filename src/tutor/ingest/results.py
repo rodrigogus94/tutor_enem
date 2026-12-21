@@ -4,8 +4,8 @@ Os microdados trazem, por participante presente, a prova realizada (CO_PROVA_MT)
 (TX_RESPOSTAS_MT: A a E, `*` = dupla marcação, `.` = em branco; Dicionário dos Microdados 2023).
 Só os totais por prova e posição são guardados; nenhum dado de participante é gravado.
 
-Definições usadas (iguais em todos os anos):
-- participante = TP_PRESENCA_MT == 1 (presente na prova) que fez a prova (CO_PROVA_MT) importada;
+Definições usadas (iguais em todos os anos e áreas):
+- participante = TP_PRESENCA_<área> == 1 (presente na prova) que fez a prova (CO_PROVA_<área>) importada;
 - taxa de acerto = acertos ÷ participantes (em branco e dupla marcação contam como erro);
 - BRANCO no banco = em branco + dupla marcação (a tabela não distingue os dois).
 """
@@ -27,49 +27,80 @@ LETTERS = "ABCDE"
 NEWLINE = bytes([10])
 EOL = chr(10)
 NEEDED = ("TP_PRESENCA_MT", "CO_PROVA_MT", "TX_RESPOSTAS_MT", "TX_GABARITO_MT")
+AREA_NOME = {"MT": "Matemática", "CN": "Ciências da Natureza", "CH": "Ciências Humanas", "LC": "Linguagens e Códigos"}
+# Onde ficam as questões importadas dentro das linhas de respostas e de gabarito dos microdados (Dicionário dos Microdados, notas 4 a 7):
+#  - MT, CN e CH: 45 posições, na ordem da prova;
+#  - LC: as respostas têm 45 posições e as 5 primeiras são da língua estrangeira (inglês ou espanhol), então as questões 6 a 45
+#    ficam nas posições 5 a 44; o gabarito tem 50 posições (5 de inglês + 5 de espanhol + 40 comuns), então elas ficam nas posições 10 a 49.
+# O gabarito do CSV é conferido contra o do banco em import_stats: se este deslocamento estiver errado, a importação para com erro.
+AREA_LAYOUT = {"MT": {"n": 45, "resp": 0, "gab": 0}, "CN": {"n": 45, "resp": 0, "gab": 0},
+               "CH": {"n": 45, "resp": 0, "gab": 0}, "LC": {"n": 40, "resp": 5, "gab": 10}}
 
 
 class ResultsError(ValueError):
     pass
 
 
-def aggregate(lines: Iterable[str], wanted: dict[int, int], n_items: int = 45) -> dict:
-    """`lines`: o CSV (separador `;`), cabeçalho incluso. `wanted`: {CO_PROVA: primeira posição}.
-    Devolve os totais por prova e posição, e o gabarito visto em cada prova."""
+def aggregate_areas(lines: Iterable[str], spec: dict[str, dict[int, int]], layouts: dict | None = None) -> dict:
+    """Uma única passada pelo CSV para várias áreas. `spec`: {sigla da área: {CO_PROVA: primeira posição}}.
+    Devolve {"linhas": n, "areas": {sigla: {"provas": {CO_PROVA: {presentes, gabarito_mais_comum, posicoes}}}}}.
+    As posições são numeradas pelo número da questão na prova (ex.: Matemática 136 a 180)."""
+    layouts = layouts or AREA_LAYOUT
     it = iter(lines)
-    header = next(it).strip().lstrip("﻿").split(";")
+    header = next(it).strip().lstrip("\ufeff").split(";")
+    cols: dict[str, dict[str, int]] = {}
     try:
-        idx = {c: header.index(c) for c in NEEDED}
+        for area in spec:
+            cols[area] = {k: header.index(f"{k}_{area}") for k in ("TP_PRESENCA", "CO_PROVA", "TX_RESPOSTAS", "TX_GABARITO")}
     except ValueError as e:
         raise ResultsError(f"coluna ausente no CSV: {e}") from None
-    top = max(idx.values())
-    out: dict[int, dict] = {co: {"presentes": 0, "posicoes": {first + k: Counter() for k in range(n_items)},
-                                 "gabaritos": Counter()} for co, first in wanted.items()}
+    top = max(i for c in cols.values() for i in c.values())
+    out: dict[str, dict[int, dict]] = {}
+    for area, wanted in spec.items():
+        n_items = layouts[area]["n"]
+        out[area] = {co: {"presentes": 0, "posicoes": {first + k: Counter() for k in range(n_items)}, "gabaritos": Counter()}
+                     for co, first in wanted.items()}
     rows = 0
     for line in it:
         rows += 1
         cells = line.rstrip("\n").split(";", top + 1)
-        if len(cells) <= top or cells[idx["TP_PRESENCA_MT"]] != "1":
+        if len(cells) <= top:
             continue
-        try:
-            co = int(cells[idx["CO_PROVA_MT"]])
-        except ValueError:
-            continue
-        agg = out.get(co)
-        if agg is None:
-            continue
-        answers = cells[idx["TX_RESPOSTAS_MT"]].strip()
-        if len(answers) < n_items:
-            continue                                  # presente sem respostas registradas: não entra
-        agg["presentes"] += 1
-        agg["gabaritos"][cells[idx["TX_GABARITO_MT"]].strip()[:n_items]] += 1
-        for k in range(n_items):
-            ch = answers[k]
-            agg["posicoes"][wanted[co] + k][ch if ch in LETTERS else "BRANCO"] += 1
-    return {"linhas": rows, "provas": {
-        str(co): {"presentes": a["presentes"], "gabarito_mais_comum": (a["gabaritos"].most_common(1) or [("", 0)])[0][0],
-                  "posicoes": {str(p): dict(c) for p, c in a["posicoes"].items()}}
-        for co, a in out.items()}}
+        for area, wanted in spec.items():
+            c = cols[area]
+            if cells[c["TP_PRESENCA"]] != "1":
+                continue
+            try:
+                co = int(cells[c["CO_PROVA"]])
+            except ValueError:
+                continue
+            agg = out[area].get(co)
+            if agg is None:
+                continue
+            lay = layouts[area]
+            answers = cells[c["TX_RESPOSTAS"]].strip()
+            if len(answers) < lay["resp"] + lay["n"]:
+                continue                              # presente sem respostas registradas: não entra
+            agg["presentes"] += 1
+            key = cells[c["TX_GABARITO"]].strip()
+            agg["gabaritos"][key[lay["gab"]:lay["gab"] + lay["n"]]] += 1
+            first = wanted[co]
+            for k in range(lay["n"]):
+                ch = answers[lay["resp"] + k]
+                agg["posicoes"][first + k][ch if ch in LETTERS else "BRANCO"] += 1
+    return {"linhas": rows, "areas": {
+        area: {"provas": {
+            str(co): {"presentes": a["presentes"], "gabarito_mais_comum": (a["gabaritos"].most_common(1) or [("", 0)])[0][0],
+                      "posicoes": {str(p): dict(c) for p, c in a["posicoes"].items()}}
+            for co, a in provas.items()}}
+        for area, provas in out.items()}}
+
+
+def aggregate(lines: Iterable[str], wanted: dict[int, int], n_items: int = 45) -> dict:
+    """Só Matemática (forma original, que continua valendo). `lines`: o CSV (separador `;`), cabeçalho incluso.
+    `wanted`: {CO_PROVA: primeira posição}. Devolve os totais por prova e posição, e o gabarito visto em cada prova."""
+    res = aggregate_areas(lines, {"MT": wanted}, {"MT": {"n": n_items, "resp": 0, "gab": 0}})
+    return {"linhas": res["linhas"], "provas": res["areas"]["MT"]["provas"]}
 
 
 def inflate64_lines(rf, info, chunk: int = 8 << 20):
@@ -95,8 +126,10 @@ def inflate64_lines(rf, info, chunk: int = 8 << 20):
         yield tail.decode("latin-1") + EOL
 
 
-def stream_year(zip_url: str, csv_suffix: str, wanted: dict[int, int], progress=None) -> dict:
-    """Lê o CSV de resultados direto do ZIP remoto (HTTP Range), em fluxo, sem gravar o arquivo."""
+def stream_year(zip_url: str, csv_suffix: str, wanted: dict[int, int] | None, progress=None,
+                spec: dict[str, dict[int, int]] | None = None) -> dict:
+    """Lê o CSV de resultados direto do ZIP remoto (HTTP Range), em fluxo, sem gravar o arquivo.
+    Com `spec` ({área: {CO_PROVA: primeira posição}}) lê várias áreas de uma vez; sem ele, só Matemática (`wanted`)."""
     rf = open_remote(zip_url, block=8 << 20, max_cache=3)
     with zipfile.ZipFile(rf) as z:
         info = next((i for i in z.infolist() if i.filename.endswith(csv_suffix)), None)
@@ -108,11 +141,14 @@ def stream_year(zip_url: str, csv_suffix: str, wanted: dict[int, int], progress=
                     progress(n, rf.bytes_fetched)
                 yield line
 
+        def agg(lines):
+            return aggregate_areas(lines, spec) if spec else aggregate(lines, wanted)
+
         if info.compress_type == 9:                  # Deflate64
-            data = aggregate(counted(inflate64_lines(rf, info)), wanted)
+            data = agg(counted(inflate64_lines(rf, info)))
         else:
             with z.open(info) as raw:
-                data = aggregate(counted(io.TextIOWrapper(raw, encoding="latin-1", newline="")), wanted)
+                data = agg(counted(io.TextIOWrapper(raw, encoding="latin-1", newline="")))
     data.update({"zip_url": zip_url, "arquivo": csv_suffix, "zip_bytes": rf._size, "bytes_baixados": rf.bytes_fetched})
     return data
 
@@ -141,10 +177,10 @@ def import_stats(conn: sqlite3.Connection, year: int, data: dict, accessed_at: s
         raise ResultsError(f"gabarito do CSV diverge do banco nas questões {bad}: posições desalinhadas")
     src = conn.execute("SELECT id FROM sources WHERE file_hash=?", (checksum(data),)).fetchone()
     source_id = src["id"] if src else db.add_source(conn, {
-        "document": f"Microdados do Enem {year}: resultados de Matemática, totais por alternativa da prova {co} "
+        "document": f"Microdados do Enem {year}: resultados de {AREA_NOME[area]}, totais por alternativa da prova {co} "
                     f"({prova['presentes']} participantes presentes; calculado por este projeto)",
         "locator": f"{data.get('zip_url') or f'https://download.inep.gov.br/microdados/microdados_enem_{year}.zip'} "
-                   f"({data.get('arquivo', 'CSV de resultados')}, colunas TP_PRESENCA_MT, CO_PROVA_MT, TX_RESPOSTAS_MT)",
+                   f"({data.get('arquivo', 'CSV de resultados')}, colunas TP_PRESENCA_{area}, CO_PROVA_{area}, TX_RESPOSTAS_{area})",
         "year": year, "license": LICENSE_UNCONFIRMED, "accessed_at": accessed_at, "file_hash": checksum(data)})
     n = 0
     for r in rows:
